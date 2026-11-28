@@ -1881,7 +1881,7 @@
     suddenWrap.appendChild(suddenRow);
     gridEl.insertBefore(suddenWrap, gridEl.firstChild);
 
-    var pile, grid, revealed, currentIdx, currentCard, nextIdx;
+    var pile, grid, revealed, currentIdx, currentCard, currentVal, nextIdx;
     var active, jokers, jokersSpent, phase, sudden, busy, lastReveal, token;
     var suddenCard = null, suddenCell = null;
     var dealtCount = 12, dealAnimIdx = -1, soundOn = true;
@@ -2374,6 +2374,7 @@
         }
         currentIdx = nextIdx;
         currentCard = c;
+        currentVal = c.rank;
         nextIdx++;
         break;
       }
@@ -2456,18 +2457,21 @@
       var why;
       if (card.rank === 14) {
         correct = true;
-        why = 'An Ace! Aces go both ways \u2014 call ' + guessWord + ' and the Ace counts your way. That is always a correct guess. ';
-      } else if (card.rank === currentCard.rank) {
+        why = higher
+          ? 'An Ace! Aces go both ways \u2014 called higher, the Ace counts as the highest card there is. That is always a correct guess, and the Ace stays in play as the highest card \u2014 so the next call is lower. '
+          : 'An Ace! Aces go both ways \u2014 called lower, the Ace counts as a 1, the lowest card there is. That is always a correct guess, and the Ace stays in play as a 1 \u2014 so the next card can only be higher. ';
+      } else if (card.rank === currentVal) {
         correct = false;
         why = 'Same rank as the ' + cardName(currentCard) + ' \u2014 it is not higher and it is not lower, so the turn is lost. ';
       } else {
-        var isHigher = card.rank > currentCard.rank;
+        var isHigher = card.rank > currentVal;
         correct = isHigher === higher;
         why = correct ? 'It is ' + (isHigher ? 'higher' : 'lower') + ' \u2014 correct! ' : 'It is ' + (isHigher ? 'higher' : 'lower') + ' \u2014 wrong call. ';
       }
 
       var prevCard = currentCard;
       currentCard = card;
+      currentVal = (card.rank === 14) ? (higher ? 14 : 1) : card.rank;
       if (!wasSudden) { currentIdx = gridPos; nextIdx++; }
 
       if (correct) {
@@ -2543,7 +2547,7 @@
     }
     function cpuGuessOnly(){
       if (phase !== 'guess' || active !== 2 || busy) return;
-      var r = currentCard.rank;
+      var r = currentVal;
       var higher;
       if (r <= 6) higher = true;
       else if (r >= 10) higher = false;
@@ -2570,6 +2574,7 @@
       sfxFlip();
       grid[currentIdx] = c;
       currentCard = c;
+      currentVal = c.rank;
       lastReveal = currentIdx;
       msg.textContent = pname(player) + ' ' + pverb(player, 'use', 'uses') + ' a JOKER! The ' + cardName(old) + ' is gone, swapped for the next card off the deck \u2014 the ' + cardName(c) + '. ' +
         (player === 1 ? 'Now \u2014 what\u2019s next? Is the next card higher or is it lower?' : 'The computer plays on from the ' + cardName(c) + '.');
