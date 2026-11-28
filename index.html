@@ -2200,8 +2200,8 @@
         var jMax = Math.max(jMin, gr.width - jw / 2 - 4);
         jLeft = Math.min(Math.max(jLeft, jMin), jMax);
         jokerEl.style.left = jLeft + 'px';
-        jokerEl.style.top = (pillTop + actionsEl.offsetHeight + 8) + 'px';
-        jokerH = jokerEl.offsetHeight + 8;
+        jokerEl.style.top = (pillTop + actionsEl.offsetHeight) + 'px';
+        jokerH = jokerEl.offsetHeight;
       } else {
         unfloatJoker();
       }
@@ -2291,13 +2291,7 @@
       jokerEl.innerHTML = '';
       if (phase !== 'guess' || active !== 1 || busy) return;
       if (jokers[1] <= 0) return;
-      var note2 = document.createElement('p');
-      note2.className = 'wn-joker-note';
-      note2.textContent = sudden
-        ? 'You have ' + jokers[1] + (jokers[1] === 1 ? ' joker' : ' jokers') + '. A joker can be spent ANYTIME — spend one now to swap the deciding card for the next card off the deck:'
-        : 'You have ' + jokers[1] + (jokers[1] === 1 ? ' joker' : ' jokers') + '. A joker can be spent ANYTIME, on any row — tap any face-down card to swap it for the next card off the deck (your own upcoming card, or one of the computer\u2019s, to make it harder for the computer), or swap the card in play:';
-      jokerEl.appendChild(note2);
-      var b = document.createElement('button');
+            var b = document.createElement('button');
       b.type = 'button';
       b.className = 'btn btn-gold';
       if (sudden) {
@@ -2308,6 +2302,12 @@
         b.addEventListener('click', function(){ useJokerOnCurrent(1); });
       }
       jokerEl.appendChild(b);
+      var note2 = document.createElement('p');
+      note2.className = 'wn-joker-note';
+      note2.textContent = sudden
+        ? 'You have ' + jokers[1] + (jokers[1] === 1 ? ' joker' : ' jokers') + '. A joker can be spent ANYTIME — the button above swaps the deciding card for the next card off the deck.'
+        : 'You have ' + jokers[1] + (jokers[1] === 1 ? ' joker' : ' jokers') + '. A joker can be spent ANYTIME, on any row — tap any face-down card to swap it for the next card off the deck (your own upcoming card, or one of the computer’s, to make it harder for the computer), or swap the card in play with the button above.';
+      jokerEl.appendChild(note2);
     }
     function schedule(fn, ms){
       var t = token;
