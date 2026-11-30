@@ -701,12 +701,13 @@
 
   /* ---------- Hit 4 ---------- */
   h2 .accent-red{color:#ff6b6f}
+  #hit-4{--p1a:#f5cd5c; --p1b:#f0b93e; --p2a:#fca5a5; --p2b:#dc2626}
   .h4-game{background:var(--surface); border:2px solid var(--gold); border-radius:16px; padding:24px}
   .h4-game h3{font-size:28px; margin:0 0 6px}
   .h4-intro{margin:0; color:var(--ink-soft)}
   .h4-intro strong{color:var(--ink)}
-  .h4-intro .h4-you{color:var(--gold-ink); font-weight:800}
-  .h4-intro .h4-cpu{color:#ff6b6f; font-weight:800}
+  .h4-intro .h4-you{color:var(--p1a); font-weight:800}
+  .h4-intro .h4-cpu{color:var(--p2a); font-weight:800}
   .h4-turn{margin:20px 0 0; text-align:center; font-size:24px; font-weight:800; color:#fff}
   .h4-drops{
     display:grid; grid-template-columns:repeat(7,1fr); gap:8px;
@@ -714,12 +715,17 @@
   }
   .h4-drop{
     min-height:48px; padding:6px 0; border-radius:8px; cursor:pointer;
-    background:linear-gradient(180deg, #f87171, #dc2626); color:#fff;
-    border:2px solid #7f1d1d; font-family:inherit; font-size:22px; line-height:1;
-    box-shadow:0 4px 12px rgba(220,38,38,.30);
+    background:linear-gradient(180deg, var(--p1a), var(--p1b)); color:#fff;
+    border:2px solid rgba(0,0,0,.45); font-family:inherit; font-size:22px; line-height:1;
+    text-shadow:0 1px 3px rgba(0,0,0,.6);
+    box-shadow:0 4px 12px rgba(0,0,0,.30);
   }
-  .h4-drop:hover:not([disabled]){background:#ef4444}
+  .h4-drop:hover:not([disabled]){filter:brightness(1.1)}
   .h4-drop[disabled]{opacity:.35; cursor:default; box-shadow:none}
+  .h4-colors{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin:18px auto 0}
+  .h4-colors-label{font-size:19px; font-weight:800; color:#fff}
+  .h4-swatch{width:42px; height:42px; border-radius:10px; border:2px solid rgba(255,255,255,.4); cursor:pointer; padding:0}
+  .h4-swatch[aria-pressed="true"]{border-color:#fff2c4; box-shadow:0 0 0 3px rgba(245,205,92,.75), 0 0 16px rgba(240,185,62,.6)}
   .h4-board{
     display:grid; grid-template-columns:repeat(7,1fr); gap:8px;
     max-width:560px; margin:10px auto 0; padding:12px;
@@ -734,11 +740,11 @@
   }
   .h4-piece{display:block; width:100%; height:100%; border-radius:4px; opacity:0}
   .h4-cell.p1 .h4-piece{
-    opacity:1; background:linear-gradient(150deg, var(--gold-soft), var(--gold-bright));
+    opacity:1; background:linear-gradient(150deg, var(--p1a), var(--p1b));
     box-shadow:inset 0 0 0 2px rgba(36,26,0,.35), 0 3px 8px rgba(0,0,0,.4);
   }
   .h4-cell.p2 .h4-piece{
-    opacity:1; background:linear-gradient(150deg, #f87171, #b91c1c);
+    opacity:1; background:linear-gradient(150deg, var(--p2a), var(--p2b));
     box-shadow:inset 0 0 0 2px rgba(69,10,10,.45), 0 3px 8px rgba(0,0,0,.4);
   }
   .h4-piece.fall{animation:h4-fall .38s ease-in}
@@ -779,13 +785,13 @@
   .h4-side{
     background:rgba(5,8,20,.45); border-radius:12px; padding:16px 12px 14px;
   }
-  .h4-side-you{border:2px solid var(--gold-bright)}
-  .h4-side-cpu{border:2px solid #dc2626}
+  .h4-side-you{border:2px solid var(--p1b)}
+  .h4-side-cpu{border:2px solid var(--p2b)}
   .h4-side-name{
     margin:0 0 12px; font-size:22px; font-weight:800; letter-spacing:1px; text-transform:uppercase;
   }
-  .h4-side-you .h4-side-name{color:var(--gold-ink)}
-  .h4-side-cpu .h4-side-name{color:#ff6b6f}
+  .h4-side-you .h4-side-name{color:var(--p1a)}
+  .h4-side-cpu .h4-side-name{color:var(--p2a)}
   .h4-dice-row{display:flex; gap:14px; justify-content:center}
   .die.h4-die{width:84px; height:84px; border-radius:14px; padding:12px}
   @media (max-width:400px){ .die.h4-die{width:72px; height:72px} }
@@ -1201,7 +1207,18 @@
 
     <div class="h4-game">
       <h3>Play Hit 4 Right Here</h3>
-      <p class="h4-intro">You against the computer — and <strong>dice decide who goes first</strong>. Before every game there's a roll-off: you and the computer each roll two dice, and the higher total drops first. Tie? You roll again. You play the <span class="h4-you">gold squares</span> and the computer plays the <span class="h4-cpu">red squares</span>. Tap a red <strong>Drop</strong> button above a column to drop your square in — then the computer takes its turn. Watch out: it takes a win when it sees one, and it will block you when you're one square away from four.</p>
+      <p class="h4-intro">You against the computer — and <strong>dice decide who goes first</strong>. Before every game there's a roll-off: you and the computer each roll two dice, and the higher total drops first. Tie? You roll again. You play the <span class="h4-you" id="h4-you-name">gold squares</span> and the computer plays the <span class="h4-cpu" id="h4-cpu-name">red squares</span>. Tap a <strong>Drop</strong> button above a column to drop your square in — then the computer takes its turn. Watch out: it takes a win when it sees one, and it will block you when you're one square away from four.</p>
+
+      <div class="h4-colors" role="group" aria-label="Choose the color of your squares">
+        <span class="h4-colors-label">Your color:</span>
+        <button type="button" class="h4-swatch" data-color="gold" aria-pressed="true" aria-label="Play with gold squares" style="background:linear-gradient(150deg,#f5cd5c,#f0b93e)"></button>
+        <button type="button" class="h4-swatch" data-color="blue" aria-pressed="false" aria-label="Play with blue squares" style="background:linear-gradient(150deg,#7dd3fc,#2563eb)"></button>
+        <button type="button" class="h4-swatch" data-color="green" aria-pressed="false" aria-label="Play with green squares" style="background:linear-gradient(150deg,#86efac,#16a34a)"></button>
+        <button type="button" class="h4-swatch" data-color="purple" aria-pressed="false" aria-label="Play with purple squares" style="background:linear-gradient(150deg,#d8b4fe,#7c3aed)"></button>
+        <button type="button" class="h4-swatch" data-color="orange" aria-pressed="false" aria-label="Play with orange squares" style="background:linear-gradient(150deg,#fdba74,#ea580c)"></button>
+        <button type="button" class="h4-swatch" data-color="pink" aria-pressed="false" aria-label="Play with pink squares" style="background:linear-gradient(150deg,#f9a8d4,#db2777)"></button>
+        <button type="button" class="h4-swatch" data-color="red" aria-pressed="false" aria-label="Play with red squares" style="background:linear-gradient(150deg,#fca5a5,#dc2626)"></button>
+      </div>
 
       <div class="h4-rolloff" id="h4-rolloff">
         <p class="h4-rolloff-title">Roll-Off — Who Goes First?</p>
@@ -1230,7 +1247,7 @@
       </div>
 
       <p class="h4-turn" id="h4-turn">Roll-off first — tap Roll the Dice to see who goes first.</p>
-      <div class="h4-drops" id="h4-drops" role="group" aria-label="Drop buttons — one above each of the 7 columns. Tap one to drop your gold square into that column."></div>
+      <div class="h4-drops" id="h4-drops" role="group" aria-label="Drop buttons — one above each of the 7 columns. Tap one to drop your square into that column."></div>
       <div class="h4-board" id="h4-board" role="group" aria-label="The Hit 4 board — 7 columns wide and 6 rows high. Gold squares are yours, red squares are the computer's."></div>
       <div class="h4-result" id="h4-result" aria-live="polite"></div>
       <p class="h4-msg" id="h4-msg" aria-live="polite">New game — roll the dice to decide who goes first.</p>
@@ -2734,6 +2751,44 @@
       })(dc);
     }
 
+    /* ----- Player color choice: pick the color of your squares ----- */
+    var H4_COLORS = {
+      gold:   { name: 'gold',   a: '#f5cd5c', b: '#f0b93e' },
+      blue:   { name: 'blue',   a: '#7dd3fc', b: '#2563eb' },
+      green:  { name: 'green',  a: '#86efac', b: '#16a34a' },
+      purple: { name: 'purple', a: '#d8b4fe', b: '#7c3aed' },
+      orange: { name: 'orange', a: '#fdba74', b: '#ea580c' },
+      pink:   { name: 'pink',   a: '#f9a8d4', b: '#db2777' },
+      red:    { name: 'red',    a: '#fca5a5', b: '#dc2626' }
+    };
+    var p1 = H4_COLORS.gold, p2 = H4_COLORS.red;
+    var sectionEl = document.getElementById('hit-4');
+    var youNameEl = document.getElementById('h4-you-name');
+    var cpuNameEl = document.getElementById('h4-cpu-name');
+    function applyColor(key){
+      p1 = H4_COLORS[key] || H4_COLORS.gold;
+      p2 = (p1 === H4_COLORS.red) ? H4_COLORS.gold : H4_COLORS.red;
+      if (sectionEl) {
+        sectionEl.style.setProperty('--p1a', p1.a);
+        sectionEl.style.setProperty('--p1b', p1.b);
+        sectionEl.style.setProperty('--p2a', p2.a);
+        sectionEl.style.setProperty('--p2b', p2.b);
+      }
+      if (youNameEl) { youNameEl.textContent = p1.name + ' squares'; }
+      if (cpuNameEl) { cpuNameEl.textContent = p2.name + ' squares'; }
+      boardEl.setAttribute('aria-label', 'The Hit 4 board — 7 columns wide and 6 rows high. ' + p1.name + ' squares are yours, ' + p2.name + " squares are the computer's.");
+      dropBtns.forEach(function(b, i){
+        b.setAttribute('aria-label', 'Drop your ' + p1.name + ' square in column ' + (i + 1));
+      });
+      document.querySelectorAll('.h4-swatch').forEach(function(s){
+        s.setAttribute('aria-pressed', s.getAttribute('data-color') === key ? 'true' : 'false');
+      });
+    }
+    document.querySelectorAll('.h4-swatch').forEach(function(s){
+      s.addEventListener('click', function(){ applyColor(s.getAttribute('data-color')); });
+    });
+    applyColor('gold');
+
     function dropRow(g, col){
       for (var r = ROWS - 1; r >= 0; r--) { if (!g[r][col]) return r; }
       return -1;
@@ -2831,7 +2886,7 @@
       cell.classList.toggle('p1', v === 1);
       cell.classList.toggle('p2', v === 2);
       var label = 'Row ' + (r + 1) + ', column ' + (c + 1) + ' — ';
-      label += v === 1 ? 'your gold square' : v === 2 ? "the computer's red square" : 'empty';
+      label += v === 1 ? 'your ' + p1.name + ' square' : v === 2 ? "the computer's " + p2.name + ' square' : 'empty';
       cell.setAttribute('aria-label', label);
     }
     function place(col, p){
@@ -2854,12 +2909,12 @@
       resultEl.className = 'h4-result show ' + (winner === 1 ? 'good' : winner === 2 ? 'bad' : 'draw');
       if (winner === 1) {
         tally.you++;
-        resultEl.textContent = 'YOU WIN! Four gold squares in a row!';
+        resultEl.textContent = 'YOU WIN! Four ' + p1.name + ' squares in a row!';
         turnEl.textContent = 'Game over — you win!';
         msgEl.textContent = 'You lined up four in a row. Tap Play Again to run it back.';
       } else if (winner === 2) {
         tally.cpu++;
-        resultEl.textContent = 'THE COMPUTER WINS — four red squares in a row.';
+        resultEl.textContent = 'THE COMPUTER WINS — four ' + p2.name + ' squares in a row.';
         turnEl.textContent = 'Game over — the computer wins.';
         msgEl.textContent = 'The computer got its four first this time. Tap Play Again and get your revenge.';
       } else {
@@ -2948,7 +3003,7 @@
           rollResultEl.className = 'h4-roll-result good';
           rollResultEl.textContent = 'You rolled higher — you go first!';
           turnEl.textContent = 'Your turn — you won the roll-off! Pick a column.';
-          msgEl.textContent = 'You rolled ' + youTotal + ' to the computer\u2019s ' + cpuTotal + ' — you go first. Drop a gold square!';
+          msgEl.textContent = 'You rolled ' + youTotal + ' to the computer\u2019s ' + cpuTotal + ' — you go first. Drop a ' + p1.name + ' square!';
           updateDrops();
         } else {
           rollResultEl.className = 'h4-roll-result bad';
