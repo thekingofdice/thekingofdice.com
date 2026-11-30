@@ -103,6 +103,8 @@
   .tab-hit-4:hover{background:#fca5a5}
   .tab-add-em-up{background:linear-gradient(180deg, #4ade80, #16a34a); color:#052e12; box-shadow:0 6px 18px rgba(22,163,74,.35)}
   .tab-add-em-up:hover{background:#86efac}
+  .tab-pick-a-side{background:linear-gradient(180deg, #fdba74, #ea580c); color:#431407; box-shadow:0 6px 18px rgba(234,88,12,.35)}
+  .tab-pick-a-side:hover{background:#fed7aa}
 
   /* ---------- Sections ---------- */
   section{padding:56px 0 10px}
@@ -889,7 +891,81 @@
   .ae-score{text-align:center; color:var(--ink-soft); font-size:18px; margin:14px 0 0}
   .ae-score strong{color:var(--gold-ink)}
 
-/* ---------- Lightbox ---------- */
+  /* ---------- Pick a Side ---------- */
+  h2 .accent-orange{color:#fdba74}
+  .ps-game{background:var(--surface); border:2px solid var(--gold); border-radius:16px; padding:24px}
+  .ps-game h3{font-size:28px; margin:0 0 6px}
+  .ps-intro{margin:0; color:var(--ink-soft)}
+  .ps-intro strong{color:var(--ink)}
+  .ps-pick{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin:16px auto 0}
+  .ps-pick-label{font-size:19px; font-weight:800; color:#fff}
+  .ps-swatch{width:42px; height:42px; border-radius:10px; border:2px solid rgba(255,255,255,.4); cursor:pointer; padding:0}
+  .ps-swatch[aria-pressed="true"]{border-color:#fff2c4; box-shadow:0 0 0 3px rgba(245,205,92,.75), 0 0 16px rgba(240,185,62,.6)}
+  .ps-rolloff{
+    margin-top:20px; padding:22px 18px; text-align:center;
+    background:linear-gradient(180deg, var(--surface-2) 0%, var(--royal-deep) 100%);
+    border:2px solid var(--gold-bright); border-radius:14px;
+    box-shadow:inset 0 0 34px rgba(0,0,0,.35);
+  }
+  .ps-rolloff-title{font-family:"Cinzel",serif; font-size:clamp(26px,5.4vw,36px); letter-spacing:1px; line-height:1.1; margin:0; color:#fff}
+  .ps-rolloff-sub{margin:8px auto 0; color:var(--ink-soft); font-size:18px; max-width:560px}
+  .ps-vs{display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:stretch; max-width:620px; margin:18px auto 0}
+  @media (max-width:640px){ .ps-vs{grid-template-columns:1fr} }
+  .ps-side{background:rgba(5,8,20,.45); border-radius:12px; padding:16px 12px 14px; border:2px solid var(--line)}
+  .ps-side-name{margin:0 0 12px; font-size:22px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#fff}
+  .die.ps-die{width:84px; height:84px; border-radius:14px; padding:12px; margin:0 auto}
+  .die.ps-die .pip{width:16px; height:16px}
+  .ps-total{margin:14px 0 0; font-size:clamp(20px,4.6vw,25px); font-weight:800; line-height:1.3; color:#fff; min-height:2.6em; display:flex; align-items:center; justify-content:center}
+  .ps-vs-mid{display:flex; align-items:center; justify-content:center; font-family:"Cinzel",serif; font-size:30px; font-weight:800; color:var(--ink-soft)}
+  .ps-roll-result{margin:20px auto 0; max-width:620px; font-size:clamp(26px,5.6vw,36px); font-weight:800; line-height:1.25; color:#fff; min-height:1.3em}
+  .ps-roll-btn{margin-top:16px; font-size:21px; padding:14px 34px}
+  .ps-roll-btn[disabled]{opacity:.55; cursor:wait}
+  .ps-choose{display:none; margin-top:18px}
+  .ps-choose.show{display:block}
+  .ps-choose p{margin:0 0 12px; font-size:22px; font-weight:800; color:#fff}
+  .ps-choose-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+  .ps-choose-btn{font-size:24px; padding:14px 40px}
+  .ps-board{display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:560px; margin:20px auto 0}
+  @media (max-width:480px){ .ps-board{gap:8px} }
+  .ps-col{
+    --ca:#e2e8f0; --cb:#94a3b8;
+    border:2px solid var(--cb); border-radius:14px; padding:14px 10px;
+    background:rgba(5,8,20,.45); text-align:center;
+  }
+  .ps-col.flash{animation:psFlash .8s ease}
+  @keyframes psFlash{0%{box-shadow:0 0 0 0 rgba(255,255,255,0)} 30%{box-shadow:0 0 34px 6px var(--ca)} 100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+  .ps-col-name{margin:0; font-size:30px; font-weight:800; letter-spacing:2px; color:var(--ca)}
+  .ps-col-owner{margin:2px 0 0; font-size:15px; font-weight:800; letter-spacing:1px; color:var(--ink-soft); min-height:1.4em}
+  .ps-col-score{margin:6px 0 0; font-size:44px; font-weight:800; color:#fff; line-height:1}
+  .ps-slots{display:flex; flex-direction:column-reverse; gap:6px; margin-top:12px; align-items:center}
+  .ps-slot{width:34px; height:34px; border-radius:50%; border:2px dashed rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center}
+  .ps-point{display:block; width:26px; height:26px; border-radius:50%; background:linear-gradient(150deg, var(--ca), var(--cb)); box-shadow:0 2px 6px rgba(0,0,0,.5); opacity:0; transform:scale(.4)}
+  .ps-point.on{opacity:1; transform:scale(1)}
+  .ps-point.pop{animation:psPop .5s ease}
+  @keyframes psPop{0%{transform:scale(.2)} 60%{transform:scale(1.35)} 100%{transform:scale(1)}}
+  @media (prefers-reduced-motion: reduce){ .ps-col.flash, .ps-point.pop, .ps-flash-word.show{animation:none} }
+  .ps-flash-word{
+    margin:14px auto 0; text-align:center; min-height:1.2em;
+    font-size:clamp(36px,9vw,56px); font-weight:800; letter-spacing:2px; opacity:0;
+  }
+  .ps-flash-word.show{animation:psWord .95s ease forwards}
+  @keyframes psWord{0%{opacity:0; transform:scale(.6)} 25%{opacity:1; transform:scale(1.12)} 45%{transform:scale(1)} 75%{opacity:1} 100%{opacity:0; transform:scale(1)}}
+  .ps-controls{display:flex; flex-direction:column; align-items:center; margin-top:10px}
+  .ps-sound-btn{margin-top:12px}
+  .ps-turn{margin:18px 0 0; text-align:center; font-size:24px; font-weight:800; color:#fff}
+  .ps-result{
+    display:none; align-items:center; justify-content:center;
+    margin:18px auto 0; max-width:560px; padding:14px 20px; border-radius:12px;
+    font-size:clamp(24px,5vw,32px); font-weight:800; letter-spacing:1px; color:#fff; text-align:center;
+  }
+  .ps-result.show{display:flex; animation:psPop .6s ease}
+  .ps-result.good{background:#00a344; border:3px solid #7dffb0; box-shadow:0 0 26px rgba(0,200,83,.55)}
+  .ps-result.bad{background:#d21f14; border:3px solid #ffb3ab; box-shadow:0 0 26px rgba(238,32,21,.55)}
+  .ps-msg{margin:16px 0 0; font-size:21px; font-weight:800; color:var(--gold-ink); min-height:1.5em; text-align:center}
+  .ps-new{display:block; margin:16px auto 0}
+  .ps-score{text-align:center; color:var(--ink-soft); font-size:18px; margin:14px 0 0}
+  .ps-score strong{color:var(--gold-ink)}
+  /* ---------- Lightbox ---------- */
   dialog#viewer{
     border:none; padding:0; background:transparent; max-width:96vw; width:1100px;
   }
@@ -918,6 +994,7 @@
     <a class="btn tab-whats-next" href="#whats-next" data-goatcounter-click="play-whats-next" data-goatcounter-title="Play What's Next">Play What's Next</a>
     <a class="btn tab-hit-4" href="#hit-4" data-goatcounter-click="play-hit-4" data-goatcounter-title="Play Hit 4">Play Hit 4</a>
     <a class="btn tab-add-em-up" href="#add-em-up" data-goatcounter-click="play-add-em-up" data-goatcounter-title="Play Add Em Up">Play Add Em Up</a>
+    <a class="btn tab-pick-a-side" href="#pick-a-side" data-goatcounter-click="play-pick-a-side" data-goatcounter-title="Play Pick a Side">Play Pick a Side</a>
     <a class="btn btn-ghost" href="#contact">Contact Chuck</a>
     <a class="btn tab-sponsor" href="#sponsors">Sponsors &amp; Donations</a>
   </div>
@@ -1384,7 +1461,86 @@
     </div>
   </section>
 
-<!-- TOURNAMENT -->
+  <!-- PICK A SIDE -->
+  <section id="pick-a-side" aria-labelledby="ps-h">
+    <h2 id="ps-h">Pick a <span class="accent-orange">Side</span></h2>
+    <div class="rule"></div>
+    <p class="section-sub"><strong>How to play:</strong> Chuck's two-player dice game. First there's a <strong>roll-off</strong> — you and the computer each roll one die, and the higher roll gets to <strong>choose a side: ODD or EVEN</strong>. Then you take turns rolling one die, and <strong>every roll scores a point for the side it matches</strong> — roll an odd number, the ODD side gets a point, no matter who rolled it or who picked which side. <strong>First side to 5 points wins.</strong></p>
+
+    <div class="ps-game">
+      <h3>Play Pick a Side Right Here</h3>
+      <p class="ps-intro">You against the computer. <strong>Pick your color</strong>, win the roll-off to choose your side, then listen for your side's sound every time a point lands.</p>
+
+      <div class="ps-pick" role="group" aria-label="Choose your color">
+        <span class="ps-pick-label">Your color:</span>
+        <button type="button" class="ps-swatch" data-color="gold" aria-pressed="true" aria-label="Play with gold" style="background:linear-gradient(150deg,#f5cd5c,#f0b93e)"></button>
+        <button type="button" class="ps-swatch" data-color="blue" aria-pressed="false" aria-label="Play with blue" style="background:linear-gradient(150deg,#7dd3fc,#2563eb)"></button>
+        <button type="button" class="ps-swatch" data-color="green" aria-pressed="false" aria-label="Play with green" style="background:linear-gradient(150deg,#86efac,#16a34a)"></button>
+        <button type="button" class="ps-swatch" data-color="purple" aria-pressed="false" aria-label="Play with purple" style="background:linear-gradient(150deg,#d8b4fe,#7c3aed)"></button>
+        <button type="button" class="ps-swatch" data-color="orange" aria-pressed="false" aria-label="Play with orange" style="background:linear-gradient(150deg,#fdba74,#ea580c)"></button>
+        <button type="button" class="ps-swatch" data-color="pink" aria-pressed="false" aria-label="Play with pink" style="background:linear-gradient(150deg,#f9a8d4,#db2777)"></button>
+        <button type="button" class="ps-swatch" data-color="red" aria-pressed="false" aria-label="Play with red" style="background:linear-gradient(150deg,#fca5a5,#dc2626)"></button>
+      </div>
+
+      <div class="ps-rolloff" id="ps-rolloff">
+        <p class="ps-rolloff-title">Roll-Off — Highest Roll Picks a Side</p>
+        <p class="ps-rolloff-sub">You and the computer each roll one die. Highest roll chooses ODD or EVEN. Tie? Roll again.</p>
+        <div class="ps-vs">
+          <div class="ps-side">
+            <p class="ps-side-name">You</p>
+            <div class="die ps-die idle" id="ps-die-y" aria-hidden="true"></div>
+            <p class="ps-total" id="ps-total-you">Ready.</p>
+          </div>
+          <div class="ps-vs-mid" aria-hidden="true">VS</div>
+          <div class="ps-side">
+            <p class="ps-side-name">Computer</p>
+            <div class="die ps-die idle" id="ps-die-c" aria-hidden="true"></div>
+            <p class="ps-total" id="ps-total-cpu">Ready.</p>
+          </div>
+        </div>
+        <p class="ps-roll-result" id="ps-roll-result" aria-live="polite">Highest roll picks a side — tap Roll the Dice!</p>
+        <button type="button" class="btn btn-gold ps-roll-btn" id="ps-rolloff-btn">Roll the Dice</button>
+        <div class="ps-choose" id="ps-choose">
+          <p>You won the roll-off — pick your side:</p>
+          <div class="ps-choose-row">
+            <button type="button" class="btn btn-gold ps-choose-btn" id="ps-pick-odd">ODD</button>
+            <button type="button" class="btn btn-gold ps-choose-btn" id="ps-pick-even">EVEN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-board" role="group" aria-label="The Pick a Side board — an ODD column and an EVEN column. First side to 5 points wins.">
+        <div class="ps-col" id="ps-col-odd">
+          <p class="ps-col-name">ODD</p>
+          <p class="ps-col-owner" id="ps-owner-odd">—</p>
+          <p class="ps-col-score" id="ps-score-odd">0</p>
+          <div class="ps-slots" id="ps-slots-odd"></div>
+        </div>
+        <div class="ps-col" id="ps-col-even">
+          <p class="ps-col-name">EVEN</p>
+          <p class="ps-col-owner" id="ps-owner-even">—</p>
+          <p class="ps-col-score" id="ps-score-even">0</p>
+          <div class="ps-slots" id="ps-slots-even"></div>
+        </div>
+      </div>
+
+      <div class="ps-flash-word" id="ps-flash" aria-hidden="true"></div>
+
+      <div class="ps-controls">
+        <div class="die ps-die idle" id="ps-die" aria-hidden="true"></div>
+        <button type="button" class="btn btn-gold ps-roll-btn" id="ps-roll" disabled>Roll the Die</button>
+        <button type="button" class="btn btn-ghost ps-sound-btn" id="ps-sound" aria-pressed="true">Sound: ON</button>
+      </div>
+
+      <p class="ps-turn" id="ps-turn">Roll-off first — highest roll picks a side.</p>
+      <div class="ps-result" id="ps-result" aria-live="polite"></div>
+      <p class="ps-msg" id="ps-msg" aria-live="polite">New game — win the roll-off to pick your side.</p>
+      <button type="button" class="btn btn-gold ps-new" id="ps-new">New Game</button>
+      <p class="ps-score" id="ps-score"></p>
+    </div>
+  </section>
+
+  <!-- TOURNAMENT -->
   <section id="tournament" aria-labelledby="tournament-h">
     <h2 id="tournament-h">March Madness <span class="accent">Chuck-Tac-Toe</span></h2>
     <div class="rule"></div>
@@ -3548,6 +3704,381 @@
     }
     newBtn.addEventListener('click', newGame);
     applyPiece();
+    newGame();
+  })();
+</script>
+
+<script>
+  (function(){
+    var sectionEl = document.getElementById('pick-a-side');
+    var dieYEl = document.getElementById('ps-die-y');
+    var dieCEl = document.getElementById('ps-die-c');
+    var dieEl = document.getElementById('ps-die');
+    var totalYouEl = document.getElementById('ps-total-you');
+    var totalCpuEl = document.getElementById('ps-total-cpu');
+    var rollResultEl = document.getElementById('ps-roll-result');
+    var rolloffBtn = document.getElementById('ps-rolloff-btn');
+    var rolloffBox = document.getElementById('ps-rolloff');
+    var chooseEl = document.getElementById('ps-choose');
+    var pickOddBtn = document.getElementById('ps-pick-odd');
+    var pickEvenBtn = document.getElementById('ps-pick-even');
+    var colOddEl = document.getElementById('ps-col-odd');
+    var colEvenEl = document.getElementById('ps-col-even');
+    var ownerOddEl = document.getElementById('ps-owner-odd');
+    var ownerEvenEl = document.getElementById('ps-owner-even');
+    var scoreOddEl = document.getElementById('ps-score-odd');
+    var scoreEvenEl = document.getElementById('ps-score-even');
+    var slotsOddEl = document.getElementById('ps-slots-odd');
+    var slotsEvenEl = document.getElementById('ps-slots-even');
+    var flashEl = document.getElementById('ps-flash');
+    var rollBtn = document.getElementById('ps-roll');
+    var soundBtn = document.getElementById('ps-sound');
+    var turnEl = document.getElementById('ps-turn');
+    var msgEl = document.getElementById('ps-msg');
+    var resultEl = document.getElementById('ps-result');
+    var scoreEl = document.getElementById('ps-score');
+    var newBtn = document.getElementById('ps-new');
+    if (!sectionEl || !dieEl || !rollBtn || !rolloffBtn || !turnEl || !msgEl || !resultEl || !scoreEl || !newBtn) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Pure scoring core: a roll scores for the side matching its parity,
+       no matter who rolled it. First side to 5 wins. */
+    function psApplyRoll(points, roll){
+      var side = (roll % 2 === 1) ? 'odd' : 'even';
+      points[side] = points[side] + 1;
+      return { side: side, win: points[side] >= 5 };
+    }
+
+    /* ----- Dice ----- */
+    var PIPS = {1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8]};
+    [dieYEl, dieCEl, dieEl].forEach(function(el){
+      if (!el) return;
+      for (var i = 0; i < 9; i++) {
+        var pip = document.createElement('span');
+        pip.className = 'pip';
+        el.appendChild(pip);
+      }
+    });
+    function setPsDie(el, v){
+      if (!el) return;
+      var on = PIPS[v] || [];
+      var pips = el.querySelectorAll('.pip');
+      for (var i = 0; i < pips.length; i++) {
+        if (on.indexOf(i) !== -1) { pips[i].classList.add('on'); } else { pips[i].classList.remove('on'); }
+      }
+      el.classList.remove('idle');
+    }
+    function rollPsDie(el, done){
+      var spins = 0;
+      var timer = setInterval(function(){
+        setPsDie(el, 1 + Math.floor(Math.random() * 6));
+        spins++;
+        if (spins >= 8) {
+          clearInterval(timer);
+          var v = 1 + Math.floor(Math.random() * 6);
+          setPsDie(el, v);
+          done(v);
+        }
+      }, 70);
+    }
+    setPsDie(dieYEl, 6); setPsDie(dieCEl, 1); setPsDie(dieEl, 6);
+
+    /* ----- Sounds ----- */
+    var actx = null, soundOn = true;
+    function ensureCtx(){
+      if (!actx) {
+        try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+      }
+      if (actx && actx.state === 'suspended') { actx.resume(); }
+      return actx;
+    }
+    sectionEl.addEventListener('pointerdown', ensureCtx);
+    function tone(freq, dur, type, vol, delay, slideTo){
+      if (!soundOn || !ensureCtx()) return;
+      try {
+        var t0 = actx.currentTime + (delay || 0);
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, t0);
+        if (slideTo) { o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur); }
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t0); o.stop(t0 + dur + 0.05);
+      } catch (e) {}
+    }
+    function noise(dur, fromFreq, toFreq, vol, delay, type){
+      if (!soundOn || !ensureCtx()) return;
+      try {
+        var t0 = actx.currentTime + (delay || 0);
+        var len = Math.max(1, Math.floor(actx.sampleRate * dur));
+        var buf = actx.createBuffer(1, len, actx.sampleRate);
+        var d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) { d[i] = Math.random() * 2 - 1; }
+        var srcN = actx.createBufferSource(); srcN.buffer = buf;
+        var f = actx.createBiquadFilter(); f.type = type || 'lowpass';
+        f.frequency.setValueAtTime(fromFreq, t0);
+        if (toFreq) { f.frequency.exponentialRampToValueAtTime(toFreq, t0 + dur); }
+        var g = actx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        srcN.connect(f); f.connect(g); g.connect(actx.destination);
+        srcN.start(t0); srcN.stop(t0 + dur + 0.05);
+      } catch (e) {}
+    }
+    function sndRattle(){
+      for (var i = 0; i < 9; i++) { noise(0.05, 2600, 1800, 0.20 - i * 0.015, i * 0.05 + Math.random() * 0.015, 'bandpass'); }
+    }
+    function sndDing(){ tone(880, 0.22, 'sine', 0.22, 0); tone(1318, 0.3, 'sine', 0.16, 0.06); }
+    function sndDong(){ tone(523, 0.26, 'sine', 0.22, 0); tone(784, 0.34, 'sine', 0.15, 0.06); }
+    function sndBlip(){ tone(740, 0.09, 'square', 0.12, 0); tone(988, 0.12, 'square', 0.12, 0.08); }
+    function sndFanfare(){
+      tone(523, 0.13, 'triangle', 0.22, 0); tone(659, 0.13, 'triangle', 0.22, 0.13);
+      tone(784, 0.13, 'triangle', 0.22, 0.26); tone(1047, 0.4, 'triangle', 0.24, 0.39);
+    }
+    if (soundBtn) {
+      soundBtn.addEventListener('click', function(){
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? 'Sound: ON' : 'Sound: OFF';
+        soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        if (soundOn) { sndDing(); }
+      });
+    }
+
+    /* ----- Colors: you pick yours, the other side takes a contrasting one ----- */
+    var PS_COLORS = {
+      gold:   { name: 'gold',   a: '#f5cd5c', b: '#f0b93e' },
+      blue:   { name: 'blue',   a: '#7dd3fc', b: '#2563eb' },
+      green:  { name: 'green',  a: '#86efac', b: '#16a34a' },
+      purple: { name: 'purple', a: '#d8b4fe', b: '#7c3aed' },
+      orange: { name: 'orange', a: '#fdba74', b: '#ea580c' },
+      pink:   { name: 'pink',   a: '#f9a8d4', b: '#db2777' },
+      red:    { name: 'red',    a: '#fca5a5', b: '#dc2626' }
+    };
+    var myColorKey = 'gold';
+    var youCol = PS_COLORS.gold, cpuCol = PS_COLORS.red;
+
+    /* ----- Point slots (5 per side, like the rows on Chuck's board) ----- */
+    var slotPts = { odd: [], even: [] };
+    [slotsOddEl, slotsEvenEl].forEach(function(holder, ci){
+      var key = ci === 0 ? 'odd' : 'even';
+      for (var i = 0; i < 5; i++) {
+        var slot = document.createElement('span');
+        slot.className = 'ps-slot';
+        var pt = document.createElement('span');
+        pt.className = 'ps-point';
+        slot.appendChild(pt);
+        holder.appendChild(slot);
+        slotPts[key].push(pt);
+      }
+    });
+
+    /* ----- Game state ----- */
+    var phase = 'rolloff'; /* rolloff | choose | play | over */
+    var sides = { you: null, cpu: null };
+    var points = { odd: 0, even: 0 };
+    var turn = 'you';
+    var busy = false;
+    var tally = { you: 0, cpu: 0 };
+    var flashTimer = null;
+
+    function sideColor(side){
+      if (!sides.you) {
+        return side === 'odd' ? PS_COLORS.blue : PS_COLORS.orange;
+      }
+      return (sides.you === side) ? youCol : cpuCol;
+    }
+    function applyColors(){
+      youCol = PS_COLORS[myColorKey] || PS_COLORS.gold;
+      cpuCol = (myColorKey === 'red') ? PS_COLORS.gold : PS_COLORS.red;
+      document.querySelectorAll('.ps-swatch').forEach(function(s){
+        s.setAttribute('aria-pressed', s.getAttribute('data-color') === myColorKey ? 'true' : 'false');
+      });
+      var oc = sideColor('odd'), ec = sideColor('even');
+      colOddEl.style.setProperty('--ca', oc.a);
+      colOddEl.style.setProperty('--cb', oc.b);
+      colEvenEl.style.setProperty('--ca', ec.a);
+      colEvenEl.style.setProperty('--cb', ec.b);
+      renderPoints(null);
+    }
+    document.querySelectorAll('.ps-swatch').forEach(function(s){
+      s.addEventListener('click', function(){ myColorKey = s.getAttribute('data-color'); applyColors(); });
+    });
+    function renderPoints(popSide){
+      scoreOddEl.textContent = points.odd;
+      scoreEvenEl.textContent = points.even;
+      ['odd', 'even'].forEach(function(side){
+        slotPts[side].forEach(function(pt, idx){
+          var on = idx < points[side];
+          pt.classList.toggle('on', on);
+          pt.classList.toggle('pop', on && popSide === side && idx === points[side] - 1);
+        });
+      });
+    }
+    function renderScore(){
+      scoreEl.innerHTML = 'Games won — <strong>You: ' + tally.you + '</strong> · <strong>Computer: ' + tally.cpu + '</strong>';
+    }
+    function flashSide(side){
+      var colEl = side === 'odd' ? colOddEl : colEvenEl;
+      colEl.classList.remove('flash');
+      void colEl.offsetWidth;
+      colEl.classList.add('flash');
+      var col = sideColor(side);
+      flashEl.textContent = side === 'odd' ? 'ODD!' : 'EVEN!';
+      flashEl.style.color = col.a;
+      flashEl.classList.remove('show');
+      void flashEl.offsetWidth;
+      flashEl.classList.add('show');
+      if (flashTimer) { clearTimeout(flashTimer); }
+      flashTimer = setTimeout(function(){ flashEl.classList.remove('show'); colEl.classList.remove('flash'); }, reduced ? 200 : 1000);
+    }
+
+    /* ----- Roll-off ----- */
+    rolloffBtn.addEventListener('click', function(){
+      if (busy || phase === 'choose' || phase === 'play' || phase === 'over') return;
+      ensureCtx();
+      busy = true;
+      rolloffBtn.disabled = true;
+      chooseEl.classList.remove('show');
+      rollResultEl.textContent = 'Rolling…';
+      totalYouEl.textContent = 'Rolling…';
+      totalCpuEl.textContent = 'Rolling…';
+      sndRattle();
+      var y = 0, c = 0, doneCount = 0;
+      function bothDone(){
+        doneCount++;
+        if (doneCount < 2) return;
+        totalYouEl.innerHTML = 'You rolled<br>' + y;
+        totalCpuEl.innerHTML = 'Computer rolled<br>' + c;
+        busy = false;
+        if (y === c) {
+          rollResultEl.textContent = 'Tie at ' + y + ' — roll again!';
+          msgEl.textContent = 'Nobody picks yet — tap Roll the Dice again.';
+          rolloffBtn.disabled = false;
+          return;
+        }
+        if (y > c) {
+          phase = 'choose';
+          rollResultEl.textContent = 'You win the roll-off, ' + y + ' to ' + c + '!';
+          msgEl.textContent = 'Your call — tap ODD or EVEN to take your side.';
+          chooseEl.classList.add('show');
+          sndBlip();
+        } else {
+          rollResultEl.textContent = 'Computer wins the roll-off, ' + c + ' to ' + y + '.';
+          msgEl.textContent = 'The computer is picking its side…';
+          var cpuPick = Math.random() < 0.5 ? 'odd' : 'even';
+          setTimeout(function(){ setSides(cpuPick === 'odd' ? 'even' : 'odd', 'cpu'); }, reduced ? 150 : 1000);
+        }
+      }
+      rollPsDie(dieYEl, function(v){ y = v; bothDone(); });
+      rollPsDie(dieCEl, function(v){ c = v; bothDone(); });
+    });
+    function setSides(youSide, chooser){
+      sides.you = youSide;
+      sides.cpu = (youSide === 'odd') ? 'even' : 'odd';
+      ownerOddEl.textContent = (youSide === 'odd') ? 'YOUR SIDE' : 'COMPUTER';
+      ownerEvenEl.textContent = (youSide === 'even') ? 'YOUR SIDE' : 'COMPUTER';
+      chooseEl.classList.remove('show');
+      rolloffBox.style.display = 'none';
+      phase = 'play';
+      applyColors();
+      sndBlip();
+      if (chooser === 'you') {
+        msgEl.textContent = 'You took ' + youSide.toUpperCase() + '. You picked the side, so you roll first.';
+        turn = 'you';
+        turnEl.textContent = 'Your turn — roll the die!';
+        rollBtn.disabled = false;
+      } else {
+        msgEl.textContent = 'The computer took ' + sides.cpu.toUpperCase() + ' — you are on ' + youSide.toUpperCase() + '. The computer rolls first.';
+        turn = 'cpu';
+        turnEl.textContent = 'The computer\u2019s turn…';
+        rollBtn.disabled = true;
+        setTimeout(cpuPlay, reduced ? 200 : 1100);
+      }
+    }
+    pickOddBtn.addEventListener('click', function(){ if (phase === 'choose') { setSides('odd', 'you'); } });
+    pickEvenBtn.addEventListener('click', function(){ if (phase === 'choose') { setSides('even', 'you'); } });
+
+    /* ----- Play ----- */
+    function doPlayRoll(who){
+      busy = true;
+      rollBtn.disabled = true;
+      sndRattle();
+      rollPsDie(dieEl, function(roll){
+        var res = psApplyRoll(points, roll);
+        renderPoints(res.side);
+        flashSide(res.side);
+        if (res.side === 'odd') { sndDing(); } else { sndDong(); }
+        var scorerName = res.side === 'odd' ? 'ODD' : 'EVEN';
+        msgEl.textContent = (who === 'you' ? 'You' : 'The computer') + ' rolled a ' + roll + ' — ' + scorerName + ' scores a point!';
+        if (res.win) {
+          setTimeout(function(){ celebrate(res.side); }, reduced ? 100 : 700);
+          return;
+        }
+        busy = false;
+        if (who === 'you') {
+          turn = 'cpu';
+          turnEl.textContent = 'The computer\u2019s turn…';
+          setTimeout(cpuPlay, reduced ? 150 : 1050);
+        } else {
+          turn = 'you';
+          turnEl.textContent = 'Your turn — roll the die!';
+          rollBtn.disabled = false;
+        }
+      });
+    }
+    function cpuPlay(){
+      if (phase !== 'play' || busy) return;
+      doPlayRoll('cpu');
+    }
+    function celebrate(winSide){
+      phase = 'over';
+      busy = false;
+      var winnerIsYou = (sides.you === winSide);
+      if (winnerIsYou) { tally.you++; } else { tally.cpu++; }
+      sndFanfare();
+      resultEl.className = 'ps-result show ' + (winnerIsYou ? 'good' : 'bad');
+      resultEl.textContent = (winSide === 'odd' ? 'ODD' : 'EVEN') + ' PLAYER WON!';
+      turnEl.textContent = 'Game over — ' + (winSide === 'odd' ? 'ODD' : 'EVEN') + ' reached 5 points first.';
+      msgEl.textContent = winnerIsYou ? 'That\u2019s your side — you won the game!' : 'That\u2019s the computer\u2019s side this time. Tap New Game for a rematch.';
+      rollBtn.disabled = true;
+      renderScore();
+    }
+    rollBtn.addEventListener('click', function(){
+      if (busy || phase !== 'play' || turn !== 'you') return;
+      ensureCtx();
+      doPlayRoll('you');
+    });
+
+    /* ----- New game ----- */
+    function newGame(){
+      phase = 'rolloff';
+      sides = { you: null, cpu: null };
+      points = { odd: 0, even: 0 };
+      turn = 'you';
+      busy = false;
+      ownerOddEl.textContent = '—';
+      ownerEvenEl.textContent = '—';
+      rolloffBox.style.display = '';
+      chooseEl.classList.remove('show');
+      rolloffBtn.disabled = false;
+      totalYouEl.textContent = 'Ready.';
+      totalCpuEl.textContent = 'Ready.';
+      rollResultEl.textContent = 'Highest roll picks a side — tap Roll the Dice!';
+      setPsDie(dieYEl, 6); setPsDie(dieCEl, 1); setPsDie(dieEl, 6);
+      dieYEl.classList.add('idle'); dieCEl.classList.add('idle'); dieEl.classList.add('idle');
+      resultEl.className = 'ps-result';
+      resultEl.textContent = '';
+      flashEl.classList.remove('show');
+      turnEl.textContent = 'Roll-off first — highest roll picks a side.';
+      msgEl.textContent = 'New game — win the roll-off to pick your side.';
+      rollBtn.disabled = true;
+      applyColors();
+      renderScore();
+    }
+    newBtn.addEventListener('click', newGame);
+    applyColors();
     newGame();
   })();
 </script>
