@@ -101,6 +101,8 @@
   .tab-past-shows:hover{background:#ddd6fe}
   .tab-hit-4{background:linear-gradient(180deg, #f87171, #dc2626); color:#450a0a; box-shadow:0 6px 18px rgba(220,38,38,.35)}
   .tab-hit-4:hover{background:#fca5a5}
+  .tab-add-em-up{background:linear-gradient(180deg, #4ade80, #16a34a); color:#052e12; box-shadow:0 6px 18px rgba(22,163,74,.35)}
+  .tab-add-em-up:hover{background:#86efac}
 
   /* ---------- Sections ---------- */
   section{padding:56px 0 10px}
@@ -814,7 +816,80 @@
   .h4-roll-btn{margin-top:16px; font-size:21px; padding:14px 34px}
   .h4-roll-btn[disabled]{opacity:.55; cursor:wait}
 
-  /* ---------- Lightbox ---------- */
+    /* ---------- Add Em Up ---------- */
+  h2 .accent-green{color:#4ade80}
+  #add-em-up{--a1a:#f5cd5c; --a1b:#f0b93e; --a2a:#fca5a5; --a2b:#dc2626}
+  .ae-game{background:var(--surface); border:2px solid var(--gold); border-radius:16px; padding:24px}
+  .ae-game h3{font-size:28px; margin:0 0 6px}
+  .ae-intro{margin:0; color:var(--ink-soft)}
+  .ae-intro strong{color:var(--ink)}
+  .ae-pick{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin:16px auto 0}
+  .ae-pick-label{font-size:19px; font-weight:800; color:#fff}
+  .ae-swatch{width:42px; height:42px; border-radius:10px; border:2px solid rgba(255,255,255,.4); cursor:pointer; padding:0}
+  .ae-swatch[aria-pressed="true"]{border-color:#fff2c4; box-shadow:0 0 0 3px rgba(245,205,92,.75), 0 0 16px rgba(240,185,62,.6)}
+  .ae-shape-btn{min-width:52px; min-height:48px; padding:6px 10px; border-radius:10px; border:2px solid rgba(255,255,255,.4); background:rgba(5,8,20,.45); cursor:pointer; display:inline-flex; align-items:center; justify-content:center}
+  .ae-shape-btn[aria-pressed="true"]{border-color:#fff2c4; box-shadow:0 0 0 3px rgba(245,205,92,.75), 0 0 16px rgba(240,185,62,.6)}
+  .ae-demo{display:block; width:22px; height:22px; background:linear-gradient(150deg, #e2e8f0, #94a3b8)}
+  .ae-finish,.ae-start{
+    max-width:560px; margin:18px auto 0; padding:10px 14px; border-radius:12px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:58px;
+  }
+  .ae-finish{background:linear-gradient(180deg, #14532d, #052e12); border:2px dashed #4ade80}
+  .ae-start{background:rgba(5,8,20,.45); border:2px dashed rgba(255,255,255,.4)}
+  .ae-zone-name{font-weight:800; letter-spacing:1px; color:#fff; font-size:19px}
+  .ae-zone-pieces{display:flex; gap:8px; align-items:center; min-height:34px}
+  .ae-board{
+    display:grid; grid-template-columns:repeat(7,1fr); gap:6px;
+    max-width:560px; margin:10px auto 0; padding:10px;
+    background:linear-gradient(180deg, var(--royal) 0%, var(--royal-deep) 100%);
+    border:2px solid #16a34a; border-radius:14px;
+    box-shadow:0 14px 34px rgba(0,0,0,.4), inset 0 0 34px rgba(0,0,0,.35);
+  }
+  .ae-cell{
+    position:relative; aspect-ratio:1/1; border-radius:8px; padding:4px;
+    background:rgba(5,8,20,.55); border:2px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ae-num{position:absolute; top:2px; left:5px; font-size:13px; font-weight:800; color:var(--ink-soft)}
+  .ae-tag{position:absolute; left:0; right:0; bottom:2px; text-align:center; font-size:11px; font-weight:800; letter-spacing:.4px}
+  .ae-cell.fwd{background:rgba(22,101,52,.55); border-color:#4ade80}
+  .ae-cell.fwd .ae-tag{color:#86efac}
+  .ae-cell.back{background:rgba(127,29,29,.55); border-color:#f87171}
+  .ae-cell.back .ae-tag{color:#fca5a5}
+  .ae-cell.drop{background:rgba(127,29,29,.55); border-color:#f87171}
+  .ae-cell.drop .ae-tag{color:#fca5a5}
+  .ae-cell.x2{background:rgba(88,28,135,.55); border-color:#d8b4fe}
+  .ae-cell.x2 .ae-tag{color:#e9d5ff}
+  .ae-cell.lose{background:rgba(120,53,15,.6); border-color:#fbbf24}
+  .ae-cell.lose .ae-tag{color:#fde68a}
+  .ae-pieces{display:flex; gap:3px; align-items:center; justify-content:center; z-index:2}
+  .ae-piece{display:block; width:26px; height:26px; box-shadow:0 2px 6px rgba(0,0,0,.5)}
+  .ae-pieces .ae-piece:only-child{width:32px; height:32px}
+  .shape-circle{border-radius:50%}
+  .shape-square{border-radius:5px}
+  .shape-triangle{clip-path:polygon(50% 0, 100% 100%, 0 100%)}
+  .shape-diamond{clip-path:polygon(50% 0, 100% 50%, 50% 100%, 0 50%)}
+  .ae-controls{display:flex; flex-direction:column; align-items:center; margin-top:18px}
+  .die.ae-die{width:84px; height:84px; border-radius:14px; padding:12px}
+  .die.ae-die .pip{width:16px; height:16px}
+  .ae-roll-btn{margin-top:14px; font-size:21px; padding:14px 34px}
+  .ae-roll-btn[disabled]{opacity:.55; cursor:wait}
+  .ae-sound-btn{margin-top:12px}
+  .ae-turn{margin:18px 0 0; text-align:center; font-size:24px; font-weight:800; color:#fff}
+  .ae-result{
+    display:none; align-items:center; justify-content:center;
+    margin:18px auto 0; max-width:560px; padding:14px 20px; border-radius:12px;
+    font-size:clamp(24px,5vw,32px); font-weight:800; letter-spacing:1px; color:#fff; text-align:center;
+  }
+  .ae-result.show{display:flex}
+  .ae-result.good{background:#00a344; border:3px solid #7dffb0; box-shadow:0 0 26px rgba(0,200,83,.55)}
+  .ae-result.bad{background:#d21f14; border:3px solid #ffb3ab; box-shadow:0 0 26px rgba(238,32,21,.55)}
+  .ae-msg{margin:16px 0 0; font-size:21px; font-weight:800; color:var(--gold-ink); min-height:1.5em; text-align:center}
+  .ae-new{display:block; margin:16px auto 0}
+  .ae-score{text-align:center; color:var(--ink-soft); font-size:18px; margin:14px 0 0}
+  .ae-score strong{color:var(--gold-ink)}
+
+/* ---------- Lightbox ---------- */
   dialog#viewer{
     border:none; padding:0; background:transparent; max-width:96vw; width:1100px;
   }
@@ -842,6 +917,7 @@
     <a class="btn tab-chuck-tac-toe" href="#chuck-tac-toe" data-goatcounter-click="play-chuck-tac-toe" data-goatcounter-title="Play Chuck-Tac-Toe">Play Chuck-Tac-Toe</a>
     <a class="btn tab-whats-next" href="#whats-next" data-goatcounter-click="play-whats-next" data-goatcounter-title="Play What's Next">Play What's Next</a>
     <a class="btn tab-hit-4" href="#hit-4" data-goatcounter-click="play-hit-4" data-goatcounter-title="Play Hit 4">Play Hit 4</a>
+    <a class="btn tab-add-em-up" href="#add-em-up" data-goatcounter-click="play-add-em-up" data-goatcounter-title="Play Add Em Up">Play Add Em Up</a>
     <a class="btn btn-ghost" href="#contact">Contact Chuck</a>
     <a class="btn tab-sponsor" href="#sponsors">Sponsors &amp; Donations</a>
   </div>
@@ -1256,7 +1332,59 @@
     </div>
   </section>
 
-  <!-- TOURNAMENT -->
+    <!-- ADD EM UP -->
+  <section id="add-em-up" aria-labelledby="ae-h">
+    <h2 id="ae-h">Add Em <span class="accent-green">Up</span></h2>
+    <div class="rule"></div>
+    <p class="section-sub"><strong>How to play:</strong> Chuck's own board game, right here. Race your piece from the <strong>START</strong> box, up the snake track from <strong>1 to 35</strong>, and into the <strong>FINISH</strong> above the top row — you don't need an exact roll, just get <strong>past 35</strong>. One die, one roll per turn. Watch the special spaces: <strong>6 and 21</strong> move you forward 3, <strong>15 and 31</strong> move you back 3, <strong>25 flushes you down to 18</strong>, <strong>14 is times-two</strong> — your roll moves you again — and <strong>35 makes you lose a turn</strong>. Specials chain: land on another special and it goes off too.</p>
+
+    <div class="ae-game">
+      <h3>Play Add Em Up Right Here</h3>
+      <p class="ae-intro">You against the computer. First, <strong>pick your piece</strong> — your color and your shape — then roll the die and race. You can hear every step your piece takes, and every special space has its own sound. Land on <strong>25</strong> and you get flushed down to 18!</p>
+
+      <div class="ae-pick" role="group" aria-label="Choose the color of your piece">
+        <span class="ae-pick-label">Your color:</span>
+        <button type="button" class="ae-swatch" data-color="gold" aria-pressed="true" aria-label="Play with a gold piece" style="background:linear-gradient(150deg,#f5cd5c,#f0b93e)"></button>
+        <button type="button" class="ae-swatch" data-color="blue" aria-pressed="false" aria-label="Play with a blue piece" style="background:linear-gradient(150deg,#7dd3fc,#2563eb)"></button>
+        <button type="button" class="ae-swatch" data-color="green" aria-pressed="false" aria-label="Play with a green piece" style="background:linear-gradient(150deg,#86efac,#16a34a)"></button>
+        <button type="button" class="ae-swatch" data-color="purple" aria-pressed="false" aria-label="Play with a purple piece" style="background:linear-gradient(150deg,#d8b4fe,#7c3aed)"></button>
+        <button type="button" class="ae-swatch" data-color="orange" aria-pressed="false" aria-label="Play with an orange piece" style="background:linear-gradient(150deg,#fdba74,#ea580c)"></button>
+        <button type="button" class="ae-swatch" data-color="pink" aria-pressed="false" aria-label="Play with a pink piece" style="background:linear-gradient(150deg,#f9a8d4,#db2777)"></button>
+        <button type="button" class="ae-swatch" data-color="red" aria-pressed="false" aria-label="Play with a red piece" style="background:linear-gradient(150deg,#fca5a5,#dc2626)"></button>
+      </div>
+      <div class="ae-pick" role="group" aria-label="Choose the shape of your piece">
+        <span class="ae-pick-label">Your shape:</span>
+        <button type="button" class="ae-shape-btn" data-shape="circle" aria-pressed="true" aria-label="Circle piece"><span class="ae-demo shape-circle"></span></button>
+        <button type="button" class="ae-shape-btn" data-shape="square" aria-pressed="false" aria-label="Square piece"><span class="ae-demo shape-square"></span></button>
+        <button type="button" class="ae-shape-btn" data-shape="triangle" aria-pressed="false" aria-label="Triangle piece"><span class="ae-demo shape-triangle"></span></button>
+        <button type="button" class="ae-shape-btn" data-shape="diamond" aria-pressed="false" aria-label="Diamond piece"><span class="ae-demo shape-diamond"></span></button>
+      </div>
+
+      <div class="ae-finish" id="ae-finish">
+        <span class="ae-zone-name">FINISH — past 35 wins!</span>
+        <span class="ae-zone-pieces" id="ae-finish-pieces"></span>
+      </div>
+      <div class="ae-board" id="ae-board" role="group" aria-label="The Add Em Up board — a snake track of 35 spaces. Space 1 is bottom left, space 35 is top right."></div>
+      <div class="ae-start" id="ae-start">
+        <span class="ae-zone-name">START</span>
+        <span class="ae-zone-pieces" id="ae-start-pieces"></span>
+      </div>
+
+      <div class="ae-controls">
+        <div class="die ae-die idle" id="ae-die" aria-hidden="true"></div>
+        <button type="button" class="btn btn-gold ae-roll-btn" id="ae-roll">Roll the Die</button>
+        <button type="button" class="btn btn-ghost ae-sound-btn" id="ae-sound" aria-pressed="true">Sound: ON</button>
+      </div>
+
+      <p class="ae-turn" id="ae-turn">Your turn — roll the die!</p>
+      <div class="ae-result" id="ae-result" aria-live="polite"></div>
+      <p class="ae-msg" id="ae-msg" aria-live="polite">New game — pick your piece, then roll the die.</p>
+      <button type="button" class="btn btn-gold ae-new" id="ae-new">New Game</button>
+      <p class="ae-score" id="ae-score"></p>
+    </div>
+  </section>
+
+<!-- TOURNAMENT -->
   <section id="tournament" aria-labelledby="tournament-h">
     <h2 id="tournament-h">March Madness <span class="accent">Chuck-Tac-Toe</span></h2>
     <div class="rule"></div>
@@ -3059,6 +3187,371 @@
     newGame();
   })();
 </script>
+<script>
+  (function(){
+    var boardEl = document.getElementById('ae-board');
+    var startPiecesEl = document.getElementById('ae-start-pieces');
+    var finishPiecesEl = document.getElementById('ae-finish-pieces');
+    var dieEl = document.getElementById('ae-die');
+    var rollBtn = document.getElementById('ae-roll');
+    var soundBtn = document.getElementById('ae-sound');
+    var turnEl = document.getElementById('ae-turn');
+    var msgEl = document.getElementById('ae-msg');
+    var resultEl = document.getElementById('ae-result');
+    var scoreEl = document.getElementById('ae-score');
+    var newBtn = document.getElementById('ae-new');
+    var sectionEl = document.getElementById('add-em-up');
+    if (!boardEl || !dieEl || !rollBtn || !turnEl || !msgEl || !resultEl || !scoreEl || !newBtn) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ----- The board: special spaces, exactly like Chuck's whiteboard ----- */
+    var AE_SPECIALS = {
+      6:  { k: 'fwd',  n: 3, tag: 'FORWARD 3' },
+      21: { k: 'fwd',  n: 3, tag: 'FORWARD 3' },
+      15: { k: 'back', n: 3, tag: 'BACK 3' },
+      31: { k: 'back', n: 3, tag: 'BACK 3' },
+      25: { k: 'drop', to: 18, tag: 'DROP TO 18' },
+      14: { k: 'x2',   tag: 'TIMES TWO' },
+      35: { k: 'lose', tag: 'LOSE A TURN' }
+    };
+    var AE_SPECIAL_WORDS = {
+      6: 'move forward 3 spaces', 21: 'move forward 3 spaces',
+      15: 'move back 3 spaces', 31: 'move back 3 spaces',
+      25: 'drop down to 18', 14: 'times two — your roll moves you again',
+      35: 'lose a turn'
+    };
+
+    /* Pure move resolver: given a start space and a die roll, list every
+       event that happens, in order. Specials chain into each other. */
+    function aeResolvePath(startPos, roll){
+      var events = [], pos = startPos, pending = roll, fast = false, guard = 0;
+      while (true) {
+        while (pending > 0) {
+          pos++; pending--;
+          if (pos > 35) { events.push({ t: 'win' }); return { events: events, end: 99, win: true, loseTurn: false }; }
+          events.push({ t: 'step', to: pos, fast: fast });
+        }
+        var sp = AE_SPECIALS[pos];
+        if (!sp) return { events: events, end: pos, win: false, loseTurn: false };
+        guard++; if (guard > 8) return { events: events, end: pos, win: false, loseTurn: false };
+        if (sp.k === 'fwd') { events.push({ t: 'special', kind: 'fwd', at: pos }); pending = sp.n; fast = false; }
+        else if (sp.k === 'back') {
+          events.push({ t: 'special', kind: 'back', at: pos });
+          for (var j = 0; j < sp.n; j++) { pos--; events.push({ t: 'stepback', to: pos }); }
+        }
+        else if (sp.k === 'drop') { events.push({ t: 'special', kind: 'drop', at: pos }); pos = sp.to; events.push({ t: 'drop', to: pos }); }
+        else if (sp.k === 'x2') { events.push({ t: 'special', kind: 'x2', at: pos }); pending = roll; fast = true; }
+        else if (sp.k === 'lose') { events.push({ t: 'special', kind: 'lose', at: pos }); return { events: events, end: pos, win: false, loseTurn: true }; }
+      }
+    }
+
+    /* ----- Build the snake board: 1 bottom-left up to 35 top-right ----- */
+    var cellEls = {};
+    var displayRows = [
+      [29, 30, 31, 32, 33, 34, 35],
+      [28, 27, 26, 25, 24, 23, 22],
+      [15, 16, 17, 18, 19, 20, 21],
+      [14, 13, 12, 11, 10, 9, 8],
+      [1, 2, 3, 4, 5, 6, 7]
+    ];
+    displayRows.forEach(function(row){
+      row.forEach(function(n){
+        var cell = document.createElement('div');
+        var sp = AE_SPECIALS[n];
+        cell.className = 'ae-cell' + (sp ? ' ' + sp.k : '');
+        var num = document.createElement('span');
+        num.className = 'ae-num';
+        num.textContent = n;
+        cell.appendChild(num);
+        if (sp) {
+          var tag = document.createElement('span');
+          tag.className = 'ae-tag';
+          tag.textContent = sp.tag;
+          cell.appendChild(tag);
+          cell.setAttribute('aria-label', 'Space ' + n + ' — ' + AE_SPECIAL_WORDS[n]);
+        } else {
+          cell.setAttribute('aria-label', 'Space ' + n);
+        }
+        var holder = document.createElement('span');
+        holder.className = 'ae-pieces';
+        cell.appendChild(holder);
+        boardEl.appendChild(cell);
+        cellEls[n] = holder;
+      });
+    });
+
+    /* ----- The die ----- */
+    var PIPS = {1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8]};
+    for (var pi = 0; pi < 9; pi++) {
+      var pip = document.createElement('span');
+      pip.className = 'pip';
+      dieEl.appendChild(pip);
+    }
+    function setDie(v){
+      var on = PIPS[v] || [];
+      var pips = dieEl.querySelectorAll('.pip');
+      for (var i = 0; i < pips.length; i++) {
+        if (on.indexOf(i) !== -1) { pips[i].classList.add('on'); } else { pips[i].classList.remove('on'); }
+      }
+      dieEl.classList.remove('idle');
+    }
+    setDie(6);
+
+    /* ----- Sounds: every spot has its own, all made right here ----- */
+    var actx = null, soundOn = true;
+    function ensureCtx(){
+      if (!actx) {
+        try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+      }
+      if (actx && actx.state === 'suspended') { actx.resume(); }
+      return actx;
+    }
+    if (sectionEl) { sectionEl.addEventListener('pointerdown', ensureCtx); }
+    function tone(freq, dur, type, vol, delay, slideTo){
+      if (!soundOn || !ensureCtx()) return;
+      try {
+        var t0 = actx.currentTime + (delay || 0);
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, t0);
+        if (slideTo) { o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur); }
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t0); o.stop(t0 + dur + 0.05);
+      } catch (e) {}
+    }
+    function noise(dur, fromFreq, toFreq, vol, delay, type){
+      if (!soundOn || !ensureCtx()) return;
+      try {
+        var t0 = actx.currentTime + (delay || 0);
+        var len = Math.max(1, Math.floor(actx.sampleRate * dur));
+        var buf = actx.createBuffer(1, len, actx.sampleRate);
+        var d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) { d[i] = Math.random() * 2 - 1; }
+        var srcN = actx.createBufferSource(); srcN.buffer = buf;
+        var f = actx.createBiquadFilter(); f.type = type || 'lowpass';
+        f.frequency.setValueAtTime(fromFreq, t0);
+        if (toFreq) { f.frequency.exponentialRampToValueAtTime(toFreq, t0 + dur); }
+        var g = actx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        srcN.connect(f); f.connect(g); g.connect(actx.destination);
+        srcN.start(t0); srcN.stop(t0 + dur + 0.05);
+      } catch (e) {}
+    }
+    var tickAlt = false;
+    function sndTick(back){
+      tickAlt = !tickAlt;
+      tone(back ? 850 : (tickAlt ? 1500 : 1900), 0.03, 'square', 0.10);
+    }
+    function sndRattle(){
+      for (var i = 0; i < 9; i++) { noise(0.05, 2600, 1800, 0.20 - i * 0.015, i * 0.05 + Math.random() * 0.015, 'bandpass'); }
+    }
+    function sndFlush(){
+      noise(1.25, 2600, 240, 0.30, 0, 'lowpass');
+      tone(150, 0.5, 'sine', 0.16, 0.45, 70);
+      tone(120, 0.45, 'sine', 0.14, 0.82, 62);
+    }
+    function sndZoom(){ tone(300, 0.35, 'sine', 0.20, 0, 950); noise(0.3, 900, 3200, 0.10, 0, 'highpass'); }
+    function sndSlide(){ tone(850, 0.28, 'sine', 0.18, 0, 500); tone(500, 0.3, 'sine', 0.18, 0.26, 270); }
+    function sndChime(){ tone(660, 0.1, 'square', 0.14, 0); tone(880, 0.1, 'square', 0.14, 0.09); tone(1320, 0.16, 'square', 0.14, 0.18); }
+    function sndBuzzer(){ tone(130, 0.5, 'sawtooth', 0.16, 0); tone(196, 0.8, 'sine', 0.20, 0.5); }
+    function sndFanfare(){
+      tone(523, 0.13, 'triangle', 0.22, 0); tone(659, 0.13, 'triangle', 0.22, 0.13);
+      tone(784, 0.13, 'triangle', 0.22, 0.26); tone(1047, 0.4, 'triangle', 0.24, 0.39);
+    }
+    if (soundBtn) {
+      soundBtn.addEventListener('click', function(){
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? 'Sound: ON' : 'Sound: OFF';
+        soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        if (soundOn) { sndTick(false); }
+      });
+    }
+
+    /* ----- Pieces: pick your color and shape ----- */
+    var AE_COLORS = {
+      gold:   { name: 'gold',   a: '#f5cd5c', b: '#f0b93e' },
+      blue:   { name: 'blue',   a: '#7dd3fc', b: '#2563eb' },
+      green:  { name: 'green',  a: '#86efac', b: '#16a34a' },
+      purple: { name: 'purple', a: '#d8b4fe', b: '#7c3aed' },
+      orange: { name: 'orange', a: '#fdba74', b: '#ea580c' },
+      pink:   { name: 'pink',   a: '#f9a8d4', b: '#db2777' },
+      red:    { name: 'red',    a: '#fca5a5', b: '#dc2626' }
+    };
+    var myColorKey = 'gold', myShape = 'circle';
+    var youCol = AE_COLORS.gold, cpuCol = AE_COLORS.red, cpuShape = 'square';
+    function applyPiece(){
+      youCol = AE_COLORS[myColorKey] || AE_COLORS.gold;
+      cpuCol = (myColorKey === 'red') ? AE_COLORS.gold : AE_COLORS.red;
+      cpuShape = (myShape === 'circle') ? 'square' : 'circle';
+      if (sectionEl) {
+        sectionEl.style.setProperty('--a1a', youCol.a);
+        sectionEl.style.setProperty('--a1b', youCol.b);
+        sectionEl.style.setProperty('--a2a', cpuCol.a);
+        sectionEl.style.setProperty('--a2b', cpuCol.b);
+      }
+      document.querySelectorAll('.ae-swatch').forEach(function(s){
+        s.setAttribute('aria-pressed', s.getAttribute('data-color') === myColorKey ? 'true' : 'false');
+      });
+      document.querySelectorAll('.ae-shape-btn').forEach(function(s){
+        s.setAttribute('aria-pressed', s.getAttribute('data-shape') === myShape ? 'true' : 'false');
+      });
+      render();
+    }
+    document.querySelectorAll('.ae-swatch').forEach(function(s){
+      s.addEventListener('click', function(){ myColorKey = s.getAttribute('data-color'); applyPiece(); });
+    });
+    document.querySelectorAll('.ae-shape-btn').forEach(function(s){
+      s.addEventListener('click', function(){ myShape = s.getAttribute('data-shape'); applyPiece(); });
+    });
+
+    /* ----- Game state and rendering ----- */
+    var pos = { you: 0, cpu: 0 };
+    var skip = { you: false, cpu: false };
+    var over = false, busy = false;
+    var tally = { you: 0, cpu: 0 };
+    function makePiece(who){
+      var p = document.createElement('span');
+      var col = who === 'you' ? youCol : cpuCol;
+      var shape = who === 'you' ? myShape : cpuShape;
+      p.className = 'ae-piece shape-' + shape;
+      p.style.background = 'linear-gradient(150deg, ' + col.a + ', ' + col.b + ')';
+      p.setAttribute('aria-label', who === 'you' ? 'Your ' + col.name + ' ' + shape + ' piece' : 'The computer\u2019s ' + col.name + ' ' + shape + ' piece');
+      return p;
+    }
+    function render(){
+      startPiecesEl.innerHTML = '';
+      finishPiecesEl.innerHTML = '';
+      for (var n = 1; n <= 35; n++) { cellEls[n].innerHTML = ''; }
+      ['you', 'cpu'].forEach(function(who){
+        var p = makePiece(who);
+        if (pos[who] === 0) { startPiecesEl.appendChild(p); }
+        else if (pos[who] >= 99) { finishPiecesEl.appendChild(p); }
+        else { cellEls[pos[who]].appendChild(p); }
+      });
+    }
+    function renderScore(){
+      scoreEl.innerHTML = 'Games won — <strong>You: ' + tally.you + '</strong> · <strong>Computer: ' + tally.cpu + '</strong>';
+    }
+    function whoName(who){ return who === 'you' ? 'You' : 'The computer'; }
+
+    /* ----- Playing a turn: roll, walk the path, land, specials ----- */
+    function playEvents(who, res, roll, done){
+      var i = 0;
+      function next(){
+        if (i >= res.events.length) { done(); return; }
+        var ev = res.events[i++];
+        var delay = reduced ? 50 : 300;
+        if (ev.t === 'step') {
+          pos[who] = ev.to; render(); sndTick(false);
+          delay = reduced ? 40 : (ev.fast ? 140 : 300);
+        } else if (ev.t === 'stepback') {
+          pos[who] = ev.to; render(); sndTick(true);
+          delay = reduced ? 40 : 260;
+        } else if (ev.t === 'drop') {
+          pos[who] = ev.to; render();
+          msgEl.textContent = whoName(who) + ' got FLUSHED down to 18!';
+          delay = reduced ? 60 : 700;
+        } else if (ev.t === 'special') {
+          if (ev.kind === 'fwd') { sndZoom(); msgEl.textContent = whoName(who) + ' landed on ' + ev.at + ' — move FORWARD 3!'; delay = 480; }
+          else if (ev.kind === 'back') { sndSlide(); msgEl.textContent = whoName(who) + ' landed on ' + ev.at + ' — move BACK 3.'; delay = 520; }
+          else if (ev.kind === 'drop') { sndFlush(); msgEl.textContent = whoName(who) + ' landed on 25 — FLUSHED!'; delay = 380; }
+          else if (ev.kind === 'x2') { sndChime(); msgEl.textContent = whoName(who) + ' landed on 14 — TIMES TWO! Move ' + roll + ' again!'; delay = 520; }
+          else if (ev.kind === 'lose') { sndBuzzer(); msgEl.textContent = whoName(who) + ' landed on 35 — LOSE A TURN!'; delay = 650; }
+        } else if (ev.t === 'win') {
+          pos[who] = 99; render(); sndFanfare();
+          msgEl.textContent = whoName(who) + ' rolled past 35 — into the FINISH!';
+          delay = 500;
+        }
+        setTimeout(next, delay);
+      }
+      next();
+    }
+    function finishGame(who){
+      over = true; busy = false;
+      if (who === 'you') { tally.you++; } else { tally.cpu++; }
+      resultEl.className = 'ae-result show ' + (who === 'you' ? 'good' : 'bad');
+      resultEl.textContent = who === 'you' ? 'YOU WIN! You raced past 35 first!' : 'THE COMPUTER WINS — it got past 35 first.';
+      turnEl.textContent = 'Game over — tap New Game to race again.';
+      rollBtn.disabled = true;
+      renderScore();
+    }
+    function doRoll(who, after){
+      busy = true;
+      rollBtn.disabled = true;
+      sndRattle();
+      var roll = 1 + Math.floor(Math.random() * 6);
+      var spins = 0;
+      var spinTimer = setInterval(function(){
+        setDie(1 + Math.floor(Math.random() * 6));
+        spins++;
+        if (spins >= 8) {
+          clearInterval(spinTimer);
+          setDie(roll);
+          msgEl.textContent = whoName(who) + ' rolled a ' + roll + '.';
+          var res = aeResolvePath(pos[who], roll);
+          setTimeout(function(){
+            playEvents(who, res, roll, function(){
+              if (res.win) { finishGame(who); return; }
+              if (res.loseTurn) { skip[who] = true; }
+              busy = false;
+              after();
+            });
+          }, reduced ? 60 : 350);
+        }
+      }, 70);
+    }
+    function startPlayerTurn(){
+      if (over) return;
+      if (skip.you) {
+        skip.you = false;
+        turnEl.textContent = 'You landed on 35 last time — you lose this turn.';
+        msgEl.textContent = 'Turn skipped. The computer goes again.';
+        sndBuzzer();
+        setTimeout(cpuTurn, reduced ? 200 : 1400);
+        return;
+      }
+      turnEl.textContent = 'Your turn — roll the die!';
+      rollBtn.disabled = false;
+    }
+    function cpuTurn(){
+      if (over) return;
+      if (skip.cpu) {
+        skip.cpu = false;
+        turnEl.textContent = 'The computer landed on 35 last time — it loses this turn.';
+        msgEl.textContent = 'The computer\u2019s turn is skipped. Your roll!';
+        setTimeout(startPlayerTurn, reduced ? 200 : 1400);
+        return;
+      }
+      turnEl.textContent = 'The computer\u2019s turn…';
+      doRoll('cpu', function(){ startPlayerTurn(); });
+    }
+    rollBtn.addEventListener('click', function(){
+      if (busy || over) return;
+      ensureCtx();
+      doRoll('you', function(){ setTimeout(cpuTurn, reduced ? 150 : 800); });
+    });
+    function newGame(){
+      pos = { you: 0, cpu: 0 };
+      skip = { you: false, cpu: false };
+      over = false; busy = false;
+      resultEl.className = 'ae-result';
+      resultEl.textContent = '';
+      msgEl.textContent = 'New game — pick your piece, then roll the die.';
+      setDie(6);
+      render();
+      renderScore();
+      startPlayerTurn();
+    }
+    newBtn.addEventListener('click', newGame);
+    applyPiece();
+    newGame();
+  })();
+</script>
+
 <script data-goatcounter="https://thekingofdice.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 </body>
