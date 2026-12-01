@@ -1161,6 +1161,44 @@
     background:var(--gold-bright); color:#241a00; border:none; border-radius:10px;
     font-size:18px; font-weight:800; padding:10px 22px; cursor:pointer; font-family:inherit;
   }
+
+  /* ===== MADE MEN (members only) ===== */
+  .tab-made-men{background:linear-gradient(180deg, #7f1d1d, #450a0a); color:#fde68a; box-shadow:0 6px 18px rgba(127,29,29,.45); border:1px solid #b45309}
+  .tab-made-men:hover{background:#991b1b}
+  #made-men .mm-lock-note{color:#fca5a5; font-weight:700}
+  .mm-gate{max-width:520px; margin:18px auto; background:#1c0a0a; border:1px solid #7f1d1d; border-radius:14px; padding:22px; text-align:center}
+  .mm-gate input{width:100%; box-sizing:border-box; padding:12px; font-size:18px; text-align:center; letter-spacing:2px; border-radius:10px; border:1px solid #b45309; background:#0b0b10; color:#fde68a; margin:10px 0}
+  .mm-btn{display:inline-block; padding:11px 22px; border-radius:10px; border:1px solid #b45309; background:linear-gradient(180deg,#991b1b,#7f1d1d); color:#fde68a; font-weight:800; font-size:16px; cursor:pointer}
+  .mm-btn:hover{background:#b91c1c}
+  .mm-btn:disabled{opacity:.45; cursor:not-allowed}
+  .mm-btn.small{padding:7px 12px; font-size:14px}
+  .mm-btn.ghosty{background:#26262e; border-color:#52525b; color:#e4e4e7}
+  .mm-topbar{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:#17171c; border:1px solid #3f3f46; border-radius:12px; padding:12px 16px; margin:16px 0}
+  .mm-cash{font-size:22px; font-weight:900; color:#fbbf24}
+  .mm-power{font-size:18px; font-weight:800; color:#e4e4e7}
+  .mm-h3{margin:22px 0 6px; font-size:22px}
+  .mm-crewslots{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:10px 0}
+  .mm-slot{background:#17171c; border:1px dashed #52525b; border-radius:12px; padding:12px; text-align:center; min-height:86px}
+  .mm-slot.filled{border:1px solid #b45309; background:#1c1410}
+  .mm-slot .mm-slot-name{font-weight:800; color:#fde68a}
+  .mm-slot .mm-slot-sub{font-size:13px; color:#a1a1aa}
+  .mm-synergy{color:#fca5a5; font-weight:700; margin:6px 0}
+  .mm-jobs{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; margin:10px 0}
+  .mm-job{background:#17171c; border:1px solid #3f3f46; border-radius:12px; padding:14px}
+  .mm-job h4{margin:0 0 4px; font-size:17px; color:#fde68a}
+  .mm-job p{margin:0 0 10px; font-size:14px; color:#d4d4d8}
+  .mm-result{min-height:24px; font-weight:700; color:#86efac; margin:8px 0}
+  .mm-org-h{margin:26px 0 4px; font-size:20px; color:#fca5a5; border-bottom:1px solid #7f1d1d; padding-bottom:4px}
+  .mm-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; margin:12px 0}
+  .mm-card{background:#17171c; border:1px solid #3f3f46; border-radius:14px; padding:14px}
+  .mm-card.increw{border-color:#b45309; box-shadow:0 0 0 1px #b45309 inset}
+  .mm-card h4{margin:0; font-size:17px; color:#fff}
+  .mm-card .mm-nick{color:#fbbf24; font-weight:700}
+  .mm-card .mm-meta{font-size:13px; color:#a1a1aa; margin:2px 0 8px}
+  .mm-card .mm-stats{font-size:14px; color:#e4e4e7; margin:6px 0}
+  .mm-card .mm-sig{font-size:14px; color:#fca5a5; margin:6px 0}
+  .mm-card .mm-rank{font-weight:800; color:#86efac}
+  .mm-card .mm-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
 </style>
 </head>
 <body>
@@ -1182,6 +1220,7 @@
     <a class="btn tab-if-you-know" href="#if-you-know" data-goatcounter-click="play-if-you-know" data-goatcounter-title="Play If You Know U Go">Play If You Know U Go</a>
     <a class="btn tab-chuck-the-ball" href="#chuck-the-ball" data-goatcounter-click="play-chuck-the-ball" data-goatcounter-title="Play Chuck the BALL!">Play Chuck the BALL!</a>
     <a class="btn btn-ghost" href="#contact">Contact Chuck</a>
+    <a class="btn tab-made-men" href="#made-men" data-goatcounter-click="made-men-gate" data-goatcounter-title="Made Men (Members)">&#128272; Made Men &mdash; Members</a>
     <a class="btn tab-sponsor" href="#sponsors">Sponsors &amp; Donations</a>
   </div>
 
@@ -1977,6 +2016,44 @@
       <li><strong>The regions:</strong> Each 16-player region sends its champion to the Final Four.</li>
       <li><strong>Want a spot?</strong> Entry is 10K diamonds. Find Chuck live on Tagged to claim your number before the bracket fills.</li>
     </ul>
+  </section>
+
+
+  <!-- MADE MEN (MEMBERS ONLY) -->
+  <section id="made-men" aria-labelledby="mm-h">
+    <h2 id="mm-h">Made <span class="accent">Men</span> &#128272;</h2>
+    <div class="rule"></div>
+    <p class="section-sub">Chuck&rsquo;s crew-building game. Collect gangsters from every organization in the underworld, build your crew of five, and rank them up from Associate to Boss. <span class="mm-lock-note">Members only &mdash; you need the code from Chuck to get in.</span></p>
+
+    <div class="mm-gate" id="mm-gate">
+      <p style="margin:0; font-size:18px;"><strong>This door is locked.</strong></p>
+      <p style="margin:6px 0 0; color:#d4d4d8;">Chuck hands the code out to his subscribers and viewers on Tagged. Got the code? Type it here.</p>
+      <input id="mm-code" type="text" placeholder="ENTER CODE" autocomplete="off" />
+      <br />
+      <button class="mm-btn" id="mm-unlock" type="button">Unlock Made Men</button>
+      <p id="mm-gate-msg" style="min-height:22px; color:#fca5a5; font-weight:700;"></p>
+    </div>
+
+    <div id="mm-app" hidden>
+      <div class="mm-topbar">
+        <span class="mm-cash">Cash: $<span id="mm-cash">0</span></span>
+        <span class="mm-power">Crew Power: <span id="mm-power">0</span></span>
+        <button class="mm-btn small ghosty" id="mm-sound" type="button">Sound: ON</button>
+      </div>
+
+      <h3 class="mm-h3">Your Crew (pick 5)</h3>
+      <div class="mm-crewslots" id="mm-crewslots"></div>
+      <p class="mm-synergy" id="mm-synergy"></p>
+      <p style="color:#d4d4d8; margin:4px 0;">Same organization, bigger bonus: 2 together = Connected (+5% job pay), 3 = Family (+12%), 4 or 5 = Made (+25%). Every Boss and Money Man in the crew adds +5% job pay.</p>
+
+      <h3 class="mm-h3">Jobs &mdash; earn cash, rank up your crew</h3>
+      <p class="mm-result" id="mm-result"></p>
+      <div class="mm-jobs" id="mm-jobs"></div>
+
+      <h3 class="mm-h3">The Roster &mdash; 32 made members, 8 organizations</h3>
+      <p style="color:#d4d4d8;">Tap <strong>Add to Crew</strong> to build your five. Spend cash to <strong>Promote</strong>: Associate &rarr; Soldier &rarr; Capo &rarr; Underboss &rarr; Boss. Every rank makes a member stronger.</p>
+      <div id="mm-roster"></div>
+    </div>
   </section>
 
   <!-- CONTACT -->
@@ -5534,6 +5611,281 @@
     }
     newBtn.addEventListener('click', newMatch);
     newMatch();
+  })();
+</script>
+
+
+<script>
+  // ===== MADE MEN (members only) =====
+  (function () {
+    var CODE = "MADEMEN";
+    var RANKS = ["Associate", "Soldier", "Capo", "Underboss", "Boss"];
+    var PROMOTE_COST = [100, 250, 600, 1500]; // cost to go from rank i to i+1
+    var ORGS = {
+      commission: "The Commission \u2014 New York Families",
+      outfit: "The Outfit \u2014 Prohibition Chicago",
+      triad: "The Jade Triad \u2014 San Francisco / Hong Kong",
+      bratva: "The Bratva \u2014 Brighton Beach",
+      cartel: "Los Reyes Cartel \u2014 The Border",
+      yakuza: "The Kurogane-Kai \u2014 Yakuza",
+      irish: "The Hell\u2019s Kitchen Crew \u2014 Irish Mob",
+      bikers: "The Iron Horsemen MC \u2014 Outlaw Bikers"
+    };
+    // id, name, nickname, org, role, signature move, pwr, spd, grt
+    var CHARS = [
+      ["salerno","Don Vittorio Salerno","The Ghost","commission","Boss","The Sit-Down",7,5,9],
+      ["russo","Marco Russo","Meat Hook","commission","Enforcer","Human Shield",8,3,10],
+      ["benedetto","Sal Benedetto","Silent Sal","commission","Hitman","One and Done",10,7,4],
+      ["klein","Felix Klein","The Ledger","commission","Money Man","Cook the Books",3,6,6],
+      ["doyle","Frankie Doyle","Fingers","outfit","Boss","Speakeasy Ambush",7,6,8],
+      ["kowalski","Tommy Kowalski","Two Guns","outfit","Hitman","Chicago Typewriter",9,8,4],
+      ["malone","Rose Malone","Rosie","outfit","Driver","Bootleg Run",4,10,5],
+      ["boone","Walter Boone","Preacher","outfit","Fixer","Absolution",4,5,8],
+      ["wei","Madame Lin Wei","The Jade Empress","triad","Boss","Dragon\u2019s Due",7,6,8],
+      ["bao","Chen Bao","Needles","triad","Hitman","A Thousand Cuts",9,8,4],
+      ["lau","Lucky Lau","Lucky","triad","Money Man","Loaded Dice",3,7,6],
+      ["zhang","Mei Zhang","Sparrow","triad","Driver","Ghost Route",4,10,5],
+      ["sokolov","Viktor Sokolov","The Bear","bratva","Boss","Siberian Winter",8,4,9],
+      ["petrov","Ivan Petrov","The Mountain","bratva","Enforcer","Bear Hug",9,2,10],
+      ["volkova","Anya Volkova","The Widow","bratva","Hitman","Cold Kiss",10,7,3],
+      ["antonov","Grigori Antonov","The Professor","bratva","Fixer","Field Surgery",4,5,8],
+      ["reyes","Alejandro Reyes","El Rey","cartel","Boss","Plata o Plomo",8,5,8],
+      ["mora","Diego Mora","El Fantasma","cartel","Hitman","From Nowhere",10,8,3],
+      ["vega","Carmen Vega","La Contadora","cartel","Money Man","Narco Economics",3,6,6],
+      ["fuentes","Rosa Fuentes","La Bala","cartel","Driver","Border Run",5,10,4],
+      ["kurogane","Kazuo Kurogane","The Steel Dragon","yakuza","Boss","Dragon\u2019s Oath",8,5,8],
+      ["ishikawa","Ren Ishikawa","The Blade","yakuza","Hitman","One Stroke",10,7,4],
+      ["tanaka","Yuki Tanaka","The Snow Fox","yakuza","Fixer","Velvet Net",4,7,7],
+      ["nakamura","Hiro Nakamura","Eight Ball","yakuza","Money Man","House Rules",3,6,6],
+      ["orourke","Seamus O\u2019Rourke","The Dock King","irish","Boss","Last Call",7,5,9],
+      ["flanagan","Mickey Flanagan","Knuckles","irish","Enforcer","Haymaker",9,3,9],
+      ["kane","Bridget Kane","The Banshee","irish","Money Man","Numbers Game",3,6,6],
+      ["reilly","Tommy Reilly","Two Pints","irish","Driver","Back Alley Shortcut",4,9,5],
+      ["dawson","Earl Dawson","Hammer, the Prez","bikers","Boss","Rolling Thunder",8,4,8],
+      ["mercer","Cole Mercer","Deadeye","bikers","Hitman","Highway Ambush",10,6,4],
+      ["delgado","Ray Delgado","Wrench","bikers","Fixer","Patch Job",5,5,7],
+      ["callahan","Dusty Callahan","Smoke","bikers","Driver","Dust Cloud",4,10,5]
+    ];
+    var JOBS = [
+      { name: "Run the Docks", desc: "Move crates off the night boat. No questions, no names.", min: 40, max: 80, req: null },
+      { name: "Numbers Pickup", desc: "Collect the day\u2019s numbers money, corner to corner.", min: 50, max: 90, req: null },
+      { name: "Night Deposit", desc: "Walk the week\u2019s take to a friendly bank manager.", min: 110, max: 170, req: null },
+      { name: "Bootleg Run", desc: "Moonshine past the county line. Needs a Driver in your crew.", min: 70, max: 120, req: "Driver" },
+      { name: "The Long Drive", desc: "One car, one border, no stops. Needs a Driver in your crew.", min: 100, max: 160, req: "Driver" },
+      { name: "Lean on a Deadbeat", desc: "Somebody owes. Remind him. Needs an Enforcer in your crew.", min: 60, max: 110, req: "Enforcer" },
+      { name: "A Quiet Word", desc: "A sit-down that ends an argument for good. Needs an Enforcer in your crew.", min: 120, max: 200, req: "Enforcer" },
+      { name: "The Contract", desc: "No details. No witnesses. Needs a Hitman in your crew.", min: 200, max: 320, req: "Hitman" }
+    ];
+    var RESULT_LINES = [
+      "Clean work. Nobody saw a thing.",
+      "Done and dusted. The crew eats tonight.",
+      "Smooth. Almost too smooth.",
+      "Word travels fast \u2014 the street respects this crew.",
+      "Another job in the books."
+    ];
+
+    var byId = {};
+    CHARS.forEach(function (c) {
+      byId[c[0]] = { id: c[0], name: c[1], nick: c[2], org: c[3], role: c[4], sig: c[5], pwr: c[6], spd: c[7], grt: c[8] };
+    });
+
+    var KEY = "kodMadeMenV1";
+    var state = { cash: 250, ranks: {}, crew: ["doyle", "russo", "lau", "zhang", "antonov"], unlocked: false };
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (saved && typeof saved.cash === "number" && Array.isArray(saved.crew)) state = saved;
+    } catch (e) { /* fresh start */ }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } }
+    function rankOf(id) { return state.ranks[id] || 0; }
+    function statWithRank(base, rank) { return Math.round(base * (1 + 0.2 * rank)); }
+    function memberPower(ch) {
+      var r = rankOf(ch.id);
+      return statWithRank(ch.pwr, r) + statWithRank(ch.spd, r) + statWithRank(ch.grt, r);
+    }
+    function crewMembers() { return state.crew.map(function (id) { return byId[id]; }).filter(Boolean); }
+    function orgCounts() {
+      var counts = {};
+      crewMembers().forEach(function (ch) { counts[ch.org] = (counts[ch.org] || 0) + 1; });
+      return counts;
+    }
+    function bestOrgBonus() {
+      var counts = orgCounts(), best = 0, bestOrg = null;
+      Object.keys(counts).forEach(function (org) {
+        var c = counts[org], b = c >= 4 ? 25 : c === 3 ? 12 : c === 2 ? 5 : 0;
+        if (b > best) { best = b; bestOrg = org; }
+      });
+      return { pct: best, org: bestOrg };
+    }
+    function roleBonusPct() {
+      var pct = 0;
+      crewMembers().forEach(function (ch) { if (ch.role === "Boss" || ch.role === "Money Man") pct += 5; });
+      return pct;
+    }
+    function payMultiplier() { return 1 + (bestOrgBonus().pct + roleBonusPct()) / 100; }
+    function crewPower() {
+      var base = crewMembers().reduce(function (sum, ch) { return sum + memberPower(ch); }, 0);
+      return Math.round(base * (1 + bestOrgBonus().pct / 100));
+    }
+    function crewHasRole(role) { return crewMembers().some(function (ch) { return ch.role === role; }); }
+
+    // --- sound (tiny synth, matches the site pattern) ---
+    var soundOn = true, actx = null;
+    function beep(freq, dur, delay, type) {
+      if (!soundOn) return;
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        var t = actx.currentTime + (delay || 0);
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = type || "triangle"; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur);
+      } catch (e) { /* no audio */ }
+    }
+    function cashSound() { beep(880, 0.09, 0); beep(1320, 0.12, 0.07); }
+    function promoteSound() { beep(523, 0.1, 0); beep(659, 0.1, 0.09); beep(784, 0.16, 0.18); }
+
+    // --- gate ---
+    var gateEl = document.getElementById("mm-gate");
+    var appEl = document.getElementById("mm-app");
+    var codeEl = document.getElementById("mm-code");
+    var gateMsg = document.getElementById("mm-gate-msg");
+    function showApp() { gateEl.hidden = true; appEl.hidden = false; render(); }
+    document.getElementById("mm-unlock").addEventListener("click", function () {
+      if ((codeEl.value || "").trim().toUpperCase() === CODE) {
+        state.unlocked = true; save(); showApp();
+      } else {
+        gateMsg.textContent = "That code does not open this door. Check with Chuck on Tagged.";
+      }
+    });
+    codeEl.addEventListener("keydown", function (ev) { if (ev.key === "Enter") document.getElementById("mm-unlock").click(); });
+
+    // --- rendering ---
+    var cashEl = document.getElementById("mm-cash");
+    var powerEl = document.getElementById("mm-power");
+    var slotsEl = document.getElementById("mm-crewslots");
+    var synergyEl = document.getElementById("mm-synergy");
+    var jobsEl = document.getElementById("mm-jobs");
+    var rosterEl = document.getElementById("mm-roster");
+    var resultEl = document.getElementById("mm-result");
+    document.getElementById("mm-sound").addEventListener("click", function () {
+      soundOn = !soundOn;
+      this.textContent = "Sound: " + (soundOn ? "ON" : "OFF");
+    });
+
+    function render() {
+      cashEl.textContent = state.cash;
+      powerEl.textContent = crewPower();
+      // crew slots
+      slotsEl.innerHTML = "";
+      for (var i = 0; i < 5; i++) {
+        var slot = document.createElement("div");
+        var id = state.crew[i];
+        if (id && byId[id]) {
+          var ch = byId[id];
+          slot.className = "mm-slot filled";
+          slot.innerHTML = "<div class=\"mm-slot-name\">" + ch.name + "</div><div class=\"mm-slot-sub\">&ldquo;" + ch.nick + "&rdquo; &middot; " + ch.role + "<br/>" + RANKS[rankOf(id)] + " &middot; Power " + memberPower(ch) + "</div>";
+        } else {
+          slot.className = "mm-slot";
+          slot.innerHTML = "<div class=\"mm-slot-sub\" style=\"padding-top:22px;\">Empty seat</div>";
+        }
+        slotsEl.appendChild(slot);
+      }
+      var ob = bestOrgBonus();
+      if (ob.pct > 0) {
+        var label = ob.pct >= 25 ? "MADE" : ob.pct >= 12 ? "FAMILY" : "CONNECTED";
+        synergyEl.textContent = "Crew bonus: " + label + " \u2014 " + ORGS[ob.org] + " x" + orgCounts()[ob.org] + " (+" + ob.pct + "% crew power and job pay). Role bonus: +" + roleBonusPct() + "% job pay.";
+      } else {
+        synergyEl.textContent = "No organization bonus yet \u2014 put 2 or more members of the same organization in your crew.";
+      }
+      // jobs
+      jobsEl.innerHTML = "";
+      JOBS.forEach(function (job) {
+        var card = document.createElement("div");
+        card.className = "mm-job";
+        var locked = job.req && !crewHasRole(job.req);
+        card.innerHTML = "<h4>" + job.name + "</h4><p>" + job.desc + "</p><p>Pays $" + job.min + "&ndash;$" + job.max + (payMultiplier() > 1 ? " (your crew earns ~$" + Math.round(job.min * payMultiplier()) + "&ndash;$" + Math.round(job.max * payMultiplier()) + ")" : "") + "</p>";
+        var btn = document.createElement("button");
+        btn.className = "mm-btn small"; btn.type = "button";
+        btn.textContent = locked ? "Needs a " + job.req : "Run This Job";
+        btn.disabled = !!locked;
+        btn.addEventListener("click", function () { runJob(job); });
+        card.appendChild(btn);
+        jobsEl.appendChild(card);
+      });
+      // roster
+      rosterEl.innerHTML = "";
+      Object.keys(ORGS).forEach(function (org) {
+        var h = document.createElement("h4");
+        h.className = "mm-org-h"; h.textContent = ORGS[org];
+        rosterEl.appendChild(h);
+        var grid = document.createElement("div");
+        grid.className = "mm-grid";
+        CHARS.filter(function (c) { return c[3] === org; }).forEach(function (c) {
+          var ch = byId[c[0]];
+          var r = rankOf(ch.id);
+          var inCrew = state.crew.indexOf(ch.id) >= 0;
+          var card = document.createElement("div");
+          card.className = "mm-card" + (inCrew ? " increw" : "");
+          var nextCost = r < 4 ? PROMOTE_COST[r] : null;
+          card.innerHTML =
+            "<h4>" + ch.name + "</h4>" +
+            "<div><span class=\"mm-nick\">&ldquo;" + ch.nick + "&rdquo;</span></div>" +
+            "<div class=\"mm-meta\">" + ch.role + " &middot; <span class=\"mm-rank\">" + RANKS[r] + "</span></div>" +
+            "<div class=\"mm-stats\">Power " + statWithRank(ch.pwr, r) + " &middot; Speed " + statWithRank(ch.spd, r) + " &middot; Grit " + statWithRank(ch.grt, r) + "</div>" +
+            "<div class=\"mm-sig\">Signature: <strong>" + ch.sig + "</strong></div>";
+          var actions = document.createElement("div");
+          actions.className = "mm-actions";
+          var crewBtn = document.createElement("button");
+          crewBtn.className = "mm-btn small" + (inCrew ? " ghosty" : ""); crewBtn.type = "button";
+          crewBtn.textContent = inCrew ? "In Your Crew \u2713" : "Add to Crew";
+          crewBtn.addEventListener("click", function () { toggleCrew(ch.id); });
+          actions.appendChild(crewBtn);
+          if (nextCost !== null) {
+            var pBtn = document.createElement("button");
+            pBtn.className = "mm-btn small"; pBtn.type = "button";
+            pBtn.textContent = "Promote to " + RANKS[r + 1] + " ($" + nextCost + ")";
+            pBtn.disabled = state.cash < nextCost;
+            pBtn.addEventListener("click", function () { promote(ch.id); });
+            actions.appendChild(pBtn);
+          } else {
+            var maxed = document.createElement("span");
+            maxed.className = "mm-rank"; maxed.textContent = "Fully Made \u2605";
+            actions.appendChild(maxed);
+          }
+          card.appendChild(actions);
+          grid.appendChild(card);
+        });
+        rosterEl.appendChild(grid);
+      });
+    }
+
+    function toggleCrew(id) {
+      var i = state.crew.indexOf(id);
+      if (i >= 0) { state.crew.splice(i, 1); }
+      else {
+        if (state.crew.length >= 5) { resultEl.textContent = "Your crew is full \u2014 five seats only. Take somebody out first."; return; }
+        state.crew.push(id); cashSound();
+      }
+      save(); render();
+    }
+    function promote(id) {
+      var r = rankOf(id);
+      if (r >= 4) return;
+      var cost = PROMOTE_COST[r];
+      if (state.cash < cost) return;
+      state.cash -= cost; state.ranks[id] = r + 1; save(); promoteSound();
+      resultEl.textContent = byId[id].name + " is now a " + RANKS[r + 1] + ". The street notices.";
+      render();
+    }
+    function runJob(job) {
+      var pay = Math.floor(job.min + Math.random() * (job.max - job.min + 1));
+      pay = Math.round(pay * payMultiplier());
+      state.cash += pay; save(); cashSound();
+      resultEl.textContent = job.name + ": +$" + pay + ". " + RESULT_LINES[Math.floor(Math.random() * RESULT_LINES.length)];
+      render();
+    }
+
+    if (state.unlocked) showApp();
   })();
 </script>
 
