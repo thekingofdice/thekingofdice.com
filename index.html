@@ -1088,12 +1088,13 @@
   .cb-roll-btn[disabled]{opacity:.55; cursor:wait}
   .cb-score{text-align:center; color:var(--ink-soft); font-size:20px; margin:20px 0 0}
   .cb-score strong{color:var(--gold-ink)}
-  .cb-racks{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px}
-  @media (max-width:640px){ .cb-racks{grid-template-columns:1fr} }
-  .cb-rack-box{background:rgba(5,8,20,.45); border:2px solid var(--line); border-radius:12px; padding:14px 10px 16px}
+  .cb-tallies{display:flex; gap:10px 30px; justify-content:center; flex-wrap:wrap; margin-top:14px}
+  .cb-tallies .cb-rolls{margin:0}
+  .cb-rack-box{background:rgba(5,8,20,.45); border:2px solid var(--line); border-radius:12px; padding:14px 10px 16px; max-width:600px; margin:18px auto 0}
   .cb-rack-name{margin:0; text-align:center; font-size:21px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#fff}
-  .cb-rack-name.you{color:var(--gold-soft)}
-  .cb-rack-name.cpu{color:#fca5a5}
+  .cb-coverage{margin:12px 0 0; text-align:center; font-size:17px; font-weight:700; color:var(--ink-soft); line-height:1.5}
+  .cb-coverage .you{color:var(--gold-soft)}
+  .cb-coverage .cpu{color:#fca5a5}
   .cb-row{display:grid; grid-template-columns:56px 1fr; gap:6px; align-items:center; margin-top:10px}
   .cb-lvl{font-size:12px; font-weight:800; letter-spacing:.5px; color:var(--ink-soft); text-align:center; line-height:1.25}
   .cb-lvl.done{color:#7dffb0}
@@ -1798,13 +1799,13 @@
   <section id="chuck-the-ball" aria-labelledby="cb-h">
     <h2 id="cb-h">Chuck the <span class="accent-pink">BALL!</span></h2>
     <div class="rule"></div>
-    <p class="section-sub">Chuck's bowling dice game — the one from his subscribers-only shows. You bowl against the computer on a rack of pins: every round, the six scoring spots are dealt <strong>fresh random numbers</strong>, so no two rounds play the same. Claim one spot on each of the <strong>four levels</strong> to finish — do it in four rolls or fewer for a <strong>STRIKE worth 20 points</strong>, or take longer for a <strong>SPARE worth 10</strong>. First to 20 points wins the match.</p>
+    <p class="section-sub">Chuck's bowling dice game — the one from his subscribers-only shows. You and the computer bowl on <strong>one shared rack</strong>: every round, the six scoring spots are dealt <strong>fresh random numbers</strong>, so no two rounds play the same. Claim one spot on each of the <strong>four levels</strong> with your own spots to finish — but every spot your opponent claims is gone for you, and if a level you still need gets locked up, your path is <strong>blocked</strong>. Finish in four rolls or fewer for a <strong>STRIKE worth 20 points</strong>, or take longer for a <strong>SPARE worth 10</strong>. First to 20 points wins the match.</p>
 
     <div class="cb-layout">
       <div class="cb-game">
         <div class="cb-confetti" id="cb-confetti" aria-hidden="true"></div>
         <h3>Play Chuck the BALL! Right Here</h3>
-        <p class="cb-intro">You against the computer. <strong>Win the roll-off to bowl first</strong>, then chase the path up your rack — one spot on every level. The tally counts every roll, so bowl clean: four rolls or fewer is a strike!</p>
+        <p class="cb-intro">You against the computer, on <strong>one shared rack</strong>. <strong>Win the roll-off to bowl first</strong>, then claim one spot on every level — your spots turn gold, the computer&rsquo;s turn red, and a claimed spot is gone for both of you. Bowl clean: four rolls or fewer is a strike!</p>
 
         <div class="cb-rolloff" id="cb-rolloff">
           <p class="cb-rolloff-title">Roll-Off — Who Bowls First?</p>
@@ -1834,17 +1835,15 @@
 
         <p class="cb-score" id="cb-score"></p>
 
-        <div class="cb-racks">
-          <div class="cb-rack-box">
-            <p class="cb-rack-name you">Your Rack</p>
-            <div class="cb-rack" id="cb-rack-you" role="group" aria-label="Your bowling rack — ten spots in a triangle. Claim one spot on each of the four levels."></div>
-            <p class="cb-rolls" id="cb-rolls-you">Your rolls: 0</p>
-          </div>
-          <div class="cb-rack-box">
-            <p class="cb-rack-name cpu">Computer's Rack</p>
-            <div class="cb-rack" id="cb-rack-cpu" role="group" aria-label="The computer's bowling rack — ten spots in a triangle. It is chasing the same four levels."></div>
-            <p class="cb-rolls" id="cb-rolls-cpu">Computer rolls: 0</p>
-          </div>
+        <div class="cb-tallies">
+          <p class="cb-rolls" id="cb-rolls-you">Your rolls: 0</p>
+          <p class="cb-rolls" id="cb-rolls-cpu">Computer rolls: 0</p>
+        </div>
+
+        <div class="cb-rack-box">
+          <p class="cb-rack-name">The Rack — One Rack, Both Bowlers</p>
+          <div class="cb-rack" id="cb-rack" role="group" aria-label="The shared bowling rack — ten spots in a triangle. Claim one spot on each of the four levels with your own spots."></div>
+          <p class="cb-coverage" id="cb-coverage" aria-live="polite"></p>
         </div>
 
         <div class="cb-controls">
@@ -1874,11 +1873,13 @@
         <h3>How It Works</h3>
         <ol class="rules-list">
           <li><span><strong>Roll off to start.</strong> You and the computer each roll two dice — highest total bowls first. Tie? Roll again.</span></li>
-          <li><span><strong>Only 6 spots score.</strong> Your rack has 10 spots, but just six can be claimed: the 1, the 2 and 3, the 5, and the 8 and 9. The four gray X spots never count.</span></li>
+          <li><span><strong>One rack, both bowlers.</strong> You share a single rack of 10 spots, but just six can be claimed: the 1, the 2 and 3, the 5, and the 8 and 9. The four gray X spots never count.</span></li>
           <li><span><strong>Fresh numbers every round.</strong> The six scoring spots are dealt six different numbers from 1 to 9 — the big number on a spot is the roll that claims it. The three numbers not dealt are dead that round.</span></li>
           <li><span><strong>Roll one die, then decide:</strong> KEEP that number — or roll the 2nd die and ADD it. Your total is the number you play.</span></li>
-          <li><span><strong>One spot on every level.</strong> Level 1 is the 1 spot, Level 2 is the 2 or the 3, Level 3 is the 5, Level 4 is the 8 or the 9. Claim all four levels to finish the round.</span></li>
-          <li><span><strong>Strike or spare:</strong> finish in 4 rolls or fewer — STRIKE, 20 points. Five rolls or more — SPARE, 10 points. First to 20 points wins the match.</span></li>
+          <li><span><strong>A claimed spot is gone for both of you.</strong> Your claims turn gold, the computer&rsquo;s turn red. Once a spot is claimed, neither of you can take it — it keeps its number, but it&rsquo;s off the board.</span></li>
+          <li><span><strong>One spot on every level — with YOUR spots.</strong> Level 1 is the 1 spot, Level 2 is the 2 or the 3, Level 3 is the 5, Level 4 is the 8 or the 9. Cover all four levels with your own claims to finish the round.</span></li>
+          <li><span><strong>Blocked paths.</strong> If every spot on a level you still need is claimed by your opponent, your path is blocked — you sit out and the other bowler plays on alone. If BOTH paths get blocked, the round is a wash: no points for either side, a fresh rack, and the player who didn&rsquo;t start the washed round starts the next one.</span></li>
+          <li><span><strong>Strike or spare:</strong> finish in 4 of your own rolls or fewer — STRIKE, 20 points. Five rolls or more — SPARE, 10 points. First to 20 points wins the match.</span></li>
         </ol>
 
         <aside class="wilds" aria-label="The wilds — what rolling 10, 11 or 12 means">
@@ -1886,15 +1887,15 @@
           <p class="wilds-sub">Roll one of these totals and the rack opens up — you pick the spot:</p>
           <div class="wild-row">
             <div class="wild-num">10</div>
-            <div class="wild-what"><strong>Any open EVEN spot</strong><span>A spot showing 2 · 4 · 6 · 8</span></div>
+            <div class="wild-what"><strong>Any unclaimed EVEN spot</strong><span>An open spot showing 2 · 4 · 6 · 8</span></div>
           </div>
           <div class="wild-row">
             <div class="wild-num">11</div>
-            <div class="wild-what"><strong>Any open ODD spot</strong><span>A spot showing 1 · 3 · 5 · 7 · 9</span></div>
+            <div class="wild-what"><strong>Any unclaimed ODD spot</strong><span>An open spot showing 1 · 3 · 5 · 7 · 9</span></div>
           </div>
           <div class="wild-row">
             <div class="wild-num">12</div>
-            <div class="wild-what"><strong>Any open SPOT</strong><span>Your pick of the whole rack</span></div>
+            <div class="wild-what"><strong>Any unclaimed SPOT</strong><span>Your pick of every open spot on the rack</span></div>
           </div>
         </aside>
       </div>
@@ -4861,8 +4862,8 @@
     var totalCpuEl = document.getElementById('cb-total-cpu');
     var rollResultEl = document.getElementById('cb-roll-result');
     var scoreEl = document.getElementById('cb-score');
-    var rackYouEl = document.getElementById('cb-rack-you');
-    var rackCpuEl = document.getElementById('cb-rack-cpu');
+    var rackEl = document.getElementById('cb-rack');
+    var coverageEl = document.getElementById('cb-coverage');
     var rollsYouEl = document.getElementById('cb-rolls-you');
     var rollsCpuEl = document.getElementById('cb-rolls-cpu');
     var die1El = document.getElementById('cb-die-1');
@@ -4879,14 +4880,17 @@
     var againBtn = document.getElementById('cb-again');
     var newBtn = document.getElementById('cb-new');
     var confettiEl = document.getElementById('cb-confetti');
-    if (!sectionEl || !rackYouEl || !rackCpuEl || !die1El || !rollBtn || !rolloffBtn || !turnEl || !msgEl || !resultEl || !scoreEl || !newBtn) return;
+    if (!sectionEl || !rackEl || !die1El || !rollBtn || !rolloffBtn || !turnEl || !msgEl || !resultEl || !scoreEl || !newBtn) return;
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* === CB CORE START === */
-    /* Pure core: each rack deals six distinct numbers from 1-9 onto the six
-       scoring positions (1, 2, 3, 5, 8, 9). A round is finished by claiming
-       one spot on each of the four levels. Finish in 4 rolls or fewer for a
-       STRIKE (20 points); 5 or more for a SPARE (10 points). */
+    /* Pure core: ONE shared rack. A round deals six distinct numbers from
+       1-9 onto the six scoring positions (1, 2, 3, 5, 8, 9). Both players
+       claim spots on the same rack; a claimed spot is gone for both. A
+       player finishes by covering all four levels with their OWN claims.
+       A player is BLOCKED when a level they still need has no unclaimed
+       spot left. Finish in 4 of your own rolls or fewer for a STRIKE
+       (20 points); 5 or more for a SPARE (10 points). */
     var CB_POSITIONS = [
       { pos: '1', level: 1 }, { pos: '2', level: 2 }, { pos: '3', level: 2 },
       { pos: '5', level: 3 }, { pos: '8', level: 4 }, { pos: '9', level: 4 }
@@ -4901,17 +4905,17 @@
       var spots = {};
       for (var k = 0; k < CB_POSITIONS.length; k++) {
         var p = CB_POSITIONS[k];
-        spots[p.pos] = { pos: p.pos, level: p.level, num: nums[k], claimed: false };
+        spots[p.pos] = { pos: p.pos, level: p.level, num: nums[k], claimed: false, by: null };
       }
       return spots;
     }
-    function cbLevelsDone(spots){
+    function cbLevelsDone(spots, who){
       var done = { 1: false, 2: false, 3: false, 4: false };
-      for (var key in spots) { if (spots[key].claimed) { done[spots[key].level] = true; } }
+      for (var key in spots) { if (spots[key].by === who) { done[spots[key].level] = true; } }
       return done;
     }
-    function cbFinished(spots){
-      var d = cbLevelsDone(spots);
+    function cbFinished(spots, who){
+      var d = cbLevelsDone(spots, who);
       return !!(d[1] && d[2] && d[3] && d[4]);
     }
     function cbEligible(spots, total){
@@ -4926,81 +4930,119 @@
       }
       return out;
     }
+    function cbOpenOnLevel(spots, level){
+      for (var key in spots) {
+        var s = spots[key];
+        if (s.level === level && !s.claimed) { return true; }
+      }
+      return false;
+    }
+    function cbBlocked(spots, who){
+      var done = cbLevelsDone(spots, who);
+      for (var l = 1; l <= 4; l++) {
+        if (!done[l] && !cbOpenOnLevel(spots, l)) { return true; }
+      }
+      return false;
+    }
+    function cbIsBlockSpot(spots, pos, who){
+      /* Claiming pos shuts the opponent out of a level when it is the last
+         unclaimed spot on a level the opponent has not covered. */
+      var opp = who === 'you' ? 'cpu' : 'you';
+      var lvl = spots[pos].level;
+      if (cbLevelsDone(spots, opp)[lvl]) { return false; }
+      for (var key in spots) {
+        var s = spots[key];
+        if (s.level === lvl && !s.claimed && s.pos !== pos) { return false; }
+      }
+      return true;
+    }
     function cbRoundScore(rolls){
       return rolls <= 4 ? { pts: 20, kind: 'STRIKE' } : { pts: 10, kind: 'SPARE' };
     }
-    function cbCpuDecide(spots, die1){
-      var done = cbLevelsDone(spots);
+    function cbCpuDecide(spots, die1, who){
+      who = who || 'cpu';
+      var done = cbLevelsDone(spots, who);
       var elig = cbEligible(spots, die1);
       for (var i = 0; i < elig.length; i++) {
         if (!done[spots[elig[i]].level]) { return 'keep'; }
+        if (cbIsBlockSpot(spots, elig[i], who)) { return 'keep'; }
       }
       return 'add';
     }
-    function cbCpuPickWild(spots, total, rand){
+    function cbCpuPickWild(spots, total, who, rand){
+      if (typeof who === 'function') { rand = who; who = 'cpu'; }
+      who = who || 'cpu';
       rand = rand || Math.random;
       var elig = cbEligible(spots, total);
       if (!elig.length) { return null; }
-      var done = cbLevelsDone(spots);
-      var needed = [];
-      for (var i = 0; i < elig.length; i++) {
-        if (!done[spots[elig[i]].level]) { needed.push(elig[i]); }
+      var done = cbLevelsDone(spots, who);
+      function rank(pos){
+        var lvl = spots[pos].level;
+        if (!done[lvl]) {
+          if (lvl === 1) { return 0; }
+          if (lvl === 3) { return 1; }
+          return 2;
+        }
+        if (cbIsBlockSpot(spots, pos, who)) { return 3; }
+        return 4;
       }
-      var pool = needed.length ? needed : elig;
+      var best = null;
+      for (var i = 0; i < elig.length; i++) {
+        var r = rank(elig[i]);
+        if (best === null || r < best) { best = r; }
+      }
+      var pool = [];
+      for (var j = 0; j < elig.length; j++) { if (rank(elig[j]) === best) { pool.push(elig[j]); } }
       return pool[Math.floor(rand() * pool.length)];
     }
     /* === CB CORE END === */
 
-    /* ----- Build the racks: back row down to the head spot ----- */
+    /* ----- Build the one shared rack: back row down to the head spot ----- */
     var CB_ROWS = [
       { level: 4, spots: ['X', '8', '9', 'X'] },
       { level: 3, spots: ['X', '5', 'X'] },
       { level: 2, spots: ['2', '3'] },
       { level: 1, spots: ['1'] }
     ];
-    function buildRack(holder, who){
-      var spotEls = {}, lvlEls = {};
-      CB_ROWS.forEach(function(row){
-        var r = document.createElement('div');
-        r.className = 'cb-row';
-        var lab = document.createElement('span');
-        lab.className = 'cb-lvl';
-        lab.textContent = 'LEVEL ' + row.level;
-        r.appendChild(lab);
-        lvlEls[row.level] = lab;
-        var wrap = document.createElement('div');
-        wrap.className = 'cb-spots';
-        row.spots.forEach(function(key){
-          var b = document.createElement('button');
-          b.type = 'button';
-          if (key === 'X') {
-            b.className = 'cb-spot xspot';
-            b.textContent = '\u2715';
-            b.disabled = true;
-            b.setAttribute('aria-label', 'Dead spot \u2014 never counts');
-          } else {
-            b.className = 'cb-spot';
-            b.disabled = true;
-            var n = document.createElement('span');
-            n.className = 'cb-spot-num';
-            n.textContent = '?';
-            var p = document.createElement('span');
-            p.className = 'cb-spot-pos';
-            p.textContent = 'SPOT ' + key;
-            b.appendChild(n);
-            b.appendChild(p);
-            b.setAttribute('data-pos', key);
-            b.addEventListener('click', function(){ onSpotTap(who, key); });
-            spotEls[key] = b;
-          }
-          wrap.appendChild(b);
-        });
-        r.appendChild(wrap);
-        holder.appendChild(r);
+    var spotEls = {}, lvlEls = {};
+    CB_ROWS.forEach(function(row){
+      var r = document.createElement('div');
+      r.className = 'cb-row';
+      var lab = document.createElement('span');
+      lab.className = 'cb-lvl';
+      lab.textContent = 'LEVEL ' + row.level;
+      r.appendChild(lab);
+      lvlEls[row.level] = lab;
+      var wrap = document.createElement('div');
+      wrap.className = 'cb-spots';
+      row.spots.forEach(function(key){
+        var b = document.createElement('button');
+        b.type = 'button';
+        if (key === 'X') {
+          b.className = 'cb-spot xspot';
+          b.textContent = '\u2715';
+          b.disabled = true;
+          b.setAttribute('aria-label', 'Dead spot \u2014 never counts');
+        } else {
+          b.className = 'cb-spot';
+          b.disabled = true;
+          var n = document.createElement('span');
+          n.className = 'cb-spot-num';
+          n.textContent = '?';
+          var p = document.createElement('span');
+          p.className = 'cb-spot-pos';
+          p.textContent = 'SPOT ' + key;
+          b.appendChild(n);
+          b.appendChild(p);
+          b.setAttribute('data-pos', key);
+          b.addEventListener('click', function(){ onSpotTap(key); });
+          spotEls[key] = b;
+        }
+        wrap.appendChild(b);
       });
-      return { spots: spotEls, lvls: lvlEls };
-    }
-    var rackEls = { you: buildRack(rackYouEl, 'you'), cpu: buildRack(rackCpuEl, 'cpu') };
+      r.appendChild(wrap);
+      rackEl.appendChild(r);
+    });
 
     /* ----- Dice ----- */
     var PIPS = {1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8]};
@@ -5114,36 +5156,51 @@
 
     /* ----- Game state ----- */
     var phase = 'rolloff'; /* rolloff | play | roundOver | matchOver */
-    var racks = { you: null, cpu: null };
+    var rack = null;
     var rolls = { you: 0, cpu: 0 };
     var score = { you: 0, cpu: 0 };
     var turn = 'you';
-    var lastFinisher = null;
+    var roundStarter = 'you';
+    var nextStarter = 'you';
+    var blocked = { you: false, cpu: false };
     var busy = false;
     var deciding = false;
     var pendingDie = 0;
     var picking = null;
 
-    function renderRack(who){
-      var spots = racks[who], els = rackEls[who];
-      var done = spots ? cbLevelsDone(spots) : { 1: false, 2: false, 3: false, 4: false };
-      for (var key in els.spots) {
-        var el = els.spots[key];
+    function coveredList(who){
+      if (!rack) { return 'none yet'; }
+      var d = cbLevelsDone(rack, who);
+      var out = [];
+      for (var l = 1; l <= 4; l++) { if (d[l]) { out.push('Level ' + l); } }
+      return out.length ? out.join(', ') : 'none yet';
+    }
+    function renderRack(){
+      var closed = { 1: true, 2: true, 3: true, 4: true };
+      for (var key in spotEls) {
+        var el = spotEls[key];
         var numEl = el.querySelector('.cb-spot-num');
-        if (!spots) {
+        if (!rack) {
           numEl.textContent = '?';
           el.classList.remove('claimed', 'you', 'cpu', 'pickable');
           el.setAttribute('aria-label', 'Spot ' + key + ' \u2014 waiting for the round to start');
         } else {
-          var s = spots[key];
+          var s = rack[key];
           numEl.textContent = s.num;
           el.classList.toggle('claimed', s.claimed);
-          el.classList.toggle('you', who === 'you');
-          el.classList.toggle('cpu', who === 'cpu');
-          el.setAttribute('aria-label', 'Spot ' + key + ' (Level ' + s.level + ') \u2014 shows ' + s.num + (s.claimed ? ' \u2014 claimed' : ' \u2014 open'));
+          el.classList.toggle('you', s.by === 'you');
+          el.classList.toggle('cpu', s.by === 'cpu');
+          if (!s.claimed) { closed[s.level] = false; }
+          el.setAttribute('aria-label', 'Spot ' + key + ' (Level ' + s.level + ') \u2014 shows ' + s.num +
+            (s.claimed ? (' \u2014 claimed by ' + (s.by === 'you' ? 'you' : 'the computer')) : ' \u2014 open'));
         }
       }
-      for (var l = 1; l <= 4; l++) { els.lvls[l].classList.toggle('done', !!done[l]); }
+      for (var l = 1; l <= 4; l++) { lvlEls[l].classList.toggle('done', !!rack && closed[l]); }
+      if (coverageEl) {
+        coverageEl.innerHTML = rack ?
+          '<span class="you">Your levels: ' + coveredList('you') + '</span> \u00B7 <span class="cpu">Computer\u2019s levels: ' + coveredList('cpu') + '</span>' :
+          'Levels covered will show here once the round starts.';
+      }
     }
     function renderRolls(){
       rollsYouEl.textContent = 'Your rolls: ' + rolls.you;
@@ -5185,16 +5242,14 @@
     }
     function clearPickable(){
       picking = null;
-      ['you', 'cpu'].forEach(function(who){
-        for (var key in rackEls[who].spots) {
-          rackEls[who].spots[key].classList.remove('pickable');
-          rackEls[who].spots[key].disabled = true;
-        }
-      });
+      for (var key in spotEls) {
+        spotEls[key].classList.remove('pickable');
+        spotEls[key].disabled = true;
+      }
     }
-    function setPickable(who, list){
+    function setPickable(list){
       list.forEach(function(key){
-        var el = rackEls[who].spots[key];
+        var el = spotEls[key];
         el.classList.add('pickable');
         el.disabled = false;
       });
@@ -5239,8 +5294,10 @@
 
     /* ----- Rounds ----- */
     function startRound(starter, note){
-      racks = { you: cbDeal(), cpu: cbDeal() };
+      rack = cbDeal();
       rolls = { you: 0, cpu: 0 };
+      blocked = { you: false, cpu: false };
+      roundStarter = starter;
       phase = 'play';
       busy = false;
       hideDecide();
@@ -5249,8 +5306,7 @@
       resultEl.textContent = '';
       nextBtn.style.display = 'none';
       againBtn.style.display = 'none';
-      renderRack('you');
-      renderRack('cpu');
+      renderRack();
       renderRolls();
       renderScore();
       resetTurnDice();
@@ -5264,10 +5320,21 @@
       msgEl.textContent = 'One die first \u2014 then you decide: keep it, or roll the 2nd die and add.';
       rollBtn.disabled = false;
     }
-    function afterTurn(who){
+    function proceed(who){
+      /* Move the game along after who's turn resolved. A blocked player is
+         skipped automatically; the other bowler plays on alone. */
       setTimeout(function(){
         if (phase !== 'play') return;
-        if (who === 'you') { cpuTurn(); } else { startPlayerTurn(); }
+        var other = who === 'you' ? 'cpu' : 'you';
+        if (blocked[other] && !blocked[who]) {
+          if (who === 'you') {
+            startPlayerTurn('The computer\u2019s path is blocked \u2014 you bowl on alone. Roll the die!');
+          } else {
+            cpuTurn('Your path is blocked \u2014 the computer bowls on alone\u2026');
+          }
+          return;
+        }
+        if (other === 'you') { startPlayerTurn(); } else { cpuTurn(); }
       }, reduced ? 150 : 1100);
     }
 
@@ -5311,8 +5378,8 @@
         setTimeout(function(){ resolveTotal('you', d1 + d2); }, reduced ? 100 : 550);
       });
     });
-    function onSpotTap(who, key){
-      if (!picking || who !== 'you' || phase !== 'play') return;
+    function onSpotTap(key){
+      if (!picking || phase !== 'play' || turn !== 'you') return;
       if (picking.elig.indexOf(key) === -1) return;
       var total = picking.total;
       clearPickable();
@@ -5332,7 +5399,7 @@
         renderRolls();
         sndRattle();
         rollCbDie(die1El, function(d1){
-          if (cbCpuDecide(racks.cpu, d1) === 'keep') {
+          if (cbCpuDecide(rack, d1, 'cpu') === 'keep') {
             msgEl.textContent = 'The computer rolled a ' + d1 + ' and keeps it.';
             setTimeout(function(){ resolveTotal('cpu', d1); }, reduced ? 100 : 650);
           } else {
@@ -5352,30 +5419,29 @@
 
     /* ----- Resolving a total ----- */
     function resolveTotal(who, total){
-      var spots = racks[who];
-      var elig = cbEligible(spots, total);
-      var poss = who === 'you' ? 'your' : 'its';
+      var elig = cbEligible(rack, total);
       if (total >= 10) {
         if (!elig.length) {
           sndThud();
-          var what = total === 10 ? 'an open EVEN spot' : (total === 11 ? 'an open ODD spot' : 'any open spot');
-          msgEl.textContent = 'A ' + total + ' \u2014 but there\u2019s no ' + what + ' left on ' + poss + ' rack. Wasted roll.';
+          var what = total === 10 ? 'an unclaimed EVEN spot' : (total === 11 ? 'an unclaimed ODD spot' : 'any unclaimed spot');
+          msgEl.textContent = (who === 'you' ? 'You rolled' : 'The computer rolled') + ' a ' + total +
+            ' \u2014 a WILD, but there\u2019s no ' + what + ' left on the rack. Wasted roll.';
           busy = false;
-          afterTurn(who);
+          proceed(who);
           return;
         }
         if (who === 'you') {
           picking = { total: total, elig: elig };
-          setPickable('you', elig);
+          setPickable(elig);
           turnEl.textContent = 'A ' + total + ' \u2014 the WILD! Tap a glowing spot to claim it.';
-          msgEl.textContent = total === 10 ? 'Any open EVEN-numbered spot is yours \u2014 tap one.' :
-            (total === 11 ? 'Any open ODD-numbered spot is yours \u2014 tap one.' : 'Any open spot on your rack is yours \u2014 tap one.');
+          msgEl.textContent = total === 10 ? 'Any unclaimed EVEN-numbered spot is yours \u2014 tap one.' :
+            (total === 11 ? 'Any unclaimed ODD-numbered spot is yours \u2014 tap one.' : 'Any unclaimed spot on the rack is yours \u2014 tap one.');
           return;
         }
         msgEl.textContent = 'The computer rolled a ' + total + ' \u2014 a WILD! It picks a spot\u2026';
         setTimeout(function(){
           if (phase !== 'play') return;
-          var pick = cbCpuPickWild(spots, total);
+          var pick = cbCpuPickWild(rack, total, 'cpu');
           if (pick) { claimSpot('cpu', pick); }
         }, reduced ? 150 : 850);
         return;
@@ -5383,44 +5449,62 @@
       if (elig.length) { claimSpot(who, elig[0]); return; }
       sndThud();
       var found = null;
-      for (var key in spots) { if (spots[key].num === total) { found = spots[key]; } }
+      for (var key in rack) { if (rack[key].num === total) { found = rack[key]; } }
       if (found) {
-        msgEl.textContent = 'A ' + total + ' \u2014 that spot is already claimed on ' + poss + ' rack. Dead roll.';
+        msgEl.textContent = (who === 'you' ? 'You rolled' : 'The computer rolled') + ' a ' + total +
+          ' \u2014 the ' + total + ' spot is already claimed by ' + (found.by === 'you' ? 'you' : 'the computer') + '. Dead roll.';
       } else {
-        msgEl.textContent = 'A ' + total + ' \u2014 that number isn\u2019t on ' + poss + ' rack this round. Dead roll.';
+        msgEl.textContent = (who === 'you' ? 'You rolled' : 'The computer rolled') + ' a ' + total +
+          ' \u2014 that number isn\u2019t on the rack this round. Dead roll.';
       }
       busy = false;
-      afterTurn(who);
+      proceed(who);
     }
     function claimSpot(who, key){
-      var spots = racks[who];
-      var before = cbLevelsDone(spots);
-      spots[key].claimed = true;
-      renderRack(who);
-      var el = rackEls[who].spots[key];
+      var before = cbLevelsDone(rack, who);
+      rack[key].claimed = true;
+      rack[key].by = who;
+      renderRack();
+      var el = spotEls[key];
       el.classList.add('pop');
       setTimeout(function(){ el.classList.remove('pop'); }, 500);
       sndPins();
-      var after = cbLevelsDone(spots);
-      var lvl = spots[key].level;
+      var after = cbLevelsDone(rack, who);
+      var lvl = rack[key].level;
       var whoName = who === 'you' ? 'You' : 'The computer';
       var covered = !before[lvl] && after[lvl];
-      var msg = whoName + ' claimed the ' + spots[key].num + ' spot' + (covered ? ' \u2014 Level ' + lvl + ' covered!' : '.');
-      if (cbFinished(spots)) {
+      var msg = whoName + ' claimed the ' + rack[key].num + ' spot' + (covered ? ' \u2014 Level ' + lvl + ' covered!' : '.');
+      if (cbFinished(rack, who)) {
         msgEl.textContent = msg + ' That\u2019s all four levels!';
         busy = false;
         setTimeout(function(){ endRound(who); }, reduced ? 150 : 950);
         return;
       }
+      /* Blocking: re-check both paths after every claim. */
+      var other = who === 'you' ? 'cpu' : 'you';
+      var otherWasBlocked = blocked[other];
+      blocked.you = cbBlocked(rack, 'you');
+      blocked.cpu = cbBlocked(rack, 'cpu');
+      if (blocked.you && blocked.cpu) {
+        msgEl.textContent = msg + ' And now both paths are blocked!';
+        busy = false;
+        setTimeout(function(){ endRoundWash(); }, reduced ? 150 : 950);
+        return;
+      }
+      if (blocked[other] && !otherWasBlocked) {
+        msg += other === 'you' ?
+          ' Your path is blocked \u2014 the computer plays on alone!' :
+          ' The computer\u2019s path is blocked \u2014 you play on alone!';
+      }
       msgEl.textContent = msg;
       busy = false;
-      afterTurn(who);
+      proceed(who);
     }
 
     /* ----- Round and match end ----- */
     function endRound(who){
       phase = 'roundOver';
-      lastFinisher = who;
+      nextStarter = who === 'you' ? 'cpu' : 'you';
       var rs = cbRoundScore(rolls[who]);
       score[who] += rs.pts;
       var youWon = who === 'you';
@@ -5448,12 +5532,27 @@
         nextBtn.style.display = '';
       }
     }
+    function endRoundWash(){
+      phase = 'roundOver';
+      nextStarter = roundStarter === 'you' ? 'cpu' : 'you';
+      sndThud();
+      resultEl.className = 'cb-result show bad';
+      resultEl.textContent = 'WASH! Both paths are blocked \u2014 no points for either side.';
+      turnEl.textContent = 'Round washed out!';
+      renderScore();
+      rollBtn.disabled = true;
+      hideDecide();
+      clearPickable();
+      msgEl.textContent = 'Every level one of you still needs is locked up by the other. Fresh rack next round \u2014 ' +
+        (nextStarter === 'you' ? 'you bowl first this time.' : 'the computer bowls first this time.') + ' Tap New Round when you\u2019re ready.';
+      nextBtn.style.display = '';
+    }
     nextBtn.addEventListener('click', function(){
       if (phase !== 'roundOver') return;
       ensureCtx();
       sndBlip();
-      startRound(lastFinisher === 'you' ? 'cpu' : 'you',
-        lastFinisher === 'you' ? 'The computer bowls first this round.' : 'Your turn \u2014 roll the die!');
+      startRound(nextStarter,
+        nextStarter === 'you' ? 'Your turn \u2014 roll the die!' : 'The computer bowls first this round.');
     });
     againBtn.addEventListener('click', function(){
       if (phase !== 'matchOver') return;
@@ -5464,11 +5563,13 @@
     /* ----- New match ----- */
     function newMatch(){
       phase = 'rolloff';
-      racks = { you: null, cpu: null };
+      rack = null;
       rolls = { you: 0, cpu: 0 };
       score = { you: 0, cpu: 0 };
       turn = 'you';
-      lastFinisher = null;
+      roundStarter = 'you';
+      nextStarter = 'you';
+      blocked = { you: false, cpu: false };
       busy = false;
       hideDecide();
       clearPickable();
@@ -5484,8 +5585,7 @@
       resultEl.textContent = '';
       nextBtn.style.display = 'none';
       againBtn.style.display = 'none';
-      renderRack('you');
-      renderRack('cpu');
+      renderRack();
       renderRolls();
       renderScore();
       resetTurnDice();
