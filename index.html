@@ -104,7 +104,11 @@
   .tab-add-em-up{background:linear-gradient(180deg, #4ade80, #16a34a); color:#052e12; box-shadow:0 6px 18px rgba(22,163,74,.35)}
   .tab-add-em-up:hover{background:#86efac}
   .tab-pick-a-side{background:linear-gradient(180deg, #fdba74, #ea580c); color:#431407; box-shadow:0 6px 18px rgba(234,88,12,.35)}
-  .tab-pick-a-side:hover{background:#fed7aa}  .tab-if-you-know{background:linear-gradient(180deg, #d8b4fe, #7c3aed); color:#2e1065; box-shadow:0 6px 18px rgba(124,58,237,.35)}  .tab-if-you-know:hover{background:#e9d5ff}
+  .tab-pick-a-side:hover{background:#fed7aa}
+  .tab-if-you-know{background:linear-gradient(180deg, #d8b4fe, #7c3aed); color:#2e1065; box-shadow:0 6px 18px rgba(124,58,237,.35)}
+  .tab-if-you-know:hover{background:#e9d5ff}
+  .tab-chuck-the-ball{background:linear-gradient(180deg, #f9a8d4, #db2777); color:#500724; box-shadow:0 6px 18px rgba(219,39,119,.35)}
+  .tab-chuck-the-ball:hover{background:#fbcfe8}
 
   /* ---------- Sections ---------- */
   section{padding:56px 0 10px}
@@ -818,7 +822,7 @@
   .h4-roll-btn{margin-top:16px; font-size:21px; padding:14px 34px}
   .h4-roll-btn[disabled]{opacity:.55; cursor:wait}
 
-    /* ---------- Add Em Up ---------- */
+  /* ---------- Add Em Up ---------- */
   h2 .accent-green{color:#4ade80}
   #add-em-up{--a1a:#f5cd5c; --a1b:#f0b93e; --a2a:#fca5a5; --a2b:#dc2626}
   .ae-game{background:var(--surface); border:2px solid var(--gold); border-radius:16px; padding:24px}
@@ -965,7 +969,183 @@
   .ps-new{display:block; margin:16px auto 0}
   .ps-score{text-align:center; color:var(--ink-soft); font-size:18px; margin:14px 0 0}
   .ps-score strong{color:var(--gold-ink)}
-  /* ---------- If You Know U Go ---------- */   h2 .accent-violet{color:#d8b4fe}   .ik-game{position:relative; background:var(--surface); border:2px solid var(--gold); border-radius:16px; padding:24px}   .ik-game h3{font-size:28px; margin:0 0 6px}   .ik-intro{margin:0; color:var(--ink-soft)}   .ik-intro strong{color:var(--ink)}   .ik-pick{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin:16px auto 0}   .ik-pick-label{font-size:19px; font-weight:800; color:#fff}   .ik-swatch{width:42px; height:42px; border-radius:10px; border:2px solid rgba(255,255,255,.4); cursor:pointer; padding:0}   .ik-swatch[aria-pressed="true"]{border-color:#fff2c4; box-shadow:0 0 0 3px rgba(245,205,92,.75), 0 0 16px rgba(240,185,62,.6)}   .ik-rolloff{     margin-top:20px; padding:22px 18px; text-align:center;     background:linear-gradient(180deg, var(--surface-2) 0%, var(--royal-deep) 100%);     border:2px solid var(--gold-bright); border-radius:14px;     box-shadow:inset 0 0 34px rgba(0,0,0,.35);   }   .ik-rolloff-title{font-family:"Cinzel",serif; font-size:clamp(26px,5.4vw,36px); letter-spacing:1px; line-height:1.1; margin:0; color:#fff}   .ik-rolloff-sub{margin:8px auto 0; color:var(--ink-soft); font-size:18px; max-width:560px}   .ik-vs{display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:stretch; max-width:620px; margin:18px auto 0}   @media (max-width:640px){ .ik-vs{grid-template-columns:1fr} }   .ik-side{background:rgba(5,8,20,.45); border-radius:12px; padding:16px 12px 14px; border:2px solid var(--line)}   .ik-side-name{margin:0 0 12px; font-size:22px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#fff}   .die.ik-die{width:84px; height:84px; border-radius:14px; padding:12px; margin:0 auto}   .die.ik-die .pip{width:16px; height:16px}   .ik-total{margin:14px 0 0; font-size:clamp(20px,4.6vw,25px); font-weight:800; line-height:1.3; color:#fff; min-height:2.6em; display:flex; align-items:center; justify-content:center}   .ik-vs-mid{display:flex; align-items:center; justify-content:center; font-family:"Cinzel",serif; font-size:30px; font-weight:800; color:var(--ink-soft)}   .ik-roll-result{margin:20px auto 0; max-width:620px; font-size:clamp(26px,5.6vw,36px); font-weight:800; line-height:1.25; color:#fff; min-height:1.3em}   .ik-roll-btn{margin-top:16px; font-size:21px; padding:14px 34px}   .ik-roll-btn[disabled]{opacity:.55; cursor:wait}   .ik-ladder{max-width:560px; margin:22px auto 0}   .ik-row{display:grid; grid-template-columns:92px 1fr 1fr; gap:8px; margin-top:8px; align-items:stretch}   .ik-lane-head{font-size:19px; font-weight:800; letter-spacing:1px; text-align:center; color:#fff; padding:4px 0}   .ik-lane-head.you{color:var(--ya, #f5cd5c)}   .ik-lane-head.cpu{color:var(--ca2, #fca5a5)}   .ik-lvl{display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; letter-spacing:1px; color:var(--ink-soft); text-align:center}   .ik-cell{     min-height:62px; border-radius:10px; border:2px solid var(--line);     background:rgba(5,8,20,.45); display:flex; align-items:center; justify-content:center;   }   .ik-row.rung .ik-cell{background:rgba(30,27,75,.5)}   .ik-row.start .ik-cell{border-style:dashed}   .ik-row.top .ik-lvl{color:var(--gold-ink)}   .ik-row.top .ik-cell{     border-color:#f8fafc;     background-color:#f8fafc;     background-image:conic-gradient(#0b0f1e 25%, transparent 0 50%, #0b0f1e 0 75%, transparent 0);     background-size:24px 24px;   }   .ik-cell.lit{box-shadow:0 0 22px 3px rgba(245,205,92,.8); border-color:#fff2c4}   .ik-piece{display:block; width:38px; height:38px; border-radius:50%; border:2px solid rgba(255,255,255,.7); box-shadow:0 3px 8px rgba(0,0,0,.55)}   .ik-piece.you{background:linear-gradient(150deg, var(--ya, #f5cd5c), var(--yb, #f0b93e))}   .ik-piece.cpu{background:linear-gradient(150deg, var(--ca2, #fca5a5), var(--cb2, #dc2626))}   .ik-piece.pop{animation:ikPop .45s ease}   @keyframes ikPop{0%{transform:scale(.3) translateY(10px)} 60%{transform:scale(1.25) translateY(-4px)} 100%{transform:scale(1) translateY(0)}}   @media (prefers-reduced-motion: reduce){ .ik-piece.pop, .ik-result.show{animation:none} }   .ik-callrow{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center; margin-top:22px}   .ik-call-label{font-size:21px; font-weight:800; color:#fff}   .ik-call-btn{     font-size:23px; font-weight:800; letter-spacing:1px; padding:12px 36px; border-radius:999px;     background:rgba(5,8,20,.5); color:#fff; border:2px solid var(--line); cursor:pointer;   }   .ik-call-btn[aria-pressed="true"]{border-color:#fff2c4; background:linear-gradient(180deg, #d8b4fe, #7c3aed); color:#fff; box-shadow:0 0 18px rgba(168,85,247,.65)}   .ik-call-btn[disabled]{opacity:.5; cursor:wait}   .ik-controls{display:flex; flex-direction:column; align-items:center; margin-top:16px}   .ik-sound-btn{margin-top:12px}   .ik-turn{margin:18px 0 0; text-align:center; font-size:24px; font-weight:800; color:#fff}   .ik-result{     display:none; align-items:center; justify-content:center;     margin:18px auto 0; max-width:560px; padding:14px 20px; border-radius:12px;     font-size:clamp(24px,5vw,32px); font-weight:800; letter-spacing:1px; color:#fff; text-align:center;   }   .ik-result.show{display:flex; animation:ikPop .6s ease}   .ik-result.good{background:#00a344; border:3px solid #7dffb0; box-shadow:0 0 26px rgba(0,200,83,.55)}   .ik-result.bad{background:#d21f14; border:3px solid #ffb3ab; box-shadow:0 0 26px rgba(238,32,21,.55)}   .ik-msg{margin:16px 0 0; font-size:21px; font-weight:800; color:var(--gold-ink); min-height:1.5em; text-align:center}   .ik-new{display:block; margin:16px auto 0}   .ik-score{text-align:center; color:var(--ink-soft); font-size:18px; margin:14px 0 0}   .ik-score strong{color:var(--gold-ink)}   .ik-confetti{position:absolute; inset:0; overflow:hidden; pointer-events:none; border-radius:16px}   .ik-confetto{position:absolute; width:10px; height:14px; opacity:1; animation:ikBurst 1.7s ease-out forwards}   @keyframes ikBurst{     0%{transform:translate(0,0) rotate(0deg); opacity:1}     70%{opacity:1}     100%{transform:translate(var(--tx), calc(var(--ty) + 340px)) rotate(var(--rot)); opacity:0}   }   /* ---------- Lightbox ---------- */
+
+  /* ---------- If You Know U Go ---------- */
+  h2 .accent-violet{color:#d8b4fe}
+  .ik-game{position:relative; background:var(--surface); border:2px solid var(--gold); border-radius:16px; padding:24px}
+  .ik-game h3{font-size:28px; margin:0 0 6px}
+  .ik-intro{margin:0; color:var(--ink-soft)}
+  .ik-intro strong{color:var(--ink)}
+  .ik-pick{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin:16px auto 0}
+  .ik-pick-label{font-size:19px; font-weight:800; color:#fff}
+  .ik-swatch{width:42px; height:42px; border-radius:10px; border:2px solid rgba(255,255,255,.4); cursor:pointer; padding:0}
+  .ik-swatch[aria-pressed="true"]{border-color:#fff2c4; box-shadow:0 0 0 3px rgba(245,205,92,.75), 0 0 16px rgba(240,185,62,.6)}
+  .ik-rolloff{
+    margin-top:20px; padding:22px 18px; text-align:center;
+    background:linear-gradient(180deg, var(--surface-2) 0%, var(--royal-deep) 100%);
+    border:2px solid var(--gold-bright); border-radius:14px;
+    box-shadow:inset 0 0 34px rgba(0,0,0,.35);
+  }
+  .ik-rolloff-title{font-family:"Cinzel",serif; font-size:clamp(26px,5.4vw,36px); letter-spacing:1px; line-height:1.1; margin:0; color:#fff}
+  .ik-rolloff-sub{margin:8px auto 0; color:var(--ink-soft); font-size:18px; max-width:560px}
+  .ik-vs{display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:stretch; max-width:620px; margin:18px auto 0}
+  @media (max-width:640px){ .ik-vs{grid-template-columns:1fr} }
+  .ik-side{background:rgba(5,8,20,.45); border-radius:12px; padding:16px 12px 14px; border:2px solid var(--line)}
+  .ik-side-name{margin:0 0 12px; font-size:22px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#fff}
+  .die.ik-die{width:84px; height:84px; border-radius:14px; padding:12px; margin:0 auto}
+  .die.ik-die .pip{width:16px; height:16px}
+  .ik-total{margin:14px 0 0; font-size:clamp(20px,4.6vw,25px); font-weight:800; line-height:1.3; color:#fff; min-height:2.6em; display:flex; align-items:center; justify-content:center}
+  .ik-vs-mid{display:flex; align-items:center; justify-content:center; font-family:"Cinzel",serif; font-size:30px; font-weight:800; color:var(--ink-soft)}
+  .ik-roll-result{margin:20px auto 0; max-width:620px; font-size:clamp(26px,5.6vw,36px); font-weight:800; line-height:1.25; color:#fff; min-height:1.3em}
+  .ik-roll-btn{margin-top:16px; font-size:21px; padding:14px 34px}
+  .ik-roll-btn[disabled]{opacity:.55; cursor:wait}
+  .ik-ladder{max-width:560px; margin:22px auto 0}
+  .ik-row{display:grid; grid-template-columns:92px 1fr 1fr; gap:8px; margin-top:8px; align-items:stretch}
+  .ik-lane-head{font-size:19px; font-weight:800; letter-spacing:1px; text-align:center; color:#fff; padding:4px 0}
+  .ik-lane-head.you{color:var(--ya, #f5cd5c)}
+  .ik-lane-head.cpu{color:var(--ca2, #fca5a5)}
+  .ik-lvl{display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; letter-spacing:1px; color:var(--ink-soft); text-align:center}
+  .ik-cell{
+    min-height:62px; border-radius:10px; border:2px solid var(--line);
+    background:rgba(5,8,20,.45); display:flex; align-items:center; justify-content:center;
+  }
+  .ik-row.rung .ik-cell{background:rgba(30,27,75,.5)}
+  .ik-row.start .ik-cell{border-style:dashed}
+  .ik-row.top .ik-lvl{color:var(--gold-ink)}
+  .ik-row.top .ik-cell{
+    border-color:#f8fafc;
+    background-color:#f8fafc;
+    background-image:conic-gradient(#0b0f1e 25%, transparent 0 50%, #0b0f1e 0 75%, transparent 0);
+    background-size:24px 24px;
+  }
+  .ik-cell.lit{box-shadow:0 0 22px 3px rgba(245,205,92,.8); border-color:#fff2c4}
+  .ik-piece{display:block; width:38px; height:38px; border-radius:50%; border:2px solid rgba(255,255,255,.7); box-shadow:0 3px 8px rgba(0,0,0,.55)}
+  .ik-piece.you{background:linear-gradient(150deg, var(--ya, #f5cd5c), var(--yb, #f0b93e))}
+  .ik-piece.cpu{background:linear-gradient(150deg, var(--ca2, #fca5a5), var(--cb2, #dc2626))}
+  .ik-piece.pop{animation:ikPop .45s ease}
+  @keyframes ikPop{0%{transform:scale(.3) translateY(10px)} 60%{transform:scale(1.25) translateY(-4px)} 100%{transform:scale(1) translateY(0)}}
+  @media (prefers-reduced-motion: reduce){ .ik-piece.pop, .ik-result.show{animation:none} }
+  .ik-callrow{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center; margin-top:22px}
+  .ik-call-label{font-size:21px; font-weight:800; color:#fff}
+  .ik-call-btn{
+    font-size:23px; font-weight:800; letter-spacing:1px; padding:12px 36px; border-radius:999px;
+    background:rgba(5,8,20,.5); color:#fff; border:2px solid var(--line); cursor:pointer;
+  }
+  .ik-call-btn[aria-pressed="true"]{border-color:#fff2c4; background:linear-gradient(180deg, #d8b4fe, #7c3aed); color:#fff; box-shadow:0 0 18px rgba(168,85,247,.65)}
+  .ik-call-btn[disabled]{opacity:.5; cursor:wait}
+  .ik-controls{display:flex; flex-direction:column; align-items:center; margin-top:16px}
+  .ik-sound-btn{margin-top:12px}
+  .ik-turn{margin:18px 0 0; text-align:center; font-size:24px; font-weight:800; color:#fff}
+  .ik-result{
+    display:none; align-items:center; justify-content:center;
+    margin:18px auto 0; max-width:560px; padding:14px 20px; border-radius:12px;
+    font-size:clamp(24px,5vw,32px); font-weight:800; letter-spacing:1px; color:#fff; text-align:center;
+  }
+  .ik-result.show{display:flex; animation:ikPop .6s ease}
+  .ik-result.good{background:#00a344; border:3px solid #7dffb0; box-shadow:0 0 26px rgba(0,200,83,.55)}
+  .ik-result.bad{background:#d21f14; border:3px solid #ffb3ab; box-shadow:0 0 26px rgba(238,32,21,.55)}
+  .ik-msg{margin:16px 0 0; font-size:21px; font-weight:800; color:var(--gold-ink); min-height:1.5em; text-align:center}
+  .ik-new{display:block; margin:16px auto 0}
+  .ik-score{text-align:center; color:var(--ink-soft); font-size:18px; margin:14px 0 0}
+  .ik-score strong{color:var(--gold-ink)}
+  .ik-confetti{position:absolute; inset:0; overflow:hidden; pointer-events:none; border-radius:16px}
+  .ik-confetto{position:absolute; width:10px; height:14px; opacity:1; animation:ikBurst 1.7s ease-out forwards}
+  @keyframes ikBurst{
+    0%{transform:translate(0,0) rotate(0deg); opacity:1}
+    70%{opacity:1}
+    100%{transform:translate(var(--tx), calc(var(--ty) + 340px)) rotate(var(--rot)); opacity:0}
+  }
+
+  /* ---------- Chuck the BALL! ---------- */
+  h2 .accent-pink{color:#f9a8d4}
+  .cb-layout{display:grid; grid-template-columns:1.35fr .65fr; gap:24px; align-items:start}
+  @media (max-width:900px){ .cb-layout{grid-template-columns:1fr} }
+  .cb-rules h3{font-size:26px; margin:0 0 14px}
+  .cb-rules .wilds{margin-top:22px}
+  .cb-game{position:relative; background:var(--surface); border:2px solid var(--gold); border-radius:16px; padding:24px}
+  .cb-game h3{font-size:28px; margin:0 0 6px}
+  .cb-intro{margin:0; color:var(--ink-soft)}
+  .cb-intro strong{color:var(--ink)}
+  .cb-rolloff{
+    margin-top:20px; padding:22px 18px; text-align:center;
+    background:linear-gradient(180deg, var(--surface-2) 0%, var(--royal-deep) 100%);
+    border:2px solid var(--gold-bright); border-radius:14px;
+    box-shadow:inset 0 0 34px rgba(0,0,0,.35);
+  }
+  .cb-rolloff-title{font-family:"Cinzel",serif; font-size:clamp(26px,5.4vw,36px); letter-spacing:1px; line-height:1.1; margin:0; color:#fff}
+  .cb-rolloff-sub{margin:8px auto 0; color:var(--ink-soft); font-size:18px; max-width:560px}
+  .cb-vs{display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:stretch; max-width:620px; margin:18px auto 0}
+  @media (max-width:640px){ .cb-vs{grid-template-columns:1fr} }
+  .cb-side{background:rgba(5,8,20,.45); border-radius:12px; padding:16px 12px 14px; border:2px solid var(--line)}
+  .cb-side-name{margin:0 0 12px; font-size:22px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#fff}
+  .cb-ro-dice{display:flex; gap:10px; justify-content:center}
+  .die.cb-ro-die{width:62px; height:62px; border-radius:12px; padding:9px}
+  .die.cb-ro-die .pip{width:12px; height:12px}
+  .cb-total{margin:14px 0 0; font-size:clamp(20px,4.6vw,25px); font-weight:800; line-height:1.3; color:#fff; min-height:2.6em; display:flex; align-items:center; justify-content:center}
+  .cb-vs-mid{display:flex; align-items:center; justify-content:center; font-family:"Cinzel",serif; font-size:30px; font-weight:800; color:var(--ink-soft)}
+  .cb-roll-result{margin:20px auto 0; max-width:620px; font-size:clamp(26px,5.6vw,36px); font-weight:800; line-height:1.25; color:#fff; min-height:1.3em}
+  .cb-roll-btn{margin-top:16px; font-size:21px; padding:14px 34px}
+  .cb-roll-btn[disabled]{opacity:.55; cursor:wait}
+  .cb-score{text-align:center; color:var(--ink-soft); font-size:20px; margin:20px 0 0}
+  .cb-score strong{color:var(--gold-ink)}
+  .cb-racks{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px}
+  @media (max-width:640px){ .cb-racks{grid-template-columns:1fr} }
+  .cb-rack-box{background:rgba(5,8,20,.45); border:2px solid var(--line); border-radius:12px; padding:14px 10px 16px}
+  .cb-rack-name{margin:0; text-align:center; font-size:21px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#fff}
+  .cb-rack-name.you{color:var(--gold-soft)}
+  .cb-rack-name.cpu{color:#fca5a5}
+  .cb-row{display:grid; grid-template-columns:56px 1fr; gap:6px; align-items:center; margin-top:10px}
+  .cb-lvl{font-size:12px; font-weight:800; letter-spacing:.5px; color:var(--ink-soft); text-align:center; line-height:1.25}
+  .cb-lvl.done{color:#7dffb0}
+  .cb-spots{display:flex; gap:7px; justify-content:center}
+  .cb-spot{
+    position:relative; width:50px; height:50px; border-radius:50%; padding:0;
+    background:var(--surface-2); border:2px solid var(--gold); color:#fff;
+    font-family:inherit; cursor:default;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .cb-spot-num{font-size:23px; font-weight:900; line-height:1}
+  .cb-spot-pos{font-size:9px; font-weight:800; letter-spacing:.5px; opacity:.85; line-height:1.2}
+  .cb-spot.xspot{background:#2a3040; border-color:#3a4157; color:#8a93a8; font-size:20px; font-weight:900}
+  .cb-spot.claimed.you{background:linear-gradient(150deg, #f5cd5c, #f0b93e); color:#241a00; border-color:#fff2c4}
+  .cb-spot.claimed.cpu{background:linear-gradient(150deg, #fca5a5, #dc2626); color:#fff; border-color:#ffb3ab}
+  .cb-spot.pickable{
+    border-color:#fff2c4; cursor:pointer;
+    box-shadow:0 0 0 3px rgba(245,205,92,.55), 0 0 20px rgba(240,185,62,.65);
+  }
+  .cb-spot.pop{animation:cbPop .45s ease}
+  @keyframes cbPop{0%{transform:scale(.3)} 60%{transform:scale(1.25)} 100%{transform:scale(1)}}
+  .cb-rolls{text-align:center; font-size:18px; font-weight:800; color:#fff; margin:12px 0 0}
+  .cb-controls{display:flex; flex-direction:column; align-items:center; margin-top:20px}
+  .cb-dice-row{display:flex; gap:16px; justify-content:center}
+  .die.cb-die{width:84px; height:84px; border-radius:14px; padding:12px}
+  .die.cb-die .pip{width:16px; height:16px}
+  .cb-decide{display:none; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:14px}
+  .cb-decide.show{display:flex}
+  .cb-decide .btn{font-size:20px}
+  .cb-sound-btn{margin-top:12px}
+  .cb-turn{margin:18px 0 0; text-align:center; font-size:24px; font-weight:800; color:#fff}
+  .cb-result{
+    display:none; align-items:center; justify-content:center;
+    margin:18px auto 0; max-width:620px; padding:14px 20px; border-radius:12px;
+    font-size:clamp(24px,5vw,32px); font-weight:800; letter-spacing:1px; color:#fff; text-align:center;
+  }
+  .cb-result.show{display:flex; animation:cbPop .6s ease}
+  .cb-result.good{background:#00a344; border:3px solid #7dffb0; box-shadow:0 0 26px rgba(0,200,83,.55)}
+  .cb-result.bad{background:#d21f14; border:3px solid #ffb3ab; box-shadow:0 0 26px rgba(238,32,21,.55)}
+  .cb-result.strike{background:linear-gradient(180deg, #f5cd5c, #f0b93e); color:#241a00; border:3px solid #fff2c4; box-shadow:0 0 26px rgba(240,185,62,.6)}
+  .cb-msg{margin:16px 0 0; font-size:21px; font-weight:800; color:var(--gold-ink); min-height:1.5em; text-align:center}
+  .cb-btnrow{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px}
+  .cb-confetti{position:absolute; inset:0; overflow:hidden; pointer-events:none; border-radius:16px}
+  .cb-confetto{position:absolute; width:10px; height:14px; opacity:1; animation:cbBurst 1.7s ease-out forwards}
+  @keyframes cbBurst{
+    0%{transform:translate(0,0) rotate(0deg); opacity:1}
+    70%{opacity:1}
+    100%{transform:translate(var(--tx), calc(var(--ty) + 340px)) rotate(var(--rot)); opacity:0}
+  }
+  @media (prefers-reduced-motion: reduce){ .cb-spot.pop, .cb-result.show{animation:none} }
+
+  /* ---------- Lightbox ---------- */
   dialog#viewer{
     border:none; padding:0; background:transparent; max-width:96vw; width:1100px;
   }
@@ -994,7 +1174,9 @@
     <a class="btn tab-whats-next" href="#whats-next" data-goatcounter-click="play-whats-next" data-goatcounter-title="Play What's Next">Play What's Next</a>
     <a class="btn tab-hit-4" href="#hit-4" data-goatcounter-click="play-hit-4" data-goatcounter-title="Play Hit 4">Play Hit 4</a>
     <a class="btn tab-add-em-up" href="#add-em-up" data-goatcounter-click="play-add-em-up" data-goatcounter-title="Play Add Em Up">Play Add Em Up</a>
-    <a class="btn tab-pick-a-side" href="#pick-a-side" data-goatcounter-click="play-pick-a-side" data-goatcounter-title="Play Pick a Side">Play Pick a Side</a>     <a class="btn tab-if-you-know" href="#if-you-know" data-goatcounter-click="play-if-you-know" data-goatcounter-title="Play If You Know U Go">Play If You Know U Go</a>
+    <a class="btn tab-pick-a-side" href="#pick-a-side" data-goatcounter-click="play-pick-a-side" data-goatcounter-title="Play Pick a Side">Play Pick a Side</a>
+    <a class="btn tab-if-you-know" href="#if-you-know" data-goatcounter-click="play-if-you-know" data-goatcounter-title="Play If You Know U Go">Play If You Know U Go</a>
+    <a class="btn tab-chuck-the-ball" href="#chuck-the-ball" data-goatcounter-click="play-chuck-the-ball" data-goatcounter-title="Play Chuck the BALL!">Play Chuck the BALL!</a>
     <a class="btn btn-ghost" href="#contact">Contact Chuck</a>
     <a class="btn tab-sponsor" href="#sponsors">Sponsors &amp; Donations</a>
   </div>
@@ -1085,7 +1267,7 @@
           <div class="pay-soon" role="img" aria-label="Cash App — send support to the cashtag chuckKOD115">
             <p class="pay-name">Cash App</p>
             <p class="support-email">$chuckKOD115</p>
-            <p><strong>Send with Cash App:</strong> open Cash App and send to <strong>$chuckKOD115</strong>, or tap the button to open the payment page.</p
+            <p><strong>Send with Cash App:</strong> open Cash App and send to <strong>$chuckKOD115</strong>, or tap the button to open the payment page.</p>
             <p><a class="btn btn-support" href="https://cash.app/$chuckKOD115" target="_blank" rel="noopener">Open Cash App</a></p>
           </div>
           
@@ -1363,6 +1545,7 @@
       <h3>Play Hit 4 Right Here</h3>
       <p class="h4-intro">You against the computer — and <strong>dice decide who goes first</strong>. Before every game there's a roll-off: you and the computer each roll two dice, and the higher total drops first. Tie? You roll again. You play the <span class="h4-you" id="h4-you-name">gold squares</span> and the computer plays the <span class="h4-cpu" id="h4-cpu-name">red squares</span>. Tap a <strong>Drop</strong> button above a column to drop your square in — then the computer takes its turn. Watch out: it takes a win when it sees one, and it will block you when you're one square away from four.</p>
 
+
       <div class="h4-colors" role="group" aria-label="Choose the color of your squares">
         <span class="h4-colors-label">Your color:</span>
         <button type="button" class="h4-swatch" data-color="gold" aria-pressed="true" aria-label="Play with gold squares" style="background:linear-gradient(150deg,#f5cd5c,#f0b93e)"></button>
@@ -1410,7 +1593,7 @@
     </div>
   </section>
 
-    <!-- ADD EM UP -->
+  <!-- ADD EM UP -->
   <section id="add-em-up" aria-labelledby="ae-h">
     <h2 id="ae-h">Add Em <span class="accent-green">Up</span></h2>
     <div class="rule"></div>
@@ -1541,7 +1724,184 @@
     </div>
   </section>
 
-  <!-- IF YOU KNOW U GO -->   <section id="if-you-know" aria-labelledby="ik-h">     <h2 id="ik-h">If You Know <span class="accent-violet">U Go</span></h2>     <div class="rule"></div>     <p class="section-sub"><strong>How to play:</strong> Chuck's guessing game. A roll-off decides who goes first. On your turn, <strong>call it BEFORE you roll</strong> — will your die land <strong>ODD</strong> or <strong>EVEN</strong>? Roll one die, and <strong>if you called it right, you move up one rung</strong>. Wrong call, no move. Climb <strong>4 rungs</strong> and one more right call puts you on the <strong>checkerboard top</strong> — first one to the top wins. If you know, you go!</p>      <div class="ik-game">       <div class="ik-confetti" id="ik-confetti" aria-hidden="true"></div>       <h3>Play If You Know U Go Right Here</h3>       <p class="ik-intro">You against the computer. <strong>Pick your color</strong>, win the roll-off to go first, then call your rolls and climb. Get it right and you'll hear yourself move on up — reach the top and it's a confetti explosion!</p>        <div class="ik-pick" role="group" aria-label="Choose the color of your piece">         <span class="ik-pick-label">Your color:</span>         <button type="button" class="ik-swatch" data-color="gold" aria-pressed="true" aria-label="Play with a gold piece" style="background:linear-gradient(150deg,#f5cd5c,#f0b93e)"></button>         <button type="button" class="ik-swatch" data-color="blue" aria-pressed="false" aria-label="Play with a blue piece" style="background:linear-gradient(150deg,#7dd3fc,#2563eb)"></button>         <button type="button" class="ik-swatch" data-color="green" aria-pressed="false" aria-label="Play with a green piece" style="background:linear-gradient(150deg,#86efac,#16a34a)"></button>         <button type="button" class="ik-swatch" data-color="purple" aria-pressed="false" aria-label="Play with a purple piece" style="background:linear-gradient(150deg,#d8b4fe,#7c3aed)"></button>         <button type="button" class="ik-swatch" data-color="orange" aria-pressed="false" aria-label="Play with an orange piece" style="background:linear-gradient(150deg,#fdba74,#ea580c)"></button>         <button type="button" class="ik-swatch" data-color="pink" aria-pressed="false" aria-label="Play with a pink piece" style="background:linear-gradient(150deg,#f9a8d4,#db2777)"></button>         <button type="button" class="ik-swatch" data-color="red" aria-pressed="false" aria-label="Play with a red piece" style="background:linear-gradient(150deg,#fca5a5,#dc2626)"></button>       </div>        <div class="ik-rolloff" id="ik-rolloff">         <p class="ik-rolloff-title">Roll-Off — Who Goes First?</p>         <p class="ik-rolloff-sub">You and the computer each roll one die. Highest roll climbs first. Tie? Roll again.</p>         <div class="ik-vs">           <div class="ik-side">             <p class="ik-side-name">You</p>             <div class="die ik-die idle" id="ik-die-y" aria-hidden="true"></div>             <p class="ik-total" id="ik-total-you">Ready.</p>           </div>           <div class="ik-vs-mid" aria-hidden="true">VS</div>           <div class="ik-side">             <p class="ik-side-name">Computer</p>             <div class="die ik-die idle" id="ik-die-c" aria-hidden="true"></div>             <p class="ik-total" id="ik-total-cpu">Ready.</p>           </div>         </div>         <p class="ik-roll-result" id="ik-roll-result" aria-live="polite">Highest roll goes first — tap Roll the Dice!</p>         <button type="button" class="btn btn-gold ik-roll-btn" id="ik-rolloff-btn">Roll the Dice</button>       </div>        <div class="ik-ladder" id="ik-ladder" role="group" aria-label="The If You Know U Go ladder — START at the bottom, 4 rungs, and the checkerboard TOP. First piece to the top wins.">         <div class="ik-row">           <span></span>           <span class="ik-lane-head you">YOU</span>           <span class="ik-lane-head cpu">COMPUTER</span>         </div>       </div>        <div class="ik-callrow" id="ik-callrow">         <span class="ik-call-label" id="ik-call-label">Call it first:</span>         <button type="button" class="ik-call-btn" id="ik-call-odd" aria-pressed="false" disabled>ODD</button>         <button type="button" class="ik-call-btn" id="ik-call-even" aria-pressed="false" disabled>EVEN</button>       </div>        <div class="ik-controls">         <div class="die ik-die idle" id="ik-die" aria-hidden="true"></div>         <button type="button" class="btn btn-gold ik-roll-btn" id="ik-roll" disabled>Roll the Die</button>         <button type="button" class="btn btn-ghost ik-sound-btn" id="ik-sound" aria-pressed="true">Sound: ON</button>       </div>        <p class="ik-turn" id="ik-turn">Roll-off first — highest roll climbs first.</p>       <div class="ik-result" id="ik-result" aria-live="polite"></div>       <p class="ik-msg" id="ik-msg" aria-live="polite">New game — win the roll-off to go first.</p>       <button type="button" class="btn btn-gold ik-new" id="ik-new">New Game</button>       <p class="ik-score" id="ik-score"></p>     </div>   </section>    <!-- TOURNAMENT -->
+  <!-- IF YOU KNOW U GO -->
+  <section id="if-you-know" aria-labelledby="ik-h">
+    <h2 id="ik-h">If You Know <span class="accent-violet">U Go</span></h2>
+    <div class="rule"></div>
+    <p class="section-sub"><strong>How to play:</strong> Chuck's guessing game. A roll-off decides who goes first. On your turn, <strong>call it BEFORE you roll</strong> — will your die land <strong>ODD</strong> or <strong>EVEN</strong>? Roll one die, and <strong>if you called it right, you move up one rung</strong>. Wrong call, no move. Climb <strong>4 rungs</strong> and one more right call puts you on the <strong>checkerboard top</strong> — first one to the top wins. If you know, you go!</p>
+
+    <div class="ik-game">
+      <div class="ik-confetti" id="ik-confetti" aria-hidden="true"></div>
+      <h3>Play If You Know U Go Right Here</h3>
+      <p class="ik-intro">You against the computer. <strong>Pick your color</strong>, win the roll-off to go first, then call your rolls and climb. Get it right and you'll hear yourself move on up — reach the top and it's a confetti explosion!</p>
+
+      <div class="ik-pick" role="group" aria-label="Choose the color of your piece">
+        <span class="ik-pick-label">Your color:</span>
+        <button type="button" class="ik-swatch" data-color="gold" aria-pressed="true" aria-label="Play with a gold piece" style="background:linear-gradient(150deg,#f5cd5c,#f0b93e)"></button>
+        <button type="button" class="ik-swatch" data-color="blue" aria-pressed="false" aria-label="Play with a blue piece" style="background:linear-gradient(150deg,#7dd3fc,#2563eb)"></button>
+        <button type="button" class="ik-swatch" data-color="green" aria-pressed="false" aria-label="Play with a green piece" style="background:linear-gradient(150deg,#86efac,#16a34a)"></button>
+        <button type="button" class="ik-swatch" data-color="purple" aria-pressed="false" aria-label="Play with a purple piece" style="background:linear-gradient(150deg,#d8b4fe,#7c3aed)"></button>
+        <button type="button" class="ik-swatch" data-color="orange" aria-pressed="false" aria-label="Play with an orange piece" style="background:linear-gradient(150deg,#fdba74,#ea580c)"></button>
+        <button type="button" class="ik-swatch" data-color="pink" aria-pressed="false" aria-label="Play with a pink piece" style="background:linear-gradient(150deg,#f9a8d4,#db2777)"></button>
+        <button type="button" class="ik-swatch" data-color="red" aria-pressed="false" aria-label="Play with a red piece" style="background:linear-gradient(150deg,#fca5a5,#dc2626)"></button>
+      </div>
+
+      <div class="ik-rolloff" id="ik-rolloff">
+        <p class="ik-rolloff-title">Roll-Off — Who Goes First?</p>
+        <p class="ik-rolloff-sub">You and the computer each roll one die. Highest roll climbs first. Tie? Roll again.</p>
+        <div class="ik-vs">
+          <div class="ik-side">
+            <p class="ik-side-name">You</p>
+            <div class="die ik-die idle" id="ik-die-y" aria-hidden="true"></div>
+            <p class="ik-total" id="ik-total-you">Ready.</p>
+          </div>
+          <div class="ik-vs-mid" aria-hidden="true">VS</div>
+          <div class="ik-side">
+            <p class="ik-side-name">Computer</p>
+            <div class="die ik-die idle" id="ik-die-c" aria-hidden="true"></div>
+            <p class="ik-total" id="ik-total-cpu">Ready.</p>
+          </div>
+        </div>
+        <p class="ik-roll-result" id="ik-roll-result" aria-live="polite">Highest roll goes first — tap Roll the Dice!</p>
+        <button type="button" class="btn btn-gold ik-roll-btn" id="ik-rolloff-btn">Roll the Dice</button>
+      </div>
+
+      <div class="ik-ladder" id="ik-ladder" role="group" aria-label="The If You Know U Go ladder — START at the bottom, 4 rungs, and the checkerboard TOP. First piece to the top wins.">
+        <div class="ik-row">
+          <span></span>
+          <span class="ik-lane-head you">YOU</span>
+          <span class="ik-lane-head cpu">COMPUTER</span>
+        </div>
+      </div>
+
+      <div class="ik-callrow" id="ik-callrow">
+        <span class="ik-call-label" id="ik-call-label">Call it first:</span>
+        <button type="button" class="ik-call-btn" id="ik-call-odd" aria-pressed="false" disabled>ODD</button>
+        <button type="button" class="ik-call-btn" id="ik-call-even" aria-pressed="false" disabled>EVEN</button>
+      </div>
+
+      <div class="ik-controls">
+        <div class="die ik-die idle" id="ik-die" aria-hidden="true"></div>
+        <button type="button" class="btn btn-gold ik-roll-btn" id="ik-roll" disabled>Roll the Die</button>
+        <button type="button" class="btn btn-ghost ik-sound-btn" id="ik-sound" aria-pressed="true">Sound: ON</button>
+      </div>
+
+      <p class="ik-turn" id="ik-turn">Roll-off first — highest roll climbs first.</p>
+      <div class="ik-result" id="ik-result" aria-live="polite"></div>
+      <p class="ik-msg" id="ik-msg" aria-live="polite">New game — win the roll-off to go first.</p>
+      <button type="button" class="btn btn-gold ik-new" id="ik-new">New Game</button>
+      <p class="ik-score" id="ik-score"></p>
+    </div>
+  </section>
+
+  <!-- CHUCK THE BALL -->
+  <section id="chuck-the-ball" aria-labelledby="cb-h">
+    <h2 id="cb-h">Chuck the <span class="accent-pink">BALL!</span></h2>
+    <div class="rule"></div>
+    <p class="section-sub">Chuck's bowling dice game — the one from his subscribers-only shows. You bowl against the computer on a rack of pins: every round, the six scoring spots are dealt <strong>fresh random numbers</strong>, so no two rounds play the same. Claim one spot on each of the <strong>four levels</strong> to finish — do it in four rolls or fewer for a <strong>STRIKE worth 20 points</strong>, or take longer for a <strong>SPARE worth 10</strong>. First to 20 points wins the match.</p>
+
+    <div class="cb-layout">
+      <div class="cb-game">
+        <div class="cb-confetti" id="cb-confetti" aria-hidden="true"></div>
+        <h3>Play Chuck the BALL! Right Here</h3>
+        <p class="cb-intro">You against the computer. <strong>Win the roll-off to bowl first</strong>, then chase the path up your rack — one spot on every level. The tally counts every roll, so bowl clean: four rolls or fewer is a strike!</p>
+
+        <div class="cb-rolloff" id="cb-rolloff">
+          <p class="cb-rolloff-title">Roll-Off — Who Bowls First?</p>
+          <p class="cb-rolloff-sub">You and the computer each roll two dice. Highest total takes the first turn. Tie? Roll again.</p>
+          <div class="cb-vs">
+            <div class="cb-side">
+              <p class="cb-side-name">You</p>
+              <div class="cb-ro-dice">
+                <div class="die cb-ro-die idle" id="cb-die-y1" aria-hidden="true"></div>
+                <div class="die cb-ro-die idle" id="cb-die-y2" aria-hidden="true"></div>
+              </div>
+              <p class="cb-total" id="cb-total-you">Ready.</p>
+            </div>
+            <div class="cb-vs-mid" aria-hidden="true">VS</div>
+            <div class="cb-side">
+              <p class="cb-side-name">Computer</p>
+              <div class="cb-ro-dice">
+                <div class="die cb-ro-die idle" id="cb-die-c1" aria-hidden="true"></div>
+                <div class="die cb-ro-die idle" id="cb-die-c2" aria-hidden="true"></div>
+              </div>
+              <p class="cb-total" id="cb-total-cpu">Ready.</p>
+            </div>
+          </div>
+          <p class="cb-roll-result" id="cb-roll-result" aria-live="polite">Highest total bowls first — tap Roll the Dice!</p>
+          <button type="button" class="btn btn-gold cb-roll-btn" id="cb-rolloff-btn">Roll the Dice</button>
+        </div>
+
+        <p class="cb-score" id="cb-score"></p>
+
+        <div class="cb-racks">
+          <div class="cb-rack-box">
+            <p class="cb-rack-name you">Your Rack</p>
+            <div class="cb-rack" id="cb-rack-you" role="group" aria-label="Your bowling rack — ten spots in a triangle. Claim one spot on each of the four levels."></div>
+            <p class="cb-rolls" id="cb-rolls-you">Your rolls: 0</p>
+          </div>
+          <div class="cb-rack-box">
+            <p class="cb-rack-name cpu">Computer's Rack</p>
+            <div class="cb-rack" id="cb-rack-cpu" role="group" aria-label="The computer's bowling rack — ten spots in a triangle. It is chasing the same four levels."></div>
+            <p class="cb-rolls" id="cb-rolls-cpu">Computer rolls: 0</p>
+          </div>
+        </div>
+
+        <div class="cb-controls">
+          <div class="cb-dice-row">
+            <div class="die cb-die idle" id="cb-die-1" aria-hidden="true"></div>
+            <div class="die cb-die idle" id="cb-die-2" aria-hidden="true"></div>
+          </div>
+          <button type="button" class="btn btn-gold cb-roll-btn" id="cb-roll" disabled>Roll the Die</button>
+          <div class="cb-decide" id="cb-decide">
+            <button type="button" class="btn btn-gold" id="cb-keep" disabled>KEEP IT</button>
+            <button type="button" class="btn btn-ghost" id="cb-add" disabled>ROLL 2ND DIE &amp; ADD</button>
+          </div>
+          <button type="button" class="btn btn-ghost cb-sound-btn" id="cb-sound" aria-pressed="true">Sound: ON</button>
+        </div>
+
+        <p class="cb-turn" id="cb-turn">Roll-off first — highest total bowls first.</p>
+        <div class="cb-result" id="cb-result" aria-live="polite"></div>
+        <p class="cb-msg" id="cb-msg" aria-live="polite">New match — win the roll-off to bowl first.</p>
+        <div class="cb-btnrow">
+          <button type="button" class="btn btn-gold" id="cb-next" style="display:none">New Round</button>
+          <button type="button" class="btn btn-gold" id="cb-again" style="display:none">Play Again</button>
+          <button type="button" class="btn btn-ghost" id="cb-new">New Match</button>
+        </div>
+      </div>
+
+      <div class="cb-rules">
+        <h3>How It Works</h3>
+        <ol class="rules-list">
+          <li><span><strong>Roll off to start.</strong> You and the computer each roll two dice — highest total bowls first. Tie? Roll again.</span></li>
+          <li><span><strong>Only 6 spots score.</strong> Your rack has 10 spots, but just six can be claimed: the 1, the 2 and 3, the 5, and the 8 and 9. The four gray X spots never count.</span></li>
+          <li><span><strong>Fresh numbers every round.</strong> The six scoring spots are dealt six different numbers from 1 to 9 — the big number on a spot is the roll that claims it. The three numbers not dealt are dead that round.</span></li>
+          <li><span><strong>Roll one die, then decide:</strong> KEEP that number — or roll the 2nd die and ADD it. Your total is the number you play.</span></li>
+          <li><span><strong>One spot on every level.</strong> Level 1 is the 1 spot, Level 2 is the 2 or the 3, Level 3 is the 5, Level 4 is the 8 or the 9. Claim all four levels to finish the round.</span></li>
+          <li><span><strong>Strike or spare:</strong> finish in 4 rolls or fewer — STRIKE, 20 points. Five rolls or more — SPARE, 10 points. First to 20 points wins the match.</span></li>
+        </ol>
+
+        <aside class="wilds" aria-label="The wilds — what rolling 10, 11 or 12 means">
+          <h3>The Wilds</h3>
+          <p class="wilds-sub">Roll one of these totals and the rack opens up — you pick the spot:</p>
+          <div class="wild-row">
+            <div class="wild-num">10</div>
+            <div class="wild-what"><strong>Any open EVEN spot</strong><span>A spot showing 2 · 4 · 6 · 8</span></div>
+          </div>
+          <div class="wild-row">
+            <div class="wild-num">11</div>
+            <div class="wild-what"><strong>Any open ODD spot</strong><span>A spot showing 1 · 3 · 5 · 7 · 9</span></div>
+          </div>
+          <div class="wild-row">
+            <div class="wild-num">12</div>
+            <div class="wild-what"><strong>Any open SPOT</strong><span>Your pick of the whole rack</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOURNAMENT -->
   <section id="tournament" aria-labelledby="tournament-h">
     <h2 id="tournament-h">March Madness <span class="accent">Chuck-Tac-Toe</span></h2>
     <div class="rule"></div>
@@ -2593,7 +2953,7 @@
       jokerEl.innerHTML = '';
       if (phase !== 'guess' || active !== 1 || busy) return;
       if (jokers[1] <= 0) return;
-            var b = document.createElement('button');
+      var b = document.createElement('button');
       b.type = 'button';
       b.className = 'btn btn-gold';
       if (sudden) {
@@ -2608,7 +2968,7 @@
       note2.className = 'wn-joker-note';
       note2.textContent = sudden
         ? 'You have ' + jokers[1] + (jokers[1] === 1 ? ' joker' : ' jokers') + '. A joker can be spent ANYTIME — the button above swaps the deciding card for the next card off the deck.'
-        : 'You have ' + jokers[1] + (jokers[1] === 1 ? ' joker' : ' jokers') + '. A joker can be spent ANYTIME, on any row — tap any face-down card to swap it for the next card off the deck (your own upcoming card, or one of the computer’s, to make it harder for the computer), or swap the card in play with the button above.';
+        : 'You have ' + jokers[1] + (jokers[1] === 1 ? ' joker' : ' jokers') + '. A joker can be spent ANYTIME, on any row — tap any face-down card to swap it for the next card off the deck (your own upcoming card, or one of the computer\u2019s, to make it harder for the computer), or swap the card in play with the button above.';
       jokerEl.appendChild(note2);
     }
     function schedule(fn, ms){
@@ -3708,7 +4068,6 @@
     newGame();
   })();
 </script>
-
 <script>
   (function(){
     var sectionEl = document.getElementById('pick-a-side');
@@ -4084,7 +4443,1063 @@
   })();
 </script>
 
-<script>   (function(){     var sectionEl = document.getElementById('if-you-know');     var ladderEl = document.getElementById('ik-ladder');     var dieYEl = document.getElementById('ik-die-y');     var dieCEl = document.getElementById('ik-die-c');     var dieEl = document.getElementById('ik-die');     var totalYouEl = document.getElementById('ik-total-you');     var totalCpuEl = document.getElementById('ik-total-cpu');     var rollResultEl = document.getElementById('ik-roll-result');     var rolloffBtn = document.getElementById('ik-rolloff-btn');     var rolloffBox = document.getElementById('ik-rolloff');     var callLabelEl = document.getElementById('ik-call-label');     var callOddBtn = document.getElementById('ik-call-odd');     var callEvenBtn = document.getElementById('ik-call-even');     var rollBtn = document.getElementById('ik-roll');     var soundBtn = document.getElementById('ik-sound');     var turnEl = document.getElementById('ik-turn');     var msgEl = document.getElementById('ik-msg');     var resultEl = document.getElementById('ik-result');     var scoreEl = document.getElementById('ik-score');     var newBtn = document.getElementById('ik-new');     var confettiEl = document.getElementById('ik-confetti');     if (!sectionEl || !ladderEl || !dieEl || !rollBtn || !rolloffBtn || !turnEl || !msgEl || !resultEl || !scoreEl || !newBtn) return;     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;      /* Pure core: call odd/even BEFORE the roll; a right call climbs one rung.        Levels: 0 = START, 1-4 = the rungs, 5 = the TOP (winner). */     function ikResolve(level, call, roll){       var rolled = (roll % 2 === 1) ? 'odd' : 'even';       var correct = (rolled === call);       var nl = correct ? Math.min(level + 1, 5) : level;       return { rolled: rolled, correct: correct, newLevel: nl, win: nl >= 5 };     }     var LEVEL_NAMES = { 0: 'START', 1: 'RUNG 1', 2: 'RUNG 2', 3: 'RUNG 3', 4: 'RUNG 4', 5: 'THE TOP' };      /* ----- Build the ladder: TOP (checkerboard) down to START ----- */     var cellEls = { you: {}, cpu: {} };     var LADDER = [       { lvl: 5, label: 'TOP', cls: 'top' },       { lvl: 4, label: 'RUNG 4', cls: 'rung' },       { lvl: 3, label: 'RUNG 3', cls: 'rung' },       { lvl: 2, label: 'RUNG 2', cls: 'rung' },       { lvl: 1, label: 'RUNG 1', cls: 'rung' },       { lvl: 0, label: 'START', cls: 'start' }     ];     LADDER.forEach(function(row){       var r = document.createElement('div');       r.className = 'ik-row ' + row.cls;       var lab = document.createElement('span');       lab.className = 'ik-lvl';       lab.textContent = row.label;       r.appendChild(lab);       ['you', 'cpu'].forEach(function(who){         var c = document.createElement('span');         c.className = 'ik-cell';         c.setAttribute('aria-label', row.label + ' — ' + (who === 'you' ? 'your' : 'the computer\u2019s') + ' lane');         r.appendChild(c);         cellEls[who][row.lvl] = c;       });       ladderEl.appendChild(r);     });      /* ----- Dice ----- */     var PIPS = {1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8]};     [dieYEl, dieCEl, dieEl].forEach(function(el){       if (!el) return;       for (var i = 0; i < 9; i++) {         var pip = document.createElement('span');         pip.className = 'pip';         el.appendChild(pip);       }     });     function setIkDie(el, v){       if (!el) return;       var on = PIPS[v] || [];       var pips = el.querySelectorAll('.pip');       for (var i = 0; i < pips.length; i++) {         if (on.indexOf(i) !== -1) { pips[i].classList.add('on'); } else { pips[i].classList.remove('on'); }       }       el.classList.remove('idle');     }     function rollIkDie(el, done){       var spins = 0;       var timer = setInterval(function(){         setIkDie(el, 1 + Math.floor(Math.random() * 6));         spins++;         if (spins >= 8) {           clearInterval(timer);           var v = 1 + Math.floor(Math.random() * 6);           setIkDie(el, v);           done(v);         }       }, 70);     }     setIkDie(dieYEl, 6); setIkDie(dieCEl, 1); setIkDie(dieEl, 6);      /* ----- Sounds ----- */     var actx = null, soundOn = true;     function ensureCtx(){       if (!actx) {         try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }       }       if (actx && actx.state === 'suspended') { actx.resume(); }       return actx;     }     sectionEl.addEventListener('pointerdown', ensureCtx);     function tone(freq, dur, type, vol, delay, slideTo){       if (!soundOn || !ensureCtx()) return;       try {         var t0 = actx.currentTime + (delay || 0);         var o = actx.createOscillator(), g = actx.createGain();         o.type = type; o.frequency.setValueAtTime(freq, t0);         if (slideTo) { o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur); }         g.gain.setValueAtTime(0.0001, t0);         g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);         g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);         o.connect(g); g.connect(actx.destination);         o.start(t0); o.stop(t0 + dur + 0.05);       } catch (e) {}     }     function noise(dur, fromFreq, toFreq, vol, delay, type){       if (!soundOn || !ensureCtx()) return;       try {         var t0 = actx.currentTime + (delay || 0);         var len = Math.max(1, Math.floor(actx.sampleRate * dur));         var buf = actx.createBuffer(1, len, actx.sampleRate);         var d = buf.getChannelData(0);         for (var i = 0; i < len; i++) { d[i] = Math.random() * 2 - 1; }         var srcN = actx.createBufferSource(); srcN.buffer = buf;         var f = actx.createBiquadFilter(); f.type = type || 'lowpass';         f.frequency.setValueAtTime(fromFreq, t0);         if (toFreq) { f.frequency.exponentialRampToValueAtTime(toFreq, t0 + dur); }         var g = actx.createGain();         g.gain.setValueAtTime(0.0001, t0);         g.gain.exponentialRampToValueAtTime(vol, t0 + 0.03);         g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);         srcN.connect(f); f.connect(g); g.connect(actx.destination);         srcN.start(t0); srcN.stop(t0 + dur + 0.05);       } catch (e) {}     }     function sndRattle(){       for (var i = 0; i < 9; i++) { noise(0.05, 2600, 1800, 0.20 - i * 0.015, i * 0.05 + Math.random() * 0.015, 'bandpass'); }     }     function sndStepUp(){       tone(523, 0.11, 'triangle', 0.22, 0); tone(659, 0.11, 'triangle', 0.22, 0.08);       tone(784, 0.11, 'triangle', 0.22, 0.16); tone(1047, 0.2, 'triangle', 0.24, 0.24);     }     function sndWrong(){ tone(220, 0.22, 'sawtooth', 0.10, 0, 150); }     function sndBlip(){ tone(740, 0.09, 'square', 0.12, 0); tone(988, 0.12, 'square', 0.12, 0.08); }     function sndFanfare(){       tone(523, 0.13, 'triangle', 0.22, 0); tone(659, 0.13, 'triangle', 0.22, 0.13);       tone(784, 0.13, 'triangle', 0.22, 0.26); tone(1047, 0.42, 'triangle', 0.24, 0.39);       tone(1318, 0.3, 'sine', 0.14, 0.45);     }     if (soundBtn) {       soundBtn.addEventListener('click', function(){         soundOn = !soundOn;         soundBtn.textContent = soundOn ? 'Sound: ON' : 'Sound: OFF';         soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');         if (soundOn) { sndBlip(); }       });     }      /* ----- Colors ----- */     var IK_COLORS = {       gold:   { name: 'gold',   a: '#f5cd5c', b: '#f0b93e' },       blue:   { name: 'blue',   a: '#7dd3fc', b: '#2563eb' },       green:  { name: 'green',  a: '#86efac', b: '#16a34a' },       purple: { name: 'purple', a: '#d8b4fe', b: '#7c3aed' },       orange: { name: 'orange', a: '#fdba74', b: '#ea580c' },       pink:   { name: 'pink',   a: '#f9a8d4', b: '#db2777' },       red:    { name: 'red',    a: '#fca5a5', b: '#dc2626' }     };     var myColorKey = 'gold';     function applyColors(){       var youCol = IK_COLORS[myColorKey] || IK_COLORS.gold;       var cpuCol = (myColorKey === 'red') ? IK_COLORS.gold : IK_COLORS.red;       sectionEl.style.setProperty('--ya', youCol.a);       sectionEl.style.setProperty('--yb', youCol.b);       sectionEl.style.setProperty('--ca2', cpuCol.a);       sectionEl.style.setProperty('--cb2', cpuCol.b);       document.querySelectorAll('.ik-swatch').forEach(function(s){         s.setAttribute('aria-pressed', s.getAttribute('data-color') === myColorKey ? 'true' : 'false');       });       render(null);     }     document.querySelectorAll('.ik-swatch').forEach(function(s){       s.addEventListener('click', function(){ myColorKey = s.getAttribute('data-color'); applyColors(); });     });      /* ----- Game state ----- */     var phase = 'rolloff'; /* rolloff | play | over */     var level = { you: 0, cpu: 0 };     var turn = 'you';     var call = null;     var busy = false;     var tally = { you: 0, cpu: 0 };     var litTimer = null;      function render(popWho){       ['you', 'cpu'].forEach(function(who){         for (var l = 0; l <= 5; l++) { cellEls[who][l].innerHTML = ''; }         var p = document.createElement('span');         p.className = 'ik-piece ' + who + (popWho === who ? ' pop' : '');         p.setAttribute('aria-label', (who === 'you' ? 'Your piece' : 'The computer piece') + ' on ' + LEVEL_NAMES[level[who]]);         cellEls[who][level[who]].appendChild(p);       });     }     function renderScore(){       scoreEl.innerHTML = 'Games won — <strong>You: ' + tally.you + '</strong> · <strong>Computer: ' + tally.cpu + '</strong>';     }     function lightCell(who, lvl){       var c = cellEls[who][lvl];       c.classList.add('lit');       if (litTimer) { clearTimeout(litTimer); }       litTimer = setTimeout(function(){ c.classList.remove('lit'); }, reduced ? 200 : 1100);     }     function confettiBurst(){       if (reduced || !confettiEl) return;       confettiEl.innerHTML = '';       var colors = ['#f5cd5c', '#34d399', '#f472b6', '#22d3ee', '#ffffff', '#a78bfa'];       for (var i = 0; i < 70; i++) {         var p = document.createElement('span');         p.className = 'ik-confetto';         var ang = Math.random() * Math.PI * 2;         var dist = 120 + Math.random() * 280;         p.style.setProperty('--tx', Math.round(Math.cos(ang) * dist) + 'px');         p.style.setProperty('--ty', Math.round(Math.sin(ang) * dist - 130) + 'px');         p.style.setProperty('--rot', Math.round(Math.random() * 720 - 360) + 'deg');         p.style.background = colors[i % colors.length];         p.style.left = (28 + Math.random() * 44) + '%';         p.style.top = '30%';         if (i % 3 === 0) { p.style.borderRadius = '50%'; }         confettiEl.appendChild(p);       }       setTimeout(function(){ confettiEl.innerHTML = ''; }, 2400);     }      /* ----- Roll-off ----- */     rolloffBtn.addEventListener('click', function(){       if (busy || phase !== 'rolloff') return;       ensureCtx();       busy = true;       rolloffBtn.disabled = true;       rollResultEl.textContent = 'Rolling…';       totalYouEl.textContent = 'Rolling…';       totalCpuEl.textContent = 'Rolling…';       sndRattle();       var y = 0, c = 0, doneCount = 0;       function bothDone(){         doneCount++;         if (doneCount < 2) return;         totalYouEl.innerHTML = 'You rolled<br>' + y;         totalCpuEl.innerHTML = 'Computer rolled<br>' + c;         busy = false;         if (y === c) {           rollResultEl.textContent = 'Tie at ' + y + ' — roll again!';           msgEl.textContent = 'Nobody climbs yet — tap Roll the Dice again.';           rolloffBtn.disabled = false;           return;         }         rolloffBox.style.display = 'none';         phase = 'play';         if (y > c) {           msgEl.textContent = 'You won the roll-off, ' + y + ' to ' + c + ' — you climb first.';           startPlayerTurn();         } else {           msgEl.textContent = 'The computer won the roll-off, ' + c + ' to ' + y + ' — it climbs first.';           cpuTurn();         }       }       rollIkDie(dieYEl, function(v){ y = v; bothDone(); });       rollIkDie(dieCEl, function(v){ c = v; bothDone(); });     });      /* ----- Turns ----- */     function setCallUI(enabled){       callOddBtn.disabled = !enabled;       callEvenBtn.disabled = !enabled;       if (!enabled) {         callOddBtn.setAttribute('aria-pressed', 'false');         callEvenBtn.setAttribute('aria-pressed', 'false');       }     }     function startPlayerTurn(){       if (phase !== 'play') return;       turn = 'you';       call = null;       setCallUI(true);       callLabelEl.textContent = 'Call it first:';       turnEl.textContent = 'Your turn — call ODD or EVEN, then roll!';       rollBtn.disabled = true;     }     function cpuTurn(){       if (phase !== 'play') return;       turn = 'cpu';       setCallUI(false);       callLabelEl.textContent = 'Computer is calling…';       turnEl.textContent = 'The computer\u2019s turn…';       rollBtn.disabled = true;       var cpuCall = Math.random() < 0.5 ? 'odd' : 'even';       setTimeout(function(){         if (phase !== 'play') return;         callLabelEl.textContent = 'Computer called: ' + cpuCall.toUpperCase();         msgEl.textContent = 'The computer calls ' + cpuCall.toUpperCase() + ' — rolling…';         sndBlip();         setTimeout(function(){ doRoll('cpu', cpuCall); }, reduced ? 120 : 650);       }, reduced ? 150 : 950);     }     function pickCall(side){       if (busy || phase !== 'play' || turn !== 'you') return;       call = side;       callOddBtn.setAttribute('aria-pressed', side === 'odd' ? 'true' : 'false');       callEvenBtn.setAttribute('aria-pressed', side === 'even' ? 'true' : 'false');       callLabelEl.textContent = 'Your call: ' + side.toUpperCase() + ' — now roll!';       sndBlip();       rollBtn.disabled = false;     }     callOddBtn.addEventListener('click', function(){ pickCall('odd'); });     callEvenBtn.addEventListener('click', function(){ pickCall('even'); });      function doRoll(who, theCall){       if (busy || phase !== 'play') return;       busy = true;       rollBtn.disabled = true;       setCallUI(false);       sndRattle();       rollIkDie(dieEl, function(roll){         var res = ikResolve(level[who], theCall, roll);         var whoName = who === 'you' ? 'You' : 'The computer';         if (res.correct) {           level[who] = res.newLevel;           render(who);           lightCell(who, res.newLevel);           sndStepUp();           msgEl.textContent = whoName + ' called ' + theCall.toUpperCase() + ' and rolled ' + roll + ' — ' +             (who === 'you' ? 'YOU KNOW, YOU GO!' : 'it knows, it goes!') + ' Up to ' + LEVEL_NAMES[res.newLevel] + '!';         } else {           sndWrong();           msgEl.textContent = whoName + ' called ' + theCall.toUpperCase() + ' but rolled ' + roll + ' — no move.';         }         if (res.win) {           setTimeout(function(){ celebrate(who); }, reduced ? 120 : 800);           return;         }         busy = false;         setTimeout(function(){           if (phase !== 'play') return;           if (who === 'you') { cpuTurn(); } else { startPlayerTurn(); }         }, reduced ? 150 : 1150);       });     }     rollBtn.addEventListener('click', function(){       if (busy || phase !== 'play' || turn !== 'you' || !call) return;       ensureCtx();       doRoll('you', call);     });     function celebrate(who){       phase = 'over';       busy = false;       var youWon = (who === 'you');       if (youWon) { tally.you++; } else { tally.cpu++; }       sndFanfare();       confettiBurst();       resultEl.className = 'ik-result show ' + (youWon ? 'good' : 'bad');       resultEl.textContent = youWon ? 'YOU MADE IT TO THE TOP — YOU WIN!' : 'THE COMPUTER MADE IT TO THE TOP!';       turnEl.textContent = 'Game over — first to the top takes it.';       msgEl.textContent = youWon ? 'You knew it, and you went — all the way up!' : 'The computer climbed it this time. Tap New Game for a rematch.';       setCallUI(false);       rollBtn.disabled = true;       renderScore();     }      /* ----- New game ----- */     function newGame(){       phase = 'rolloff';       level = { you: 0, cpu: 0 };       turn = 'you';       call = null;       busy = false;       rolloffBox.style.display = '';       rolloffBtn.disabled = false;       totalYouEl.textContent = 'Ready.';       totalCpuEl.textContent = 'Ready.';       rollResultEl.textContent = 'Highest roll goes first — tap Roll the Dice!';       setIkDie(dieYEl, 6); setIkDie(dieCEl, 1); setIkDie(dieEl, 6);       dieYEl.classList.add('idle'); dieCEl.classList.add('idle'); dieEl.classList.add('idle');       resultEl.className = 'ik-result';       resultEl.textContent = '';       callLabelEl.textContent = 'Call it first:';       setCallUI(false);       rollBtn.disabled = true;       turnEl.textContent = 'Roll-off first — highest roll climbs first.';       msgEl.textContent = 'New game — win the roll-off to go first.';       if (confettiEl) { confettiEl.innerHTML = ''; }       applyColors();       renderScore();     }     newBtn.addEventListener('click', newGame);     applyColors();     newGame();   })(); </script>  <script data-goatcounter="https://thekingofdice.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+<script>
+  (function(){
+    var sectionEl = document.getElementById('if-you-know');
+    var ladderEl = document.getElementById('ik-ladder');
+    var dieYEl = document.getElementById('ik-die-y');
+    var dieCEl = document.getElementById('ik-die-c');
+    var dieEl = document.getElementById('ik-die');
+    var totalYouEl = document.getElementById('ik-total-you');
+    var totalCpuEl = document.getElementById('ik-total-cpu');
+    var rollResultEl = document.getElementById('ik-roll-result');
+    var rolloffBtn = document.getElementById('ik-rolloff-btn');
+    var rolloffBox = document.getElementById('ik-rolloff');
+    var callLabelEl = document.getElementById('ik-call-label');
+    var callOddBtn = document.getElementById('ik-call-odd');
+    var callEvenBtn = document.getElementById('ik-call-even');
+    var rollBtn = document.getElementById('ik-roll');
+    var soundBtn = document.getElementById('ik-sound');
+    var turnEl = document.getElementById('ik-turn');
+    var msgEl = document.getElementById('ik-msg');
+    var resultEl = document.getElementById('ik-result');
+    var scoreEl = document.getElementById('ik-score');
+    var newBtn = document.getElementById('ik-new');
+    var confettiEl = document.getElementById('ik-confetti');
+    if (!sectionEl || !ladderEl || !dieEl || !rollBtn || !rolloffBtn || !turnEl || !msgEl || !resultEl || !scoreEl || !newBtn) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Pure core: call odd/even BEFORE the roll; a right call climbs one rung.
+       Levels: 0 = START, 1-4 = the rungs, 5 = the TOP (winner). */
+    function ikResolve(level, call, roll){
+      var rolled = (roll % 2 === 1) ? 'odd' : 'even';
+      var correct = (rolled === call);
+      var nl = correct ? Math.min(level + 1, 5) : level;
+      return { rolled: rolled, correct: correct, newLevel: nl, win: nl >= 5 };
+    }
+    var LEVEL_NAMES = { 0: 'START', 1: 'RUNG 1', 2: 'RUNG 2', 3: 'RUNG 3', 4: 'RUNG 4', 5: 'THE TOP' };
+
+    /* ----- Build the ladder: TOP (checkerboard) down to START ----- */
+    var cellEls = { you: {}, cpu: {} };
+    var LADDER = [
+      { lvl: 5, label: 'TOP', cls: 'top' },
+      { lvl: 4, label: 'RUNG 4', cls: 'rung' },
+      { lvl: 3, label: 'RUNG 3', cls: 'rung' },
+      { lvl: 2, label: 'RUNG 2', cls: 'rung' },
+      { lvl: 1, label: 'RUNG 1', cls: 'rung' },
+      { lvl: 0, label: 'START', cls: 'start' }
+    ];
+    LADDER.forEach(function(row){
+      var r = document.createElement('div');
+      r.className = 'ik-row ' + row.cls;
+      var lab = document.createElement('span');
+      lab.className = 'ik-lvl';
+      lab.textContent = row.label;
+      r.appendChild(lab);
+      ['you', 'cpu'].forEach(function(who){
+        var c = document.createElement('span');
+        c.className = 'ik-cell';
+        c.setAttribute('aria-label', row.label + ' — ' + (who === 'you' ? 'your' : 'the computer\u2019s') + ' lane');
+        r.appendChild(c);
+        cellEls[who][row.lvl] = c;
+      });
+      ladderEl.appendChild(r);
+    });
+
+    /* ----- Dice ----- */
+    var PIPS = {1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8]};
+    [dieYEl, dieCEl, dieEl].forEach(function(el){
+      if (!el) return;
+      for (var i = 0; i < 9; i++) {
+        var pip = document.createElement('span');
+        pip.className = 'pip';
+        el.appendChild(pip);
+      }
+    });
+    function setIkDie(el, v){
+      if (!el) return;
+      var on = PIPS[v] || [];
+      var pips = el.querySelectorAll('.pip');
+      for (var i = 0; i < pips.length; i++) {
+        if (on.indexOf(i) !== -1) { pips[i].classList.add('on'); } else { pips[i].classList.remove('on'); }
+      }
+      el.classList.remove('idle');
+    }
+    function rollIkDie(el, done){
+      var spins = 0;
+      var timer = setInterval(function(){
+        setIkDie(el, 1 + Math.floor(Math.random() * 6));
+        spins++;
+        if (spins >= 8) {
+          clearInterval(timer);
+          var v = 1 + Math.floor(Math.random() * 6);
+          setIkDie(el, v);
+          done(v);
+        }
+      }, 70);
+    }
+    setIkDie(dieYEl, 6); setIkDie(dieCEl, 1); setIkDie(dieEl, 6);
+
+    /* ----- Sounds ----- */
+    var actx = null, soundOn = true;
+    function ensureCtx(){
+      if (!actx) {
+        try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+      }
+      if (actx && actx.state === 'suspended') { actx.resume(); }
+      return actx;
+    }
+    sectionEl.addEventListener('pointerdown', ensureCtx);
+    function tone(freq, dur, type, vol, delay, slideTo){
+      if (!soundOn || !ensureCtx()) return;
+      try {
+        var t0 = actx.currentTime + (delay || 0);
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, t0);
+        if (slideTo) { o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur); }
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t0); o.stop(t0 + dur + 0.05);
+      } catch (e) {}
+    }
+    function noise(dur, fromFreq, toFreq, vol, delay, type){
+      if (!soundOn || !ensureCtx()) return;
+      try {
+        var t0 = actx.currentTime + (delay || 0);
+        var len = Math.max(1, Math.floor(actx.sampleRate * dur));
+        var buf = actx.createBuffer(1, len, actx.sampleRate);
+        var d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) { d[i] = Math.random() * 2 - 1; }
+        var srcN = actx.createBufferSource(); srcN.buffer = buf;
+        var f = actx.createBiquadFilter(); f.type = type || 'lowpass';
+        f.frequency.setValueAtTime(fromFreq, t0);
+        if (toFreq) { f.frequency.exponentialRampToValueAtTime(toFreq, t0 + dur); }
+        var g = actx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        srcN.connect(f); f.connect(g); g.connect(actx.destination);
+        srcN.start(t0); srcN.stop(t0 + dur + 0.05);
+      } catch (e) {}
+    }
+    function sndRattle(){
+      for (var i = 0; i < 9; i++) { noise(0.05, 2600, 1800, 0.20 - i * 0.015, i * 0.05 + Math.random() * 0.015, 'bandpass'); }
+    }
+    function sndStepUp(){
+      tone(523, 0.11, 'triangle', 0.22, 0); tone(659, 0.11, 'triangle', 0.22, 0.08);
+      tone(784, 0.11, 'triangle', 0.22, 0.16); tone(1047, 0.2, 'triangle', 0.24, 0.24);
+    }
+    function sndWrong(){ tone(220, 0.22, 'sawtooth', 0.10, 0, 150); }
+    function sndBlip(){ tone(740, 0.09, 'square', 0.12, 0); tone(988, 0.12, 'square', 0.12, 0.08); }
+    function sndFanfare(){
+      tone(523, 0.13, 'triangle', 0.22, 0); tone(659, 0.13, 'triangle', 0.22, 0.13);
+      tone(784, 0.13, 'triangle', 0.22, 0.26); tone(1047, 0.42, 'triangle', 0.24, 0.39);
+      tone(1318, 0.3, 'sine', 0.14, 0.45);
+    }
+    if (soundBtn) {
+      soundBtn.addEventListener('click', function(){
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? 'Sound: ON' : 'Sound: OFF';
+        soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        if (soundOn) { sndBlip(); }
+      });
+    }
+
+    /* ----- Colors ----- */
+    var IK_COLORS = {
+      gold:   { name: 'gold',   a: '#f5cd5c', b: '#f0b93e' },
+      blue:   { name: 'blue',   a: '#7dd3fc', b: '#2563eb' },
+      green:  { name: 'green',  a: '#86efac', b: '#16a34a' },
+      purple: { name: 'purple', a: '#d8b4fe', b: '#7c3aed' },
+      orange: { name: 'orange', a: '#fdba74', b: '#ea580c' },
+      pink:   { name: 'pink',   a: '#f9a8d4', b: '#db2777' },
+      red:    { name: 'red',    a: '#fca5a5', b: '#dc2626' }
+    };
+    var myColorKey = 'gold';
+    function applyColors(){
+      var youCol = IK_COLORS[myColorKey] || IK_COLORS.gold;
+      var cpuCol = (myColorKey === 'red') ? IK_COLORS.gold : IK_COLORS.red;
+      sectionEl.style.setProperty('--ya', youCol.a);
+      sectionEl.style.setProperty('--yb', youCol.b);
+      sectionEl.style.setProperty('--ca2', cpuCol.a);
+      sectionEl.style.setProperty('--cb2', cpuCol.b);
+      document.querySelectorAll('.ik-swatch').forEach(function(s){
+        s.setAttribute('aria-pressed', s.getAttribute('data-color') === myColorKey ? 'true' : 'false');
+      });
+      render(null);
+    }
+    document.querySelectorAll('.ik-swatch').forEach(function(s){
+      s.addEventListener('click', function(){ myColorKey = s.getAttribute('data-color'); applyColors(); });
+    });
+
+    /* ----- Game state ----- */
+    var phase = 'rolloff'; /* rolloff | play | over */
+    var level = { you: 0, cpu: 0 };
+    var turn = 'you';
+    var call = null;
+    var busy = false;
+    var tally = { you: 0, cpu: 0 };
+    var litTimer = null;
+
+    function render(popWho){
+      ['you', 'cpu'].forEach(function(who){
+        for (var l = 0; l <= 5; l++) { cellEls[who][l].innerHTML = ''; }
+        var p = document.createElement('span');
+        p.className = 'ik-piece ' + who + (popWho === who ? ' pop' : '');
+        p.setAttribute('aria-label', (who === 'you' ? 'Your piece' : 'The computer piece') + ' on ' + LEVEL_NAMES[level[who]]);
+        cellEls[who][level[who]].appendChild(p);
+      });
+    }
+    function renderScore(){
+      scoreEl.innerHTML = 'Games won — <strong>You: ' + tally.you + '</strong> · <strong>Computer: ' + tally.cpu + '</strong>';
+    }
+    function lightCell(who, lvl){
+      var c = cellEls[who][lvl];
+      c.classList.add('lit');
+      if (litTimer) { clearTimeout(litTimer); }
+      litTimer = setTimeout(function(){ c.classList.remove('lit'); }, reduced ? 200 : 1100);
+    }
+    function confettiBurst(){
+      if (reduced || !confettiEl) return;
+      confettiEl.innerHTML = '';
+      var colors = ['#f5cd5c', '#34d399', '#f472b6', '#22d3ee', '#ffffff', '#a78bfa'];
+      for (var i = 0; i < 70; i++) {
+        var p = document.createElement('span');
+        p.className = 'ik-confetto';
+        var ang = Math.random() * Math.PI * 2;
+        var dist = 120 + Math.random() * 280;
+        p.style.setProperty('--tx', Math.round(Math.cos(ang) * dist) + 'px');
+        p.style.setProperty('--ty', Math.round(Math.sin(ang) * dist - 130) + 'px');
+        p.style.setProperty('--rot', Math.round(Math.random() * 720 - 360) + 'deg');
+        p.style.background = colors[i % colors.length];
+        p.style.left = (28 + Math.random() * 44) + '%';
+        p.style.top = '30%';
+        if (i % 3 === 0) { p.style.borderRadius = '50%'; }
+        confettiEl.appendChild(p);
+      }
+      setTimeout(function(){ confettiEl.innerHTML = ''; }, 2400);
+    }
+
+    /* ----- Roll-off ----- */
+    rolloffBtn.addEventListener('click', function(){
+      if (busy || phase !== 'rolloff') return;
+      ensureCtx();
+      busy = true;
+      rolloffBtn.disabled = true;
+      rollResultEl.textContent = 'Rolling…';
+      totalYouEl.textContent = 'Rolling…';
+      totalCpuEl.textContent = 'Rolling…';
+      sndRattle();
+      var y = 0, c = 0, doneCount = 0;
+      function bothDone(){
+        doneCount++;
+        if (doneCount < 2) return;
+        totalYouEl.innerHTML = 'You rolled<br>' + y;
+        totalCpuEl.innerHTML = 'Computer rolled<br>' + c;
+        busy = false;
+        if (y === c) {
+          rollResultEl.textContent = 'Tie at ' + y + ' — roll again!';
+          msgEl.textContent = 'Nobody climbs yet — tap Roll the Dice again.';
+          rolloffBtn.disabled = false;
+          return;
+        }
+        rolloffBox.style.display = 'none';
+        phase = 'play';
+        if (y > c) {
+          msgEl.textContent = 'You won the roll-off, ' + y + ' to ' + c + ' — you climb first.';
+          startPlayerTurn();
+        } else {
+          msgEl.textContent = 'The computer won the roll-off, ' + c + ' to ' + y + ' — it climbs first.';
+          cpuTurn();
+        }
+      }
+      rollIkDie(dieYEl, function(v){ y = v; bothDone(); });
+      rollIkDie(dieCEl, function(v){ c = v; bothDone(); });
+    });
+
+    /* ----- Turns ----- */
+    function setCallUI(enabled){
+      callOddBtn.disabled = !enabled;
+      callEvenBtn.disabled = !enabled;
+      if (!enabled) {
+        callOddBtn.setAttribute('aria-pressed', 'false');
+        callEvenBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+    function startPlayerTurn(){
+      if (phase !== 'play') return;
+      turn = 'you';
+      call = null;
+      setCallUI(true);
+      callLabelEl.textContent = 'Call it first:';
+      turnEl.textContent = 'Your turn — call ODD or EVEN, then roll!';
+      rollBtn.disabled = true;
+    }
+    function cpuTurn(){
+      if (phase !== 'play') return;
+      turn = 'cpu';
+      setCallUI(false);
+      callLabelEl.textContent = 'Computer is calling…';
+      turnEl.textContent = 'The computer\u2019s turn…';
+      rollBtn.disabled = true;
+      var cpuCall = Math.random() < 0.5 ? 'odd' : 'even';
+      setTimeout(function(){
+        if (phase !== 'play') return;
+        callLabelEl.textContent = 'Computer called: ' + cpuCall.toUpperCase();
+        msgEl.textContent = 'The computer calls ' + cpuCall.toUpperCase() + ' — rolling…';
+        sndBlip();
+        setTimeout(function(){ doRoll('cpu', cpuCall); }, reduced ? 120 : 650);
+      }, reduced ? 150 : 950);
+    }
+    function pickCall(side){
+      if (busy || phase !== 'play' || turn !== 'you') return;
+      call = side;
+      callOddBtn.setAttribute('aria-pressed', side === 'odd' ? 'true' : 'false');
+      callEvenBtn.setAttribute('aria-pressed', side === 'even' ? 'true' : 'false');
+      callLabelEl.textContent = 'Your call: ' + side.toUpperCase() + ' — now roll!';
+      sndBlip();
+      rollBtn.disabled = false;
+    }
+    callOddBtn.addEventListener('click', function(){ pickCall('odd'); });
+    callEvenBtn.addEventListener('click', function(){ pickCall('even'); });
+
+    function doRoll(who, theCall){
+      if (busy || phase !== 'play') return;
+      busy = true;
+      rollBtn.disabled = true;
+      setCallUI(false);
+      sndRattle();
+      rollIkDie(dieEl, function(roll){
+        var res = ikResolve(level[who], theCall, roll);
+        var whoName = who === 'you' ? 'You' : 'The computer';
+        if (res.correct) {
+          level[who] = res.newLevel;
+          render(who);
+          lightCell(who, res.newLevel);
+          sndStepUp();
+          msgEl.textContent = whoName + ' called ' + theCall.toUpperCase() + ' and rolled ' + roll + ' — ' +
+            (who === 'you' ? 'YOU KNOW, YOU GO!' : 'it knows, it goes!') + ' Up to ' + LEVEL_NAMES[res.newLevel] + '!';
+        } else {
+          sndWrong();
+          msgEl.textContent = whoName + ' called ' + theCall.toUpperCase() + ' but rolled ' + roll + ' — no move.';
+        }
+        if (res.win) {
+          setTimeout(function(){ celebrate(who); }, reduced ? 120 : 800);
+          return;
+        }
+        busy = false;
+        setTimeout(function(){
+          if (phase !== 'play') return;
+          if (who === 'you') { cpuTurn(); } else { startPlayerTurn(); }
+        }, reduced ? 150 : 1150);
+      });
+    }
+    rollBtn.addEventListener('click', function(){
+      if (busy || phase !== 'play' || turn !== 'you' || !call) return;
+      ensureCtx();
+      doRoll('you', call);
+    });
+    function celebrate(who){
+      phase = 'over';
+      busy = false;
+      var youWon = (who === 'you');
+      if (youWon) { tally.you++; } else { tally.cpu++; }
+      sndFanfare();
+      confettiBurst();
+      resultEl.className = 'ik-result show ' + (youWon ? 'good' : 'bad');
+      resultEl.textContent = youWon ? 'YOU MADE IT TO THE TOP — YOU WIN!' : 'THE COMPUTER MADE IT TO THE TOP!';
+      turnEl.textContent = 'Game over — first to the top takes it.';
+      msgEl.textContent = youWon ? 'You knew it, and you went — all the way up!' : 'The computer climbed it this time. Tap New Game for a rematch.';
+      setCallUI(false);
+      rollBtn.disabled = true;
+      renderScore();
+    }
+
+    /* ----- New game ----- */
+    function newGame(){
+      phase = 'rolloff';
+      level = { you: 0, cpu: 0 };
+      turn = 'you';
+      call = null;
+      busy = false;
+      rolloffBox.style.display = '';
+      rolloffBtn.disabled = false;
+      totalYouEl.textContent = 'Ready.';
+      totalCpuEl.textContent = 'Ready.';
+      rollResultEl.textContent = 'Highest roll goes first — tap Roll the Dice!';
+      setIkDie(dieYEl, 6); setIkDie(dieCEl, 1); setIkDie(dieEl, 6);
+      dieYEl.classList.add('idle'); dieCEl.classList.add('idle'); dieEl.classList.add('idle');
+      resultEl.className = 'ik-result';
+      resultEl.textContent = '';
+      callLabelEl.textContent = 'Call it first:';
+      setCallUI(false);
+      rollBtn.disabled = true;
+      turnEl.textContent = 'Roll-off first — highest roll climbs first.';
+      msgEl.textContent = 'New game — win the roll-off to go first.';
+      if (confettiEl) { confettiEl.innerHTML = ''; }
+      applyColors();
+      renderScore();
+    }
+    newBtn.addEventListener('click', newGame);
+    applyColors();
+    newGame();
+  })();
+</script>
+
+<script>
+  (function(){
+    var sectionEl = document.getElementById('chuck-the-ball');
+    var rolloffBox = document.getElementById('cb-rolloff');
+    var rolloffBtn = document.getElementById('cb-rolloff-btn');
+    var dieY1El = document.getElementById('cb-die-y1');
+    var dieY2El = document.getElementById('cb-die-y2');
+    var dieC1El = document.getElementById('cb-die-c1');
+    var dieC2El = document.getElementById('cb-die-c2');
+    var totalYouEl = document.getElementById('cb-total-you');
+    var totalCpuEl = document.getElementById('cb-total-cpu');
+    var rollResultEl = document.getElementById('cb-roll-result');
+    var scoreEl = document.getElementById('cb-score');
+    var rackYouEl = document.getElementById('cb-rack-you');
+    var rackCpuEl = document.getElementById('cb-rack-cpu');
+    var rollsYouEl = document.getElementById('cb-rolls-you');
+    var rollsCpuEl = document.getElementById('cb-rolls-cpu');
+    var die1El = document.getElementById('cb-die-1');
+    var die2El = document.getElementById('cb-die-2');
+    var rollBtn = document.getElementById('cb-roll');
+    var decideEl = document.getElementById('cb-decide');
+    var keepBtn = document.getElementById('cb-keep');
+    var addBtn = document.getElementById('cb-add');
+    var soundBtn = document.getElementById('cb-sound');
+    var turnEl = document.getElementById('cb-turn');
+    var msgEl = document.getElementById('cb-msg');
+    var resultEl = document.getElementById('cb-result');
+    var nextBtn = document.getElementById('cb-next');
+    var againBtn = document.getElementById('cb-again');
+    var newBtn = document.getElementById('cb-new');
+    var confettiEl = document.getElementById('cb-confetti');
+    if (!sectionEl || !rackYouEl || !rackCpuEl || !die1El || !rollBtn || !rolloffBtn || !turnEl || !msgEl || !resultEl || !scoreEl || !newBtn) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* === CB CORE START === */
+    /* Pure core: each rack deals six distinct numbers from 1-9 onto the six
+       scoring positions (1, 2, 3, 5, 8, 9). A round is finished by claiming
+       one spot on each of the four levels. Finish in 4 rolls or fewer for a
+       STRIKE (20 points); 5 or more for a SPARE (10 points). */
+    var CB_POSITIONS = [
+      { pos: '1', level: 1 }, { pos: '2', level: 2 }, { pos: '3', level: 2 },
+      { pos: '5', level: 3 }, { pos: '8', level: 4 }, { pos: '9', level: 4 }
+    ];
+    function cbDeal(rand){
+      rand = rand || Math.random;
+      var nums = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+      for (var i = nums.length - 1; i > 0; i--) {
+        var j = Math.floor(rand() * (i + 1));
+        var t = nums[i]; nums[i] = nums[j]; nums[j] = t;
+      }
+      var spots = {};
+      for (var k = 0; k < CB_POSITIONS.length; k++) {
+        var p = CB_POSITIONS[k];
+        spots[p.pos] = { pos: p.pos, level: p.level, num: nums[k], claimed: false };
+      }
+      return spots;
+    }
+    function cbLevelsDone(spots){
+      var done = { 1: false, 2: false, 3: false, 4: false };
+      for (var key in spots) { if (spots[key].claimed) { done[spots[key].level] = true; } }
+      return done;
+    }
+    function cbFinished(spots){
+      var d = cbLevelsDone(spots);
+      return !!(d[1] && d[2] && d[3] && d[4]);
+    }
+    function cbEligible(spots, total){
+      var out = [];
+      for (var key in spots) {
+        var s = spots[key];
+        if (s.claimed) { continue; }
+        if (total >= 1 && total <= 9) { if (s.num === total) { out.push(s.pos); } }
+        else if (total === 10) { if (s.num % 2 === 0) { out.push(s.pos); } }
+        else if (total === 11) { if (s.num % 2 === 1) { out.push(s.pos); } }
+        else if (total === 12) { out.push(s.pos); }
+      }
+      return out;
+    }
+    function cbRoundScore(rolls){
+      return rolls <= 4 ? { pts: 20, kind: 'STRIKE' } : { pts: 10, kind: 'SPARE' };
+    }
+    function cbCpuDecide(spots, die1){
+      var done = cbLevelsDone(spots);
+      var elig = cbEligible(spots, die1);
+      for (var i = 0; i < elig.length; i++) {
+        if (!done[spots[elig[i]].level]) { return 'keep'; }
+      }
+      return 'add';
+    }
+    function cbCpuPickWild(spots, total, rand){
+      rand = rand || Math.random;
+      var elig = cbEligible(spots, total);
+      if (!elig.length) { return null; }
+      var done = cbLevelsDone(spots);
+      var needed = [];
+      for (var i = 0; i < elig.length; i++) {
+        if (!done[spots[elig[i]].level]) { needed.push(elig[i]); }
+      }
+      var pool = needed.length ? needed : elig;
+      return pool[Math.floor(rand() * pool.length)];
+    }
+    /* === CB CORE END === */
+
+    /* ----- Build the racks: back row down to the head spot ----- */
+    var CB_ROWS = [
+      { level: 4, spots: ['X', '8', '9', 'X'] },
+      { level: 3, spots: ['X', '5', 'X'] },
+      { level: 2, spots: ['2', '3'] },
+      { level: 1, spots: ['1'] }
+    ];
+    function buildRack(holder, who){
+      var spotEls = {}, lvlEls = {};
+      CB_ROWS.forEach(function(row){
+        var r = document.createElement('div');
+        r.className = 'cb-row';
+        var lab = document.createElement('span');
+        lab.className = 'cb-lvl';
+        lab.textContent = 'LEVEL ' + row.level;
+        r.appendChild(lab);
+        lvlEls[row.level] = lab;
+        var wrap = document.createElement('div');
+        wrap.className = 'cb-spots';
+        row.spots.forEach(function(key){
+          var b = document.createElement('button');
+          b.type = 'button';
+          if (key === 'X') {
+            b.className = 'cb-spot xspot';
+            b.textContent = '\u2715';
+            b.disabled = true;
+            b.setAttribute('aria-label', 'Dead spot \u2014 never counts');
+          } else {
+            b.className = 'cb-spot';
+            b.disabled = true;
+            var n = document.createElement('span');
+            n.className = 'cb-spot-num';
+            n.textContent = '?';
+            var p = document.createElement('span');
+            p.className = 'cb-spot-pos';
+            p.textContent = 'SPOT ' + key;
+            b.appendChild(n);
+            b.appendChild(p);
+            b.setAttribute('data-pos', key);
+            b.addEventListener('click', function(){ onSpotTap(who, key); });
+            spotEls[key] = b;
+          }
+          wrap.appendChild(b);
+        });
+        r.appendChild(wrap);
+        holder.appendChild(r);
+      });
+      return { spots: spotEls, lvls: lvlEls };
+    }
+    var rackEls = { you: buildRack(rackYouEl, 'you'), cpu: buildRack(rackCpuEl, 'cpu') };
+
+    /* ----- Dice ----- */
+    var PIPS = {1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8]};
+    [dieY1El, dieY2El, dieC1El, dieC2El, die1El, die2El].forEach(function(el){
+      if (!el) return;
+      for (var i = 0; i < 9; i++) {
+        var pip = document.createElement('span');
+        pip.className = 'pip';
+        el.appendChild(pip);
+      }
+    });
+    function setCbDie(el, v){
+      if (!el) return;
+      var on = PIPS[v] || [];
+      var pips = el.querySelectorAll('.pip');
+      for (var i = 0; i < pips.length; i++) {
+        if (on.indexOf(i) !== -1) { pips[i].classList.add('on'); } else { pips[i].classList.remove('on'); }
+      }
+      el.classList.remove('idle');
+    }
+    function rollCbDie(el, done){
+      var spins = 0;
+      var timer = setInterval(function(){
+        setCbDie(el, 1 + Math.floor(Math.random() * 6));
+        spins++;
+        if (spins >= 8) {
+          clearInterval(timer);
+          var v = 1 + Math.floor(Math.random() * 6);
+          setCbDie(el, v);
+          done(v);
+        }
+      }, 70);
+    }
+
+    /* ----- Sounds ----- */
+    var actx = null, soundOn = true;
+    function ensureCtx(){
+      if (!actx) {
+        try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+      }
+      if (actx && actx.state === 'suspended') { actx.resume(); }
+      return actx;
+    }
+    sectionEl.addEventListener('pointerdown', ensureCtx);
+    function tone(freq, dur, type, vol, delay, slideTo){
+      if (!soundOn || !ensureCtx()) return;
+      try {
+        var t0 = actx.currentTime + (delay || 0);
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, t0);
+        if (slideTo) { o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur); }
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t0); o.stop(t0 + dur + 0.05);
+      } catch (e) {}
+    }
+    function noise(dur, fromFreq, toFreq, vol, delay, type){
+      if (!soundOn || !ensureCtx()) return;
+      try {
+        var t0 = actx.currentTime + (delay || 0);
+        var len = Math.max(1, Math.floor(actx.sampleRate * dur));
+        var buf = actx.createBuffer(1, len, actx.sampleRate);
+        var d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) { d[i] = Math.random() * 2 - 1; }
+        var srcN = actx.createBufferSource(); srcN.buffer = buf;
+        var f = actx.createBiquadFilter(); f.type = type || 'lowpass';
+        f.frequency.setValueAtTime(fromFreq, t0);
+        if (toFreq) { f.frequency.exponentialRampToValueAtTime(toFreq, t0 + dur); }
+        var g = actx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        srcN.connect(f); f.connect(g); g.connect(actx.destination);
+        srcN.start(t0); srcN.stop(t0 + dur + 0.05);
+      } catch (e) {}
+    }
+    function sndRattle(){
+      for (var i = 0; i < 9; i++) { noise(0.05, 2600, 1800, 0.20 - i * 0.015, i * 0.05 + Math.random() * 0.015, 'bandpass'); }
+    }
+    function sndPins(){
+      noise(0.05, 3400, 2600, 0.22, 0, 'bandpass');
+      noise(0.05, 3000, 2200, 0.18, 0.055, 'bandpass');
+      noise(0.06, 2600, 1800, 0.15, 0.12, 'bandpass');
+      tone(1568, 0.07, 'square', 0.06, 0.01);
+      tone(1175, 0.08, 'square', 0.05, 0.07);
+    }
+    function sndThud(){
+      tone(150, 0.2, 'sine', 0.26, 0, 65);
+      noise(0.09, 500, 200, 0.12, 0, 'lowpass');
+    }
+    function sndSpare(){
+      tone(659, 0.12, 'sine', 0.22, 0); tone(784, 0.12, 'sine', 0.22, 0.1);
+      tone(988, 0.12, 'sine', 0.22, 0.2); tone(1318, 0.3, 'sine', 0.22, 0.3);
+    }
+    function sndBlip(){ tone(740, 0.09, 'square', 0.12, 0); tone(988, 0.12, 'square', 0.12, 0.08); }
+    function sndFanfare(){
+      tone(523, 0.13, 'triangle', 0.22, 0); tone(659, 0.13, 'triangle', 0.22, 0.13);
+      tone(784, 0.13, 'triangle', 0.22, 0.26); tone(1047, 0.42, 'triangle', 0.24, 0.39);
+      tone(1318, 0.3, 'sine', 0.14, 0.45);
+    }
+    if (soundBtn) {
+      soundBtn.addEventListener('click', function(){
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? 'Sound: ON' : 'Sound: OFF';
+        soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        if (soundOn) { sndBlip(); }
+      });
+    }
+
+    /* ----- Game state ----- */
+    var phase = 'rolloff'; /* rolloff | play | roundOver | matchOver */
+    var racks = { you: null, cpu: null };
+    var rolls = { you: 0, cpu: 0 };
+    var score = { you: 0, cpu: 0 };
+    var turn = 'you';
+    var lastFinisher = null;
+    var busy = false;
+    var deciding = false;
+    var pendingDie = 0;
+    var picking = null;
+
+    function renderRack(who){
+      var spots = racks[who], els = rackEls[who];
+      var done = spots ? cbLevelsDone(spots) : { 1: false, 2: false, 3: false, 4: false };
+      for (var key in els.spots) {
+        var el = els.spots[key];
+        var numEl = el.querySelector('.cb-spot-num');
+        if (!spots) {
+          numEl.textContent = '?';
+          el.classList.remove('claimed', 'you', 'cpu', 'pickable');
+          el.setAttribute('aria-label', 'Spot ' + key + ' \u2014 waiting for the round to start');
+        } else {
+          var s = spots[key];
+          numEl.textContent = s.num;
+          el.classList.toggle('claimed', s.claimed);
+          el.classList.toggle('you', who === 'you');
+          el.classList.toggle('cpu', who === 'cpu');
+          el.setAttribute('aria-label', 'Spot ' + key + ' (Level ' + s.level + ') \u2014 shows ' + s.num + (s.claimed ? ' \u2014 claimed' : ' \u2014 open'));
+        }
+      }
+      for (var l = 1; l <= 4; l++) { els.lvls[l].classList.toggle('done', !!done[l]); }
+    }
+    function renderRolls(){
+      rollsYouEl.textContent = 'Your rolls: ' + rolls.you;
+      rollsCpuEl.textContent = 'Computer rolls: ' + rolls.cpu;
+    }
+    function renderScore(){
+      scoreEl.innerHTML = 'Match score \u2014 <strong>You: ' + score.you + '</strong> \u00B7 <strong>Computer: ' + score.cpu + '</strong> \u00B7 First to <strong>20</strong> wins';
+    }
+    function confettiBurst(){
+      if (reduced || !confettiEl) return;
+      confettiEl.innerHTML = '';
+      var colors = ['#f5cd5c', '#34d399', '#f472b6', '#22d3ee', '#ffffff', '#a78bfa'];
+      for (var i = 0; i < 70; i++) {
+        var p = document.createElement('span');
+        p.className = 'cb-confetto';
+        var ang = Math.random() * Math.PI * 2;
+        var dist = 120 + Math.random() * 280;
+        p.style.setProperty('--tx', Math.round(Math.cos(ang) * dist) + 'px');
+        p.style.setProperty('--ty', Math.round(Math.sin(ang) * dist - 130) + 'px');
+        p.style.setProperty('--rot', Math.round(Math.random() * 720 - 360) + 'deg');
+        p.style.background = colors[i % colors.length];
+        p.style.left = (28 + Math.random() * 44) + '%';
+        p.style.top = '30%';
+        if (i % 3 === 0) { p.style.borderRadius = '50%'; }
+        confettiEl.appendChild(p);
+      }
+      setTimeout(function(){ confettiEl.innerHTML = ''; }, 2400);
+    }
+    function resetTurnDice(){
+      setCbDie(die1El, 6);
+      setCbDie(die2El, 1);
+      die2El.classList.add('idle');
+    }
+    function hideDecide(){
+      deciding = false;
+      decideEl.classList.remove('show');
+      keepBtn.disabled = true;
+      addBtn.disabled = true;
+    }
+    function clearPickable(){
+      picking = null;
+      ['you', 'cpu'].forEach(function(who){
+        for (var key in rackEls[who].spots) {
+          rackEls[who].spots[key].classList.remove('pickable');
+          rackEls[who].spots[key].disabled = true;
+        }
+      });
+    }
+    function setPickable(who, list){
+      list.forEach(function(key){
+        var el = rackEls[who].spots[key];
+        el.classList.add('pickable');
+        el.disabled = false;
+      });
+    }
+
+    /* ----- Roll-off ----- */
+    rolloffBtn.addEventListener('click', function(){
+      if (busy || phase !== 'rolloff') return;
+      ensureCtx();
+      busy = true;
+      rolloffBtn.disabled = true;
+      rollResultEl.textContent = 'Rolling\u2026';
+      totalYouEl.textContent = 'Rolling\u2026';
+      totalCpuEl.textContent = 'Rolling\u2026';
+      sndRattle();
+      var vals = {}, doneCount = 0;
+      function oneDone(){
+        doneCount++;
+        if (doneCount < 4) return;
+        var yt = vals.y1 + vals.y2, ct = vals.c1 + vals.c2;
+        totalYouEl.innerHTML = 'You rolled<br>' + vals.y1 + ' + ' + vals.y2 + ' = ' + yt;
+        totalCpuEl.innerHTML = 'Computer rolled<br>' + vals.c1 + ' + ' + vals.c2 + ' = ' + ct;
+        busy = false;
+        if (yt === ct) {
+          rollResultEl.textContent = 'Tie at ' + yt + ' \u2014 roll again!';
+          msgEl.textContent = 'Dead even \u2014 tap Roll the Dice again.';
+          rolloffBtn.disabled = false;
+          return;
+        }
+        rolloffBox.style.display = 'none';
+        if (yt > ct) {
+          startRound('you', 'You won the roll-off, ' + yt + ' to ' + ct + ' \u2014 you bowl first. Roll the die!');
+        } else {
+          startRound('cpu', 'The computer won the roll-off, ' + ct + ' to ' + yt + ' \u2014 it bowls first.');
+        }
+      }
+      rollCbDie(dieY1El, function(v){ vals.y1 = v; oneDone(); });
+      rollCbDie(dieY2El, function(v){ vals.y2 = v; oneDone(); });
+      rollCbDie(dieC1El, function(v){ vals.c1 = v; oneDone(); });
+      rollCbDie(dieC2El, function(v){ vals.c2 = v; oneDone(); });
+    });
+
+    /* ----- Rounds ----- */
+    function startRound(starter, note){
+      racks = { you: cbDeal(), cpu: cbDeal() };
+      rolls = { you: 0, cpu: 0 };
+      phase = 'play';
+      busy = false;
+      hideDecide();
+      clearPickable();
+      resultEl.className = 'cb-result';
+      resultEl.textContent = '';
+      nextBtn.style.display = 'none';
+      againBtn.style.display = 'none';
+      renderRack('you');
+      renderRack('cpu');
+      renderRolls();
+      renderScore();
+      resetTurnDice();
+      if (starter === 'you') { startPlayerTurn(note); } else { cpuTurn(note); }
+    }
+    function startPlayerTurn(note){
+      if (phase !== 'play') return;
+      turn = 'you';
+      resetTurnDice();
+      turnEl.textContent = note || 'Your turn \u2014 roll the die!';
+      msgEl.textContent = 'One die first \u2014 then you decide: keep it, or roll the 2nd die and add.';
+      rollBtn.disabled = false;
+    }
+    function afterTurn(who){
+      setTimeout(function(){
+        if (phase !== 'play') return;
+        if (who === 'you') { cpuTurn(); } else { startPlayerTurn(); }
+      }, reduced ? 150 : 1100);
+    }
+
+    /* ----- Your turn ----- */
+    rollBtn.addEventListener('click', function(){
+      if (busy || deciding || picking || phase !== 'play' || turn !== 'you') return;
+      ensureCtx();
+      busy = true;
+      rollBtn.disabled = true;
+      rolls.you++;
+      renderRolls();
+      sndRattle();
+      rollCbDie(die1El, function(d1){
+        pendingDie = d1;
+        deciding = true;
+        busy = false;
+        turnEl.textContent = 'You rolled a ' + d1 + '.';
+        msgEl.textContent = 'You rolled a ' + d1 + '. Keep it, or roll the 2nd die and add?';
+        keepBtn.textContent = 'KEEP the ' + d1;
+        decideEl.classList.add('show');
+        keepBtn.disabled = false;
+        addBtn.disabled = false;
+      });
+    });
+    keepBtn.addEventListener('click', function(){
+      if (!deciding || phase !== 'play' || turn !== 'you') return;
+      var d1 = pendingDie;
+      hideDecide();
+      busy = true;
+      msgEl.textContent = 'You keep the ' + d1 + '.';
+      resolveTotal('you', d1);
+    });
+    addBtn.addEventListener('click', function(){
+      if (!deciding || phase !== 'play' || turn !== 'you') return;
+      var d1 = pendingDie;
+      hideDecide();
+      busy = true;
+      sndRattle();
+      rollCbDie(die2El, function(d2){
+        msgEl.textContent = 'You rolled ' + d1 + ' and ' + d2 + ' \u2014 that\u2019s ' + (d1 + d2) + '.';
+        setTimeout(function(){ resolveTotal('you', d1 + d2); }, reduced ? 100 : 550);
+      });
+    });
+    function onSpotTap(who, key){
+      if (!picking || who !== 'you' || phase !== 'play') return;
+      if (picking.elig.indexOf(key) === -1) return;
+      var total = picking.total;
+      clearPickable();
+      claimSpot('you', key);
+    }
+
+    /* ----- Computer turn ----- */
+    function cpuTurn(note){
+      if (phase !== 'play') return;
+      turn = 'cpu';
+      resetTurnDice();
+      turnEl.textContent = note || 'The computer\u2019s turn\u2026';
+      rollBtn.disabled = true;
+      setTimeout(function(){
+        if (phase !== 'play') return;
+        rolls.cpu++;
+        renderRolls();
+        sndRattle();
+        rollCbDie(die1El, function(d1){
+          if (cbCpuDecide(racks.cpu, d1) === 'keep') {
+            msgEl.textContent = 'The computer rolled a ' + d1 + ' and keeps it.';
+            setTimeout(function(){ resolveTotal('cpu', d1); }, reduced ? 100 : 650);
+          } else {
+            msgEl.textContent = 'The computer rolled a ' + d1 + ' \u2014 going for more, rolling the 2nd die\u2026';
+            setTimeout(function(){
+              if (phase !== 'play') return;
+              sndRattle();
+              rollCbDie(die2El, function(d2){
+                msgEl.textContent = 'The computer rolled ' + d1 + ' and ' + d2 + ' \u2014 that\u2019s ' + (d1 + d2) + '.';
+                setTimeout(function(){ resolveTotal('cpu', d1 + d2); }, reduced ? 100 : 650);
+              });
+            }, reduced ? 120 : 700);
+          }
+        });
+      }, reduced ? 150 : 950);
+    }
+
+    /* ----- Resolving a total ----- */
+    function resolveTotal(who, total){
+      var spots = racks[who];
+      var elig = cbEligible(spots, total);
+      var poss = who === 'you' ? 'your' : 'its';
+      if (total >= 10) {
+        if (!elig.length) {
+          sndThud();
+          var what = total === 10 ? 'an open EVEN spot' : (total === 11 ? 'an open ODD spot' : 'any open spot');
+          msgEl.textContent = 'A ' + total + ' \u2014 but there\u2019s no ' + what + ' left on ' + poss + ' rack. Wasted roll.';
+          busy = false;
+          afterTurn(who);
+          return;
+        }
+        if (who === 'you') {
+          picking = { total: total, elig: elig };
+          setPickable('you', elig);
+          turnEl.textContent = 'A ' + total + ' \u2014 the WILD! Tap a glowing spot to claim it.';
+          msgEl.textContent = total === 10 ? 'Any open EVEN-numbered spot is yours \u2014 tap one.' :
+            (total === 11 ? 'Any open ODD-numbered spot is yours \u2014 tap one.' : 'Any open spot on your rack is yours \u2014 tap one.');
+          return;
+        }
+        msgEl.textContent = 'The computer rolled a ' + total + ' \u2014 a WILD! It picks a spot\u2026';
+        setTimeout(function(){
+          if (phase !== 'play') return;
+          var pick = cbCpuPickWild(spots, total);
+          if (pick) { claimSpot('cpu', pick); }
+        }, reduced ? 150 : 850);
+        return;
+      }
+      if (elig.length) { claimSpot(who, elig[0]); return; }
+      sndThud();
+      var found = null;
+      for (var key in spots) { if (spots[key].num === total) { found = spots[key]; } }
+      if (found) {
+        msgEl.textContent = 'A ' + total + ' \u2014 that spot is already claimed on ' + poss + ' rack. Dead roll.';
+      } else {
+        msgEl.textContent = 'A ' + total + ' \u2014 that number isn\u2019t on ' + poss + ' rack this round. Dead roll.';
+      }
+      busy = false;
+      afterTurn(who);
+    }
+    function claimSpot(who, key){
+      var spots = racks[who];
+      var before = cbLevelsDone(spots);
+      spots[key].claimed = true;
+      renderRack(who);
+      var el = rackEls[who].spots[key];
+      el.classList.add('pop');
+      setTimeout(function(){ el.classList.remove('pop'); }, 500);
+      sndPins();
+      var after = cbLevelsDone(spots);
+      var lvl = spots[key].level;
+      var whoName = who === 'you' ? 'You' : 'The computer';
+      var covered = !before[lvl] && after[lvl];
+      var msg = whoName + ' claimed the ' + spots[key].num + ' spot' + (covered ? ' \u2014 Level ' + lvl + ' covered!' : '.');
+      if (cbFinished(spots)) {
+        msgEl.textContent = msg + ' That\u2019s all four levels!';
+        busy = false;
+        setTimeout(function(){ endRound(who); }, reduced ? 150 : 950);
+        return;
+      }
+      msgEl.textContent = msg;
+      busy = false;
+      afterTurn(who);
+    }
+
+    /* ----- Round and match end ----- */
+    function endRound(who){
+      phase = 'roundOver';
+      lastFinisher = who;
+      var rs = cbRoundScore(rolls[who]);
+      score[who] += rs.pts;
+      var youWon = who === 'you';
+      var whoName = youWon ? 'You' : 'The computer';
+      if (rs.kind === 'STRIKE') { sndFanfare(); } else { sndSpare(); }
+      resultEl.className = 'cb-result show ' + (youWon ? (rs.kind === 'STRIKE' ? 'strike' : 'good') : 'bad');
+      resultEl.textContent = rs.kind + '! ' + whoName + ' covered all 4 levels in ' + rolls[who] + ' rolls \u2014 ' + rs.pts + ' points!';
+      renderScore();
+      rollBtn.disabled = true;
+      hideDecide();
+      clearPickable();
+      if (score[who] >= 20) {
+        phase = 'matchOver';
+        sndFanfare();
+        confettiBurst();
+        turnEl.textContent = 'Match over!';
+        msgEl.textContent = youWon ?
+          'You take the match, ' + score.you + ' to ' + score.cpu + '! Champion bowling, Chuck-style. Tap Play Again for a new match.' :
+          'The computer takes the match, ' + score.cpu + ' to ' + score.you + '. Tap Play Again and get your revenge.';
+        againBtn.style.display = '';
+      } else {
+        turnEl.textContent = 'Round over!';
+        msgEl.textContent = 'Score \u2014 You: ' + score.you + ' \u00B7 Computer: ' + score.cpu + '. ' +
+          (youWon ? 'The computer bowls first in the next round.' : 'You bowl first in the next round.') + ' Tap New Round when you\u2019re ready.';
+        nextBtn.style.display = '';
+      }
+    }
+    nextBtn.addEventListener('click', function(){
+      if (phase !== 'roundOver') return;
+      ensureCtx();
+      sndBlip();
+      startRound(lastFinisher === 'you' ? 'cpu' : 'you',
+        lastFinisher === 'you' ? 'The computer bowls first this round.' : 'Your turn \u2014 roll the die!');
+    });
+    againBtn.addEventListener('click', function(){
+      if (phase !== 'matchOver') return;
+      ensureCtx();
+      newMatch();
+    });
+
+    /* ----- New match ----- */
+    function newMatch(){
+      phase = 'rolloff';
+      racks = { you: null, cpu: null };
+      rolls = { you: 0, cpu: 0 };
+      score = { you: 0, cpu: 0 };
+      turn = 'you';
+      lastFinisher = null;
+      busy = false;
+      hideDecide();
+      clearPickable();
+      rolloffBox.style.display = '';
+      rolloffBtn.disabled = false;
+      totalYouEl.textContent = 'Ready.';
+      totalCpuEl.textContent = 'Ready.';
+      rollResultEl.textContent = 'Highest total bowls first \u2014 tap Roll the Dice!';
+      setCbDie(dieY1El, 6); setCbDie(dieY2El, 5); setCbDie(dieC1El, 1); setCbDie(dieC2El, 2);
+      dieY1El.classList.add('idle'); dieY2El.classList.add('idle');
+      dieC1El.classList.add('idle'); dieC2El.classList.add('idle');
+      resultEl.className = 'cb-result';
+      resultEl.textContent = '';
+      nextBtn.style.display = 'none';
+      againBtn.style.display = 'none';
+      renderRack('you');
+      renderRack('cpu');
+      renderRolls();
+      renderScore();
+      resetTurnDice();
+      die1El.classList.add('idle');
+      turnEl.textContent = 'Roll-off first \u2014 highest total bowls first.';
+      msgEl.textContent = 'New match \u2014 win the roll-off to bowl first. First to 20 points takes it.';
+      if (confettiEl) { confettiEl.innerHTML = ''; }
+    }
+    newBtn.addEventListener('click', newMatch);
+    newMatch();
+  })();
+</script>
+
+<script data-goatcounter="https://thekingofdice.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
