@@ -3971,7 +3971,7 @@
         }
         awaitingRoll = false;
         rollBtn.style.display = 'none';
-        if (youTotal > cpuTotal) {
+        if (youTotal > cpuTotal) { sfxRollWin();
           rollResultEl.className = 'h4-roll-result good';
           rollResultEl.textContent = 'You rolled higher — you go first!';
           turnEl.textContent = 'Your turn — you won the roll-off! Pick a column.';
