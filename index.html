@@ -6185,7 +6185,191 @@
       }
     });
 
-/*TTMORE*/
+    /* ----- one game: pass-and-play Chuck-Tac-Toe ----- */
+    var S = null;
+    function startGame(g) {
+      var pl = playersOf(g);
+      S = {
+        game: g, players: pl, board: [null, null, null, null, null, null, null, null, null],
+        marks: {}, counts: { A: 0, B: 0 }, turnSide: null, phase: 'rolloffA',
+        roA: 0, roB: 0, die1: 0, die2: 0, eligible: []
+      };
+      lockPanel.style.display = 'none';
+      gameEl.hidden = false;
+      renderBoard();
+      setDie(die1El, 6); setDie(die2El, 5);
+      turnEl.textContent = g.label + ': ' + state.names[pl[0]] + ' vs ' + state.names[pl[1]];
+      msgEl.textContent = 'Roll-off first \u2014 highest total goes first and picks X or O. ' + state.names[pl[0]] + ', roll your two dice.';
+      setButtons([{ label: 'Roll the Dice \u2014 ' + state.names[pl[0]], fn: rolloffRoll }]);
+    }
+    function sideName(side) { return state.names[S.players[side === 'A' ? 0 : 1]]; }
+    function setButtons(list) {
+      btnsEl.innerHTML = '';
+      list.forEach(function (b) {
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'mm-btn'; btn.textContent = b.label;
+        btn.addEventListener('click', b.fn);
+        btnsEl.appendChild(btn);
+      });
+    }
+    function renderBoard(highlightWin) {
+      boardEl.innerHTML = '';
+      for (var i = 0; i < 9; i++) {
+        (function (i) {
+          var c = document.createElement('button');
+          c.type = 'button'; c.className = 'tt-cell';
+          var num = document.createElement('span'); num.className = 'tt-num'; num.textContent = String(i + 1);
+          c.appendChild(num);
+          if (S.board[i]) {
+            var m = document.createElement('span'); m.className = 'tt-mark'; m.textContent = S.board[i];
+            m.style.color = S.board[i] === 'X' ? '#f472b6' : '#22d3ee';
+            c.appendChild(m);
+          }
+          if (highlightWin && highlightWin.indexOf(i) >= 0) c.classList.add('win');
+          if (S.phase === 'pick' && S.eligible.indexOf(i) >= 0) {
+            c.classList.add('pickable');
+            c.addEventListener('click', function () { place(i); });
+          }
+          boardEl.appendChild(c);
+        })(i);
+      }
+    }
+    function rolloffRoll() {
+      sndRoll();
+      var d1 = rollDie(), d2 = rollDie();
+      setDie(die1El, d1); setDie(die2El, d2);
+      if (S.phase === 'rolloffA') {
+        S.roA = d1 + d2; S.phase = 'rolloffB';
+        msgEl.textContent = sideName('A') + ' rolled ' + S.roA + '. ' + sideName('B') + ', roll your two dice.';
+        setButtons([{ label: 'Roll the Dice \u2014 ' + sideName('B'), fn: rolloffRoll }]);
+        return;
+      }
+      S.roB = d1 + d2;
+      if (S.roA === S.roB) {
+        S.phase = 'rolloffA';
+        msgEl.textContent = sideName('B') + ' rolled ' + S.roB + ' \u2014 tied at ' + S.roA + '! Roll off again. ' + sideName('A') + ', roll.';
+        setButtons([{ label: 'Roll Again \u2014 ' + sideName('A'), fn: rolloffRoll }]);
+        return;
+      }
+      var winner = S.roA > S.roB ? 'A' : 'B';
+      S.turnSide = winner;
+      msgEl.textContent = sideName('A') + ': ' + S.roA + ' \u00B7 ' + sideName('B') + ': ' + S.roB + '. ' +
+        sideName(winner) + ' wins the roll-off and picks first \u2014 X or O?';
+      setButtons([
+        { label: sideName(winner) + ' takes X', fn: function () { pickMark('X'); } },
+        { label: sideName(winner) + ' takes O', fn: function () { pickMark('O'); } }
+      ]);
+    }
+    function pickMark(mark) {
+      var first = S.turnSide;
+      S.marks[first] = mark;
+      S.marks[first === 'A' ? 'B' : 'A'] = (mark === 'X') ? 'O' : 'X';
+      beginTurn();
+    }
+    function beginTurn() {
+      S.phase = 'roll1';
+      var side = S.turnSide;
+      turnEl.textContent = sideName(side) + ' (' + S.marks[side] + ') \u2014 your roll';
+      msgEl.textContent = sideName(side) + ', roll one die. Keep it, or roll the second die and add them together.';
+      setButtons([{ label: 'Roll the Die', fn: rollFirst }]);
+      renderBoard();
+    }
+    function rollFirst() {
+      sndRoll();
+      S.die1 = rollDie();
+      setDie(die1El, S.die1); setDie(die2El, 1);
+      S.phase = 'decide';
+      msgEl.textContent = sideName(S.turnSide) + ' rolled a ' + S.die1 + '. Keep it, or roll the second die and add?';
+      setButtons([
+        { label: 'Keep the ' + S.die1, fn: function () { resolve(S.die1); } },
+        { label: 'Roll the Second Die', fn: rollSecond }
+      ]);
+    }
+    function rollSecond() {
+      setButtons([]);
+      sndRoll();
+      S.die2 = rollDie();
+      setDie(die2El, S.die2);
+      var total = S.die1 + S.die2;
+      msgEl.textContent = sideName(S.turnSide) + ' rolled ' + S.die1 + ' + ' + S.die2 + ' = ' + total + '.';
+      setTimeout(function () { resolve(total); }, 450);
+    }
+    function resolve(total) {
+      if (S.phase !== 'decide') return;
+      S.phase = 'resolving';
+      setButtons([]);
+      var side = S.turnSide;
+      if (total >= 1 && total <= 9) {
+        if (!S.board[total - 1]) { place(total - 1); return; }
+        deadTurn(sideName(side) + ' rolled ' + total + ' \u2014 space ' + total + ' is already taken. Dead roll, no piece placed.');
+        return;
+      }
+      var want = null;
+      if (total === 10) want = function (n) { return n % 2 === 0; };
+      if (total === 11) want = function (n) { return n % 2 === 1; };
+      if (total === 12) want = function () { return true; };
+      S.eligible = [];
+      for (var i = 0; i < 9; i++) if (!S.board[i] && want(i + 1)) S.eligible.push(i);
+      if (!S.eligible.length) {
+        deadTurn(sideName(side) + ' rolled ' + total + ' \u2014 a wild, but no matching space is open. Dead roll.');
+        return;
+      }
+      S.phase = 'pick';
+      msgEl.textContent = sideName(side) + ' rolled ' + total + ' \u2014 a WILD! Tap any glowing space to place your ' + S.marks[side] + '.';
+      setButtons([]);
+      renderBoard();
+    }
+    function deadTurn(text) {
+      S.phase = 'dead';
+      sndDead();
+      msgEl.textContent = text;
+      S.turnSide = (S.turnSide === 'A') ? 'B' : 'A';
+      setTimeout(beginTurn, 900);
+    }
+    function place(i) {
+      if (S.phase !== 'pick' && S.phase !== 'resolving') return;
+      setButtons([]);
+      var side = S.turnSide;
+      S.board[i] = S.marks[side];
+      S.counts[side]++;
+      S.eligible = [];
+      S.phase = 'placed';
+      sndPlace();
+      var winLine = null;
+      for (var li = 0; li < LINES.length; li++) {
+        var L = LINES[li];
+        if (S.board[L[0]] === S.marks[side] && S.board[L[1]] === S.marks[side] && S.board[L[2]] === S.marks[side]) { winLine = L; break; }
+      }
+      if (winLine || S.counts[side] >= 5) {
+        renderBoard(winLine || []);
+        endGame(side, winLine);
+        return;
+      }
+      renderBoard();
+      S.turnSide = (side === 'A') ? 'B' : 'A';
+      setTimeout(beginTurn, 350);
+    }
+    function endGame(side, winLine) {
+      var winnerIdx = S.players[side === 'A' ? 0 : 1];
+      state.winners[S.game.id] = winnerIdx;
+      save();
+      sndWin();
+      turnEl.textContent = S.game.label + ' \u2014 game over!';
+      msgEl.textContent = state.names[winnerIdx] + ' wins ' + S.game.label +
+        (winLine ? ' with three in a row!' : ' \u2014 first to five pieces!') +
+        ' The win is on the bracket. Host: lock the room and hand out the password for the next game.';
+      setButtons([{ label: 'Lock the Room \u2014 Back to the Bracket', fn: closeGame }]);
+      renderBracket();
+    }
+    function closeGame() {
+      S = null;
+      gameEl.hidden = true;
+      lockPanel.style.display = '';
+      renderBracket();
+      renderLock();
+    }
+
+/*TTMORE2*/
 </script>
 
 <script data-goatcounter="https://thekingofdice.goatcounter.com/count"
