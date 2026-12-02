@@ -3871,9 +3871,9 @@
         turnEl.textContent = 'Game over — you win!';
         var winLines = [ 'You lined up four in a row. Tap Play Again to run it back.', 'Four in a row — that is how a king plays! Tap Play Again.', 'Clean win! The crown stays yours. Tap Play Again and do it again.' ]; msgEl.textContent = winLines[(tally.you - 1) % winLines.length];
         if (streak === 3) {
-          msgEl.textContent = 'Three wins in a row — you are on a streak! So the computer is stepping up: from the next game it plays HARDER.';
+          msgEl.textContent = 'Three wins in a row — you are on a streak! You are now in PRO MODE: from the next game the computer plays HARDER.';
         } else if (streak === 5) {
-          msgEl.textContent = 'Five wins in a row! The computer is now playing at its HARDEST. Good luck — you will need it!';
+          msgEl.textContent = 'Five wins in a row! PRO MODE at its hardest — the computer is playing its best game now. Good luck — you will need it!';
         } else if (streak > 3) {
           msgEl.textContent += ' That makes ' + streak + ' wins in a row.';
         }
