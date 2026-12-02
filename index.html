@@ -1138,6 +1138,20 @@
   .cb-result.good{background:#00a344; border:3px solid #7dffb0; box-shadow:0 0 26px rgba(0,200,83,.55)}
   .cb-result.bad{background:#d21f14; border:3px solid #ffb3ab; box-shadow:0 0 26px rgba(238,32,21,.55)}
   .cb-result.strike{background:linear-gradient(180deg, #f5cd5c, #f0b93e); color:#241a00; border:3px solid #fff2c4; box-shadow:0 0 26px rgba(240,185,62,.6)}
+  .cb-result{position:relative; overflow:hidden}
+  .cb-result.cel-spare{animation:cbPop .6s ease, cbBannerPulse .9s ease .1s 2}
+  .cb-result.cel-strike{animation:cbPop .6s ease, cbBannerPulse .8s ease .1s 3}
+  .cb-result.cel-win{animation:cbPop .7s ease, cbBannerPulse .8s ease .1s 4; font-size:clamp(30px,6vw,42px)}
+  @keyframes cbBannerPulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.07)}}
+  .cb-result.cel-strike::after, .cb-result.cel-win::after{content:""; position:absolute; top:0; bottom:0; width:45%; left:-60%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); animation:cbShine 1.1s ease .15s 2; pointer-events:none}
+  @keyframes cbShine{to{left:120%}}
+  .cb-spot.lit{animation:cbLit .55s ease-in-out; animation-delay:var(--d,0s); z-index:2}
+  .cb-spot.lit2{animation:cbLit .55s ease-in-out 2; animation-delay:var(--d,0s); z-index:2}
+  @keyframes cbLit{0%,100%{box-shadow:0 0 0 rgba(245,205,92,0)} 50%{box-shadow:0 0 26px 9px rgba(245,205,92,.95); filter:brightness(1.55)}}
+  .cb-rack.rackshake{animation:cbShake .5s ease}
+  @keyframes cbShake{0%,100%{transform:translateX(0)} 20%{transform:translateX(-5px) rotate(-.6deg)} 40%{transform:translateX(5px) rotate(.6deg)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)}}
+  .cb-rack.rackglow{animation:cbRackGlow 1.8s ease}
+  @keyframes cbRackGlow{0%,100%{box-shadow:0 0 0 rgba(245,205,92,0)} 30%{box-shadow:0 0 46px 12px rgba(245,205,92,.55)}}
   .cb-msg{margin:16px 0 0; font-size:21px; font-weight:800; color:var(--gold-ink); min-height:1.5em; text-align:center}
   .cb-btnrow{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px}
   .cb-confetti{position:absolute; inset:0; overflow:hidden; pointer-events:none; border-radius:16px}
