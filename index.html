@@ -3544,19 +3544,65 @@
     function rollOne(){ return 1 + Math.floor(Math.random() * 6); }
     var awaitingRoll = true, rollingOff = false, rollTimer = null, rollSpin = null;
 
-    /* Build the 6 x 7 board of square slots */
-    var cellEls = [];
-    for (var r = 0; r < ROWS; r++) {
-      cellEls.push([]);
-      for (var c = 0; c < COLS; c++) {
-        var cell = document.createElement('div');
-        cell.className = 'h4-cell';
-        var piece = document.createElement('span');
-        piece.className = 'h4-piece';
-        cell.appendChild(piece);
-        boardEl.appendChild(cell);
-        cellEls[r].push(cell);
+    /* The board is REBUILT FROM SCRATCH before every game, so no leftover
+       classes, inline styles or stray cells can carry over from the game
+       before and knock the board out of alignment. */
+    var cellEls = [], dropBtns = [];
+    function buildBoard(){
+      boardEl.innerHTML = '';
+      dropsEl.innerHTML = '';
+      cellEls = []; dropBtns = [];
+      for (var r = 0; r < ROWS; r++) {
+        cellEls.push([]);
+        for (var c = 0; c < COLS; c++) {
+          var cell = document.createElement('div');
+          cell.className = 'h4-cell';
+          var piece = document.createElement('span');
+          piece.className = 'h4-piece';
+          cell.appendChild(piece);
+          boardEl.appendChild(cell);
+          cellEls[r].push(cell);
+        }
       }
+      for (var dc = 0; dc < COLS; dc++) {
+        (function(col){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'h4-drop';
+          b.textContent = '\u25BC';
+          b.setAttribute('aria-label', 'Drop in column ' + (col + 1));
+          b.addEventListener('click', function(){ playerMove(col); });
+          dropsEl.appendChild(b);
+          dropBtns.push(b);
+        })(dc);
+      }
+    }
+    /* The pre-game alignment check, run before every game: exactly 42
+       cells and 7 drop buttons, exactly one piece inside every cell, every
+       cell the same width, and the board not overflowing its frame. If
+       anything is off, the board is rebuilt and checked again before the
+       game is allowed to start. */
+    function checkBoard(){
+      function ok(){
+        if (boardEl.children.length !== ROWS * COLS) return false;
+        if (dropsEl.children.length !== COLS) return false;
+        var cells = boardEl.querySelectorAll('.h4-cell');
+        if (cells.length !== ROWS * COLS) return false;
+        for (var i = 0; i < cells.length; i++) {
+          if (cells[i].querySelectorAll('.h4-piece').length !== 1) return false;
+        }
+        if (boardEl.clientWidth > 0) {
+          var w0 = cells[0].offsetWidth;
+          for (var j = 0; j < cells.length; j++) {
+            if (Math.abs(cells[j].offsetWidth - w0) > 2) return false;
+          }
+          if (boardEl.scrollWidth > boardEl.clientWidth + 2) return false;
+        }
+        return true;
+      }
+      if (ok()) return true;
+      buildBoard();
+      return ok();
     }
     /* One Drop button per column */
     var dropBtns = [];
