@@ -3929,7 +3929,7 @@
       busy = false;
       if (endTurn(2)) return;
       turnEl.textContent = 'Your turn — pick a column.';
-      msgEl.textContent = 'The computer dropped in column ' + (col + 1) + '. Your move!';
+      msgEl.textContent = 'The computer dropped in column ' + (col + 1) + '. Your move!' + (blockPraise ? ' Great block, by the way — you stopped its four in a row!' : ''); if (blockPraise) { sfxBlock(); blockPraise = false; }
       updateDrops();
     }
     function doRollOff(){
