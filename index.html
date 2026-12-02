@@ -3576,7 +3576,7 @@
           b.className = 'h4-drop';
           b.textContent = '\u25BC';
           b.setAttribute('aria-label', 'Drop in column ' + (col + 1));
-          b.addEventListener('click', function(){ playerMove(col); });
+          b.addEventListener('click', function(){ playerMove(col); });           b.addEventListener('mouseenter', function(){ markColumn(col, true); });           b.addEventListener('mouseleave', function(){ markColumn(col, false); });           b.addEventListener('focus', function(){ markColumn(col, true); });           b.addEventListener('blur', function(){ markColumn(col, false); });
           dropsEl.appendChild(b);
           dropBtns.push(b);
         })(dc);
