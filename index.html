@@ -1161,7 +1161,7 @@
     70%{opacity:1}
     100%{transform:translate(var(--tx), calc(var(--ty) + 340px)) rotate(var(--rot)); opacity:0}
   }
-  @media (prefers-reduced-motion: reduce){ .cb-spot.pop, .cb-result.show{animation:none} }
+    @media (prefers-reduced-motion: reduce){ .cb-spot.pop, .cb-result.show, .cb-spot.lit, .cb-spot.lit2, .cb-rack.rackshake, .cb-rack.rackglow, .cb-result.cel-spare, .cb-result.cel-strike, .cb-result.cel-win{animation:none} .cb-result.cel-strike::after, .cb-result.cel-win::after{display:none} }
 
   /* ---------- Lightbox ---------- */
   dialog#viewer{
