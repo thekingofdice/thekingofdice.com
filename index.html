@@ -3782,7 +3782,7 @@
     }
     function cpuChoose(){
       /* Step-up levels think ahead; level 0 uses the quick heuristic */
-      if (level > 0) {
+      /* Step-up levels think ahead; level 0 uses the quick heuristic. Novice mode always plays the friendly level-0 game. */ if (level > 0 && mode !== 'novice') {
         var mm = cpuMinimax(level === 1 ? 4 : 6);
         if (mm >= 0) return mm;
       }
