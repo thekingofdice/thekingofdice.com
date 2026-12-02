@@ -3915,7 +3915,7 @@
         msgEl.textContent = 'Column ' + (col + 1) + ' is full — pick another column.';
         return;
       }
-      place(col, 1);
+      /* Did the player just block the computer's four in a row? */ var threatCol = -1; for (var tc = 0; tc < COLS; tc++) { var tr = dropRow(grid, tc); if (tr < 0) continue; grid[tr][tc] = 2; var tw = winThrough(grid, tr, tc, 2); grid[tr][tc] = 0; if (tw) { threatCol = tc; break; } } blockPraise = (col === threatCol); place(col, 1);
       if (endTurn(1)) return;
       busy = true;
       turnEl.textContent = 'The computer is thinking…';
