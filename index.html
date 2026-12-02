@@ -5596,6 +5596,8 @@
       if (rs.kind === 'STRIKE') { sndFanfare(); } else { sndSpare(); }
       resultEl.className = 'cb-result show ' + (youWon ? (rs.kind === 'STRIKE' ? 'strike' : 'good') : 'bad');
       resultEl.textContent = rs.kind + '! ' + whoName + ' covered all 4 levels in ' + rolls[who] + ' rolls \u2014 ' + rs.pts + ' points!';
+      var tier = rs.kind === 'STRIKE' ? 2 : 1;
+      resultEl.classList.add(tier === 2 ? 'cel-strike' : 'cel-spare');
       renderScore();
       rollBtn.disabled = true;
       hideDecide();
@@ -5603,7 +5605,8 @@
       if (score[who] >= 20) {
         phase = 'matchOver';
         sndFanfare();
-        confettiBurst();
+        if (youWon) { resultEl.classList.add('cel-win'); celebrate(3, who); }
+        else { celebrate(2, who); }
         turnEl.textContent = 'Match over!';
         msgEl.textContent = youWon ?
           'You take the match, ' + score.you + ' to ' + score.cpu + '! Champion bowling, Chuck-style. Tap Play Again for a new match.' :
