@@ -2103,7 +2103,50 @@
 
       <h3 class="mm-h3">The Roster &mdash; 32 made members, 8 organizations</h3>
       <p style="color:#d4d4d8;">Tap <strong>Add to Crew</strong> to build your five. Spend cash to <strong>Promote</strong>: Associate &rarr; Soldier &rarr; Capo &rarr; Underboss &rarr; Boss. Every rank makes a member stronger.</p>
-      <div id="mm-roster"></div>
+            <div id="mm-roster"></div>
+      <div class="tt-wrap" id="tt-wrap">
+        <h3 class="mm-h3">&#127942; Chuck-Tac-Toe Tournament &mdash; Members Room</h3>
+        <p style="color:#d4d4d8">Eight players, one bracket, every game played right here in the open. Each game has its own password &mdash; Chuck hands out the password for the next game after the game before it ends, so the room stays with the players in the tournament.</p>
+        <div class="tt-bracket" id="tt-bracket"></div>
+        <p class="tt-champ" id="tt-champ"></p>
+
+        <div class="tt-panel" id="tt-lock-panel">
+          <p class="tt-msg" id="tt-lock-title">Next game is locked.</p>
+          <p style="color:#d4d4d8; margin:4px 0">Type the password for this game &mdash; Chuck gives it to the players.</p>
+          <input id="tt-pw" type="text" placeholder="GAME PASSWORD" autocomplete="off" />
+          <br />
+          <button class="mm-btn" id="tt-unlock" type="button">Open the Game</button>
+          <p class="tt-msg tt-err" id="tt-lock-msg"></p>
+        </div>
+
+        <div id="tt-game" hidden>
+          <p class="tt-turn" id="tt-turn"></p>
+          <div class="tt-board" id="tt-board"></div>
+          <div class="tt-dice" aria-hidden="true">
+            <div class="tt-die" id="tt-die1"></div>
+            <div class="tt-die" id="tt-die2"></div>
+          </div>
+          <p class="tt-msg" id="tt-msg" aria-live="polite"></p>
+          <div class="tt-btnrow" id="tt-btns"></div>
+        </div>
+
+        <div class="tt-panel">
+          <p class="tt-msg">Host controls &mdash; Chuck only</p>
+          <input id="tt-host-code" type="text" placeholder="HOST CODE" autocomplete="off" />
+          <br />
+          <button class="mm-btn small ghosty" id="tt-host-open" type="button">Open Host Panel</button>
+          <div id="tt-host" hidden>
+            <div class="tt-pwlist" id="tt-pwlist"></div>
+            <p style="color:#d4d4d8">Player names, seeds 1 to 8:</p>
+            <div class="tt-host-names" id="tt-names"></div>
+            <div class="tt-btnrow">
+              <button class="mm-btn small" id="tt-save-names" type="button">Save Names</button>
+              <button class="mm-btn small ghosty" id="tt-reset" type="button">Reset Tournament</button>
+            </div>
+            <p class="tt-msg" id="tt-host-msg"></p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
