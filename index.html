@@ -3978,7 +3978,7 @@
           msgEl.textContent = 'You rolled ' + youTotal + ' to the computer\u2019s ' + cpuTotal + ' — you go first. Drop a ' + p1.name + ' square!';
           updateDrops();
         } else {
-          rollResultEl.className = 'h4-roll-result bad';
+          sfxRollLose(); rollResultEl.className = 'h4-roll-result bad';
           rollResultEl.textContent = 'The computer rolled higher — computer goes first.';
           turnEl.textContent = 'The computer won the roll-off — it goes first…';
           msgEl.textContent = 'The computer rolled ' + cpuTotal + ' to your ' + youTotal + ' — it makes the first drop.';
