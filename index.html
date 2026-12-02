@@ -5548,6 +5548,44 @@
     }
 
     /* ----- Round and match end ----- */
+    /* Celebration tiers: 1 = spare (claimed spots light up in a wave, banner pulses, small confetti), 2 = strike (double light wave, rack shakes, shine sweep on the banner, two confetti bursts), 3 = match win (all of it plus a rack glow and a confetti cannon). */
+    function celebrate(tier, who){
+      var keys = [];
+      for (var k in rack) { if (rack[k][who]) keys.push(k); }
+      keys.sort(function(a, b){ return (rack[a].level - rack[b].level) || (a < b ? -1 : 1); });
+      var litCls = tier >= 2 ? 'lit2' : 'lit';
+      keys.forEach(function(key, i){
+        var el = spotEls[key];
+        if (!el) return;
+        el.style.setProperty('--d', (i * 0.09) + 's');
+        el.classList.remove('lit'); el.classList.remove('lit2');
+        void el.offsetWidth;
+        el.classList.add(litCls);
+        setTimeout(function(){ el.classList.remove(litCls); }, 2800);
+      });
+      if (tier >= 2) {
+        rackEl.classList.remove('rackshake'); void rackEl.offsetWidth; rackEl.classList.add('rackshake');
+        setTimeout(function(){ rackEl.classList.remove('rackshake'); }, 700);
+      }
+      if (tier >= 3) {
+        rackEl.classList.add('rackglow');
+        setTimeout(function(){ rackEl.classList.remove('rackglow'); }, 2000);
+      }
+      if (reduced) return;
+      if (tier === 1) {
+        confettiBurst(30);
+      } else if (tier === 2) {
+        confettiBurst(70);
+        setTimeout(function(){ confettiBurst(40, true); }, 300);
+        setTimeout(function(){ if (confettiEl) confettiEl.innerHTML = ''; }, 2700);
+      } else {
+        confettiBurst(80);
+        [300, 650, 1000, 1400].forEach(function(t){
+          setTimeout(function(){ confettiBurst(45, true); }, t);
+        });
+        setTimeout(function(){ if (confettiEl) confettiEl.innerHTML = ''; }, 3600);
+      }
+    }
     function endRound(who){
       phase = 'roundOver';
       nextStarter = who === 'you' ? 'cpu' : 'you';
