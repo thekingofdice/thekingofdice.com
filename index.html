@@ -3888,7 +3888,7 @@
         turnEl.textContent = 'Game over — a draw.';
         msgEl.textContent = 'Every square is filled and nobody lined up four. Tap Play Again to go again.';
       }
-      if (winner !== 1) {
+      if (winner !== 1 && mode === 'regular') {
         if (streak >= 3) {
           msgEl.textContent += ' Your winning streak is over, so the computer drops back to its normal game.';
         }
