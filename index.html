@@ -3853,7 +3853,7 @@
       var piece = cellEls[r][col].querySelector('.h4-piece');
       piece.style.setProperty('--fall', (-(r + 1) * 118) + '%');
       piece.classList.add('fall');
-      lastPiece = piece;
+      lastPiece = piece; sfxDrop(p); var three = threeRun(r, col, p); if (three.length) { flashThree(three, p); sfxThree(p); }
       return r;
     }
     function finish(winner, cells){
