@@ -3991,6 +3991,10 @@
     function newGame(){
       if (rollTimer) { clearTimeout(rollTimer); rollTimer = null; }
       if (rollSpin) { clearInterval(rollSpin); rollSpin = null; }
+      /* Fresh board + the alignment check before every game */
+      buildBoard();
+      checkBoard();
+      applyColor(colorKey);
       grid = [];
       for (var r = 0; r < ROWS; r++) { grid.push([0,0,0,0,0,0,0]); }
       over = false;
