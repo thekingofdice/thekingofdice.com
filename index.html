@@ -3864,7 +3864,7 @@
       resultEl.className = 'h4-result show ' + (winner === 1 ? 'good' : winner === 2 ? 'bad' : 'draw');
       if (winner === 1) {
         tally.you++;
-        streak++;
+        if (mode === 'regular') streak++;
         if (streak === 3) level = 1;
         if (streak === 5) level = 2;
         resultEl.textContent = 'YOU WIN! Four ' + p1.name + ' squares in a row!';
