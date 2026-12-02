@@ -3826,7 +3826,9 @@
       return best;
     }
     function renderScore(){
-      scoreEl.innerHTML = 'Games won — <strong>You: ' + tally.you + '</strong> · <strong>Computer: ' + tally.cpu + '</strong> · Draws: ' + tally.draws;
+      scoreEl.innerHTML = 'Games won — <strong>You: ' + tally.you + '</strong> · <strong>Computer: ' + tally.cpu + '</strong> · Draws: ' + tally.draws +
+        ' · Computer level: <strong>' + LEVEL_NAMES[level] + '</strong>' +
+        (streak >= 2 ? ' · Your win streak: <strong>' + streak + '</strong>' : '');
     }
     function updateDrops(){
       dropBtns.forEach(function(b, col){
