@@ -5272,11 +5272,12 @@
     function renderScore(){
       scoreEl.innerHTML = 'Match score \u2014 <strong>You: ' + score.you + '</strong> \u00B7 <strong>Computer: ' + score.cpu + '</strong> \u00B7 First to <strong>20</strong> wins';
     }
-    function confettiBurst(){
+    function confettiBurst(count, append){
       if (reduced || !confettiEl) return;
-      confettiEl.innerHTML = '';
+      if (!append) confettiEl.innerHTML = '';
       var colors = ['#f5cd5c', '#34d399', '#f472b6', '#22d3ee', '#ffffff', '#a78bfa'];
-      for (var i = 0; i < 70; i++) {
+      var n = count || 70;
+      for (var i = 0; i < n; i++) {
         var p = document.createElement('span');
         p.className = 'cb-confetto';
         var ang = Math.random() * Math.PI * 2;
