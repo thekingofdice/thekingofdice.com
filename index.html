@@ -3604,20 +3604,7 @@
       buildBoard();
       return ok();
     }
-    /* One Drop button per column */
-    var dropBtns = [];
-    for (var dc = 0; dc < COLS; dc++) {
-      (function(col){
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'h4-drop';
-        b.textContent = '\u25BC';
-        b.setAttribute('aria-label', 'Drop your gold square in column ' + (col + 1));
-        b.addEventListener('click', function(){ playerMove(col); });
-        dropsEl.appendChild(b);
-        dropBtns.push(b);
-      })(dc);
-    }
+    buildBoard();
 
     /* ----- Player color choice: pick the color of your squares ----- */
     var H4_COLORS = {
