@@ -1195,7 +1195,39 @@
   .mm-topbar{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:#17171c; border:1px solid #3f3f46; border-radius:12px; padding:12px 16px; margin:16px 0}
   .mm-cash{font-size:22px; font-weight:900; color:#fbbf24}
   .mm-power{font-size:18px; font-weight:800; color:#e4e4e7}
-  .mm-h3{margin:22px 0 6px; font-size:22px}
+    .mm-h3{margin:22px 0 6px; font-size:22px}
+  /* ---------- Chuck-Tac-Toe Tournament (members room) ---------- */
+  .tt-wrap{margin-top:34px; border-top:2px solid #7f1d1d; padding-top:6px}
+  .tt-bracket{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:12px 0}
+  .tt-round{background:#17171c; border:1px solid #3f3f46; border-radius:12px; padding:12px}
+  .tt-round h4{margin:0 0 8px; font-size:16px; color:#fca5a5; text-transform:uppercase; letter-spacing:1px}
+  .tt-game{border:1px solid #3f3f46; border-radius:10px; padding:8px 10px; margin:0 0 8px; background:#101014}
+  .tt-game .tt-glabel{font-size:12px; font-weight:800; letter-spacing:1px; color:#a1a1aa; text-transform:uppercase}
+  .tt-game .tt-player{font-size:16px; font-weight:700; color:#e4e4e7; padding:2px 0}
+  .tt-game .tt-player.winner{color:#fbbf24}
+  .tt-game .tt-vs{font-size:12px; color:#71717a; font-weight:800}
+  .tt-champ{font-size:22px; font-weight:900; color:#fbbf24; text-align:center; margin:10px 0}
+  .tt-panel{background:#1c0a0a; border:1px solid #7f1d1d; border-radius:14px; padding:18px; text-align:center; margin:14px 0}
+  .tt-panel input[type=text]{width:min(320px,90%); box-sizing:border-box; padding:12px; font-size:18px; text-align:center; letter-spacing:2px; border-radius:10px; border:1px solid #b45309; background:#0b0b10; color:#fde68a; margin:8px 0}
+  .tt-msg{min-height:24px; font-weight:800; color:#fde68a; margin:8px 0}
+  .tt-err{color:#fca5a5}
+  .tt-board{display:grid; grid-template-columns:repeat(3,84px); gap:10px; justify-content:center; margin:14px auto}
+  .tt-cell{width:84px; height:84px; border-radius:12px; border:2px solid var(--gold); background:var(--surface-2); color:#fff; font-family:inherit; cursor:default; position:relative; display:flex; align-items:center; justify-content:center; padding:0}
+  .tt-cell .tt-num{position:absolute; top:4px; left:8px; font-size:15px; font-weight:900; color:var(--gold-ink)}
+  .tt-cell .tt-mark{font-size:44px; font-weight:900; line-height:1}
+  .tt-cell.pickable{cursor:pointer; box-shadow:0 0 16px rgba(245,205,92,.8); animation:ttPulse 1s ease-in-out infinite}
+  @keyframes ttPulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.06)}}
+  .tt-cell.win{box-shadow:0 0 22px rgba(0,200,83,.9); border-color:#7dffb0}
+  .tt-dice{display:flex; gap:14px; justify-content:center; margin:10px 0}
+  .tt-die{width:64px; height:64px; border-radius:12px; background:#f8f8f8; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); padding:9px; box-sizing:border-box}
+  .tt-die .pip{width:13px; height:13px; border-radius:50%; background:#17171c; align-self:center; justify-self:center; visibility:hidden}
+  .tt-die .pip.on{visibility:visible}
+  .tt-turn{font-size:22px; font-weight:800; color:#fff; text-align:center; margin:10px 0 0}
+  .tt-btnrow{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:12px}
+  .tt-host-names{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin:10px 0}
+  .tt-host-names input{padding:10px; font-size:16px; border-radius:8px; border:1px solid #52525b; background:#0b0b10; color:#fff}
+  .tt-pwlist{text-align:left; max-width:420px; margin:10px auto; font-size:17px; line-height:1.7; color:#e4e4e7}
+  @media (prefers-reduced-motion: reduce){ .tt-cell.pickable{animation:none} }
   .mm-crewslots{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:10px 0}
   .mm-slot{background:#17171c; border:1px dashed #52525b; border-radius:12px; padding:12px; text-align:center; min-height:86px}
   .mm-slot.filled{border:1px solid #b45309; background:#1c1410}
