@@ -3864,9 +3864,19 @@
       resultEl.className = 'h4-result show ' + (winner === 1 ? 'good' : winner === 2 ? 'bad' : 'draw');
       if (winner === 1) {
         tally.you++;
+        streak++;
+        if (streak === 3) level = 1;
+        if (streak === 5) level = 2;
         resultEl.textContent = 'YOU WIN! Four ' + p1.name + ' squares in a row!';
         turnEl.textContent = 'Game over — you win!';
         msgEl.textContent = 'You lined up four in a row. Tap Play Again to run it back.';
+        if (streak === 3) {
+          msgEl.textContent = 'Three wins in a row — you are on a streak! So the computer is stepping up: from the next game it plays HARDER.';
+        } else if (streak === 5) {
+          msgEl.textContent = 'Five wins in a row! The computer is now playing at its HARDEST. Good luck — you will need it!';
+        } else if (streak > 3) {
+          msgEl.textContent += ' That makes ' + streak + ' wins in a row.';
+        }
       } else if (winner === 2) {
         tally.cpu++;
         resultEl.textContent = 'THE COMPUTER WINS — four ' + p2.name + ' squares in a row.';
