@@ -5291,7 +5291,7 @@
         if (i % 3 === 0) { p.style.borderRadius = '50%'; }
         confettiEl.appendChild(p);
       }
-      setTimeout(function(){ confettiEl.innerHTML = ''; }, 2400);
+      if (!append) setTimeout(function(){ confettiEl.innerHTML = ''; }, 2400);
     }
     function resetTurnDice(){
       setCbDie(die1El, 6);
