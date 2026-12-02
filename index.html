@@ -6369,7 +6369,55 @@
       renderLock();
     }
 
-/*TTMORE2*/
+    /* ----- host panel ----- */
+    var hostCodeInput = document.getElementById('tt-host-code');
+    var hostOpenBtn = document.getElementById('tt-host-open');
+    var hostEl = document.getElementById('tt-host');
+    var pwListEl = document.getElementById('tt-pwlist');
+    var namesEl = document.getElementById('tt-names');
+    var hostMsg = document.getElementById('tt-host-msg');
+    function renderHost() {
+      var html = '<strong>Game passwords</strong> \u2014 hand out only the next one, after each game:<br />';
+      GAMES.forEach(function (g) { html += esc(g.label) + ': <strong>' + g.pw + '</strong><br />'; });
+      pwListEl.innerHTML = html;
+      namesEl.innerHTML = '';
+      for (var i = 0; i < 8; i++) {
+        var inp = document.createElement('input');
+        inp.type = 'text'; inp.value = state.names[i];
+        inp.placeholder = 'Seed ' + (i + 1); inp.id = 'tt-name-' + i;
+        namesEl.appendChild(inp);
+      }
+    }
+    hostOpenBtn.addEventListener('click', function () {
+      if (hostCodeInput.value.trim().toUpperCase() === HOST_CODE) {
+        hostEl.hidden = false;
+        hostMsg.textContent = '';
+        renderHost();
+      } else {
+        hostMsg.textContent = 'That is not the host code.';
+      }
+    });
+    document.getElementById('tt-save-names').addEventListener('click', function () {
+      for (var i = 0; i < 8; i++) {
+        var v = document.getElementById('tt-name-' + i).value.trim();
+        if (v) state.names[i] = v;
+      }
+      save(); renderBracket(); renderLock();
+      hostMsg.textContent = 'Names saved. The bracket is updated.';
+    });
+    document.getElementById('tt-reset').addEventListener('click', function () {
+      if (!window.confirm('Reset the whole tournament? All winners will be cleared.')) return;
+      state = defaultState();
+      save();
+      if (S) closeGame();
+      renderBracket(); renderLock(); renderHost();
+      hostMsg.textContent = 'Tournament reset. Fresh bracket, ready for eight players.';
+    });
+
+    renderBracket();
+    renderLock();
+  })();
+</script>
 </script>
 
 <script data-goatcounter="https://thekingofdice.goatcounter.com/count"
