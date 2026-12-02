@@ -3825,10 +3825,10 @@
       }
       return best;
     }
-    function renderScore(){
+    function renderScore(){ var levelLabel = mode === 'novice' ? 'Novice' : (level === 0 ? 'Regular' : level === 1 ? 'Pro' : 'Pro — hardest');
       scoreEl.innerHTML = 'Games won — <strong>You: ' + tally.you + '</strong> · <strong>Computer: ' + tally.cpu + '</strong> · Draws: ' + tally.draws +
-        ' · Computer level: <strong>' + LEVEL_NAMES[level] + '</strong>' +
-        (streak >= 2 ? ' · Your win streak: <strong>' + streak + '</strong>' : '');
+        ' · Mode: <strong>' + levelLabel + '</strong>' +
+        (streak >= 2 && mode === 'regular' ? ' · Your win streak: <strong>' + streak + '</strong>' : '');
     }
     function updateDrops(){
       dropBtns.forEach(function(b, col){
@@ -4281,7 +4281,7 @@
         else { cellEls[pos[who]].appendChild(p); }
       });
     }
-    function renderScore(){
+    function renderScore(){ var levelLabel = mode === 'novice' ? 'Novice' : (level === 0 ? 'Regular' : level === 1 ? 'Pro' : 'Pro — hardest');
       scoreEl.innerHTML = 'Games won — <strong>You: ' + tally.you + '</strong> · <strong>Computer: ' + tally.cpu + '</strong>';
     }
     function whoName(who){ return who === 'you' ? 'You' : 'The computer'; }
@@ -4607,7 +4607,7 @@
         });
       });
     }
-    function renderScore(){
+    function renderScore(){ var levelLabel = mode === 'novice' ? 'Novice' : (level === 0 ? 'Regular' : level === 1 ? 'Pro' : 'Pro — hardest');
       scoreEl.innerHTML = 'Games won — <strong>You: ' + tally.you + '</strong> · <strong>Computer: ' + tally.cpu + '</strong>';
     }
     function flashSide(side){
@@ -4983,7 +4983,7 @@
         cellEls[who][level[who]].appendChild(p);
       });
     }
-    function renderScore(){
+    function renderScore(){ var levelLabel = mode === 'novice' ? 'Novice' : (level === 0 ? 'Regular' : level === 1 ? 'Pro' : 'Pro — hardest');
       scoreEl.innerHTML = 'Games won — <strong>You: ' + tally.you + '</strong> · <strong>Computer: ' + tally.cpu + '</strong>';
     }
     function lightCell(who, lvl){
@@ -5505,7 +5505,7 @@
       rollsYouEl.textContent = 'Your rolls: ' + rolls.you;
       rollsCpuEl.textContent = 'Computer rolls: ' + rolls.cpu;
     }
-    function renderScore(){
+    function renderScore(){ var levelLabel = mode === 'novice' ? 'Novice' : (level === 0 ? 'Regular' : level === 1 ? 'Pro' : 'Pro — hardest');
       scoreEl.innerHTML = 'Match score \u2014 <strong>You: ' + score.you + '</strong> \u00B7 <strong>Computer: ' + score.cpu + '</strong> \u00B7 First to <strong>20</strong> wins';
     }
     function confettiBurst(count, append){
