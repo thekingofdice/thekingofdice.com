@@ -5617,6 +5617,7 @@
         msgEl.textContent = 'Score \u2014 You: ' + score.you + ' \u00B7 Computer: ' + score.cpu + '. ' +
           (youWon ? 'The computer bowls first in the next round.' : 'You bowl first in the next round.') + ' Tap New Round when you\u2019re ready.';
         nextBtn.style.display = '';
+        celebrate(tier, who);
       }
     }
     nextBtn.addEventListener('click', function(){
