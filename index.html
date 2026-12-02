@@ -3869,7 +3869,7 @@
         if (streak === 5) level = 2;
         resultEl.textContent = 'YOU WIN! Four ' + p1.name + ' squares in a row!';
         turnEl.textContent = 'Game over — you win!';
-        msgEl.textContent = 'You lined up four in a row. Tap Play Again to run it back.';
+        var winLines = [ 'You lined up four in a row. Tap Play Again to run it back.', 'Four in a row — that is how a king plays! Tap Play Again.', 'Clean win! The crown stays yours. Tap Play Again and do it again.' ]; msgEl.textContent = winLines[(tally.you - 1) % winLines.length];
         if (streak === 3) {
           msgEl.textContent = 'Three wins in a row — you are on a streak! So the computer is stepping up: from the next game it plays HARDER.';
         } else if (streak === 5) {
@@ -3895,7 +3895,7 @@
         streak = 0;
         level = 0;
       }
-      newBtn.textContent = 'Play Again';
+      if (winner === 1) { sfxWin(); celebrateWin(); } else if (winner === 2) { sfxLose(); } else { sfxDraw(); } newBtn.textContent = 'Play Again';
       renderScore();
       updateDrops();
     }
@@ -3999,7 +3999,7 @@
       for (var r = 0; r < ROWS; r++) { grid.push([0,0,0,0,0,0,0]); }
       over = false;
       busy = false;
-      lastPiece = null;
+      lastPiece = null; blockPraise = false;
       awaitingRoll = true;
       rollingOff = false;
       for (var rr = 0; rr < ROWS; rr++) {
