@@ -3946,7 +3946,7 @@
       rollDiceEls.forEach(function(die){ if (die) die.classList.add('rolling'); });
       if (!reduced) {
         rollSpin = setInterval(function(){
-          rollDiceEls.forEach(function(die){ setH4Die(die, rollOne()); });
+          rollDiceEls.forEach(function(die){ setH4Die(die, rollOne()); }); sfxTick();
         }, 90);
       }
       rollTimer = setTimeout(function(){
