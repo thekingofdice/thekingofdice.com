@@ -3960,7 +3960,7 @@
         totalYouEl.textContent = 'You rolled ' + finals[0] + ' + ' + finals[1] + ' = ' + youTotal;
         totalCpuEl.textContent = 'Computer rolled ' + finals[2] + ' + ' + finals[3] + ' = ' + cpuTotal;
         rollingOff = false;
-        if (youTotal === cpuTotal) {
+        if (youTotal === cpuTotal) { sfxDraw();
           rollResultEl.textContent = 'It\u2019s a tie — ' + youTotal + ' to ' + cpuTotal + '! Roll again.';
           turnEl.textContent = 'Tie in the roll-off — roll again to decide who goes first.';
           msgEl.textContent = 'Dead even at ' + youTotal + '. Tap Roll Again — the board stays locked until somebody wins the roll.';
