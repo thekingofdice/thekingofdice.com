@@ -3895,7 +3895,7 @@
         streak = 0;
         level = 0;
       }
-      if (winner === 1) { sfxWin(); celebrateWin(); } else if (winner === 2) { sfxLose(); } else { sfxDraw(); } newBtn.textContent = 'Play Again';
+      /* Novice mode: win 3 in a row and you graduate to Regular mode. */ if (mode === 'novice') { if (winner === 1) { noviceStreak++; if (noviceStreak >= 3) { noviceStreak = 0; setMode('regular', true); msgEl.textContent = 'Three wins in a row in Novice mode — you have graduated! You are now playing REGULAR mode. Tap Play Again.'; } } else { noviceStreak = 0; } } if (winner === 1) { sfxWin(); celebrateWin(); } else if (winner === 2) { sfxLose(); } else { sfxDraw(); } newBtn.textContent = 'Play Again';
       renderScore();
       updateDrops();
     }
