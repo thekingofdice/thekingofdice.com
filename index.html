@@ -3622,6 +3622,7 @@
     var youNameEl = document.getElementById('h4-you-name');
     var cpuNameEl = document.getElementById('h4-cpu-name');
     function applyColor(key){
+      colorKey = key;
       p1 = H4_COLORS[key] || H4_COLORS.gold;
       p2 = (p1 === H4_COLORS.red) ? H4_COLORS.gold : H4_COLORS.red;
       if (sectionEl) {
