@@ -2480,7 +2480,7 @@
       animateDice([{el:die1, val:a}], function(){
         firstDie = a;
         phase = 'decide';
-        msg.textContent = pname(current) + ' rolled a ' + a + '.' + (isCpu(current) ? ' It\u2019s deciding \u2014 keep it, or roll die 2 and add?' : ' Keep the ' + a + ', or roll die 2 and add it on?');
+        if (!canClaim(a) && !addCanClaim(a)) { var whoEnds = current; current = otherPlayer(current); phase = 'turn'; mustRoll = false; msg.textContent = pname(whoEnds) + ' rolled a ' + a + '. No possible move \u2014 that space is taken, and no second roll can reach an open space, so the turn ends. ' + upNext(current); render(); if (isCpu(current)) schedule(cpuTurn); return; } mustRoll = !canClaim(a); phase = 'decide'; if (isCpu(current)) { msg.textContent = pname(current) + ' rolled a ' + a + '. It\u2019s deciding \u2014 keep it, or roll die 2 and add?'; } else if (mustRoll) { msg.textContent = pname(current) + ' rolled a ' + a + ', but space ' + a + ' is already taken \u2014 you can\u2019t keep it. Roll die 2 and add it on.'; } else { msg.textContent = pname(current) + ' rolled a ' + a + '. Keep the ' + a + ', or roll die 2 and add it on?'; }
         render();
         if (isCpu(current)) schedule(cpuDecide);
       });
