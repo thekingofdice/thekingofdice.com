@@ -3825,7 +3825,7 @@
       }
       return best;
     }
-    function renderScore(){ var levelLabel = '';
+    function renderScore(){ var levelLabel = mode === 'novice' ? 'Novice' : (level === 0 ? 'Regular' : level === 1 ? 'Pro' : 'Pro — hardest');
       scoreEl.innerHTML = 'Games won — <strong>You: ' + tally.you + '</strong> · <strong>Computer: ' + tally.cpu + '</strong> · Draws: ' + tally.draws +
         ' · Mode: <strong>' + levelLabel + '</strong>' +
         (streak >= 2 && mode === 'regular' ? ' · Your win streak: <strong>' + streak + '</strong>' : '');
