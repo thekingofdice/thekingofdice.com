@@ -1144,7 +1144,7 @@
   .cb-result{position:relative; overflow:hidden}
   .cb-result.cel-spare{animation:cbPop .6s ease, cbBannerPulse .9s ease .1s 2}
   .cb-result.cel-strike{animation:cbPop .6s ease, cbBannerPulse .8s ease .1s 3}
-  .cb-result.cel-win{animation:cbPop .7s ease, cbBannerPulse .8s ease .1s 4; font-size:clamp(30px,6vw,42px)}
+  .cb-result.cel-win{animation:cbPop .7s ease, cbBannerPulse .8s ease .1s 4; font-size:clamp(30px,6vw,42px)} .cb-result.cel-lose{animation:cbPop .6s ease, cbLosePulse .9s ease .1s 3; background:linear-gradient(180deg,#6e2430,#3d1420); color:#ffe9ec; border:3px solid #c0576b; font-size:clamp(26px,5.4vw,38px)} @keyframes cbLosePulse{0%,100%{transform:scale(1)} 50%{transform:scale(.95)}} .cb-rack.rackdim{filter:brightness(.5) saturate(.55); transition:filter .6s ease}
   @keyframes cbBannerPulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.07)}}
   .cb-result.cel-strike::after, .cb-result.cel-win::after{
     content:""; position:absolute; top:0; bottom:0; width:45%; left:-60%;
