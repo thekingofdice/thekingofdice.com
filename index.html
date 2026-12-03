@@ -2427,7 +2427,7 @@
         }
       } else if (phase === 'decide') {
         if (!isCpu(current)) {
-          actionsEl.appendChild(makeBtn('Keep it \u2014 total ' + firstDie, function(){ resolveTotal(firstDie, keepLead()); }));
+          if (!mustRoll) { actionsEl.appendChild(makeBtn('Keep it \u2014 total ' + firstDie, function(){ resolveTotal(firstDie, keepLead()); })); }
           actionsEl.appendChild(makeBtn('Roll die 2 & add', doRollAgain));
         }
       } else if (phase === 'over') {
