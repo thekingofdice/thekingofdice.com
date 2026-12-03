@@ -5843,9 +5843,8 @@
       clearPickable();
       if (score[who] >= 20) {
         phase = 'matchOver';
-        sndFanfare();
-        if (youWon) { resultEl.classList.add('cel-win'); celebrate(3, who); }
-        else { celebrate(2, who); }
+        if (youWon) { sndFanfare(); resultEl.classList.add('cel-win'); celebrate(3, who); }
+        else { sndThud(); resultEl.classList.add('cel-lose'); rackEl.classList.add('rackdim'); setTimeout(function(){ rackEl.classList.remove('rackdim'); }, 3200); celebrate(1, who); }
         turnEl.textContent = 'Match over!';
         msgEl.textContent = youWon ?
           'You take the match, ' + score.you + ' to ' + score.cpu + '! Champion bowling, Chuck-style. Tap Play Again for a new match.' :
