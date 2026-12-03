@@ -2403,7 +2403,7 @@
       else if (phase === 'decide') {
         turnEl.textContent = isCpu(current)
           ? 'The computer (' + marks[current] + ') \u2014 deciding: keep it, or roll again and add?'
-          : pname(current) + ' (' + marks[current] + ') \u2014 keep it, or roll again and add?';
+          : (mustRoll ? pname(current) + ' (' + marks[current] + ') \u2014 that space is taken, so roll die 2 and add.' : pname(current) + ' (' + marks[current] + ') \u2014 keep it, or roll again and add?');
       }
       else if (phase === 'wild') {
         turnEl.textContent = isCpu(current)
