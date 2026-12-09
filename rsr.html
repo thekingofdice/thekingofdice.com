@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>RSR — King of Dice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#0B0B14;
+        --bg2:#14101F;
+        --panel:#1B1730;
+        --panel2:#221C3D;
+        --line:#3A3260;
+        --gold:#FFC93C;
+        --gold-deep:#E8A90C;
+        --gold-soft:#FFE9A8;
+        --you:#FFC93C;
+        --you-dark:#7A5200;
+        --cpu:#3EC6F3;
+        --cpu-dark:#0B4A63;
+        --text:#FFFDF5;
+        --muted:#CFC8E8;
+        --green:#3DDC84;
+        --red:#FF6B6B;
+        --radius:18px;
+        --bottom-padding:0px;
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0;
+        background:
+          radial-gradient(1100px 500px at 50% -120px, #2A2150 0%, rgba(42,33,80,0) 60%),
+          linear-gradient(180deg, var(--bg2), var(--bg) 340px);
+        color:var(--text);
+        font-family:"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size:18px;
+        line-height:1.45;
+        padding:0 14px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      button{ font-family:inherit; cursor:pointer; min-height:48px; }
+      .wrap{ max-width:660px; margin:0 auto; }
+
+      /* ---------- Header ---------- */
+      header{ text-align:center; padding:22px 0 6px; }
+      .crown{ width:64px; height:auto; display:block; margin:0 auto 2px; filter:drop-shadow(0 4px 14px rgba(255,201,60,.45)); }
+      h1{
+        font-family:"Anton", "Arial Black", sans-serif;
+        font-size:clamp(64px, 18vw, 96px);
+        letter-spacing:.14em;
+        margin:0;
+        line-height:1;
+        color:var(--gold);
+        text-shadow:0 3px 0 var(--you-dark), 0 10px 28px rgba(0,0,0,.55);
+      }
+      .tagline{
+        margin:6px 0 0;
+        font-weight:900;
+        font-size:clamp(17px, 4.6vw, 21px);
+        letter-spacing:.06em;
+        text-transform:uppercase;
+        color:var(--gold-soft);
+      }
+      .subtag{ margin:2px 0 0; color:var(--muted); font-weight:700; font-size:16px; }
+      .sound-btn{
+        margin-top:14px;
+        border-radius:14px;
+        border:2px solid var(--gold-deep);
+        background:#2A2110;
+        color:var(--gold-soft);
+        font-weight:900;
+        font-size:18px;
+        letter-spacing:.05em;
+        padding:12px 22px;
+        min-height:52px;
+      }
+      .sound-btn:hover, .sound-btn:focus-visible{ border-color:var(--gold); }
+      .sound-btn.off{ border-color:var(--line); background:#120E22; color:var(--muted); }
+
+      /* ---------- Panels ---------- */
+      .panel{
+        background:linear-gradient(180deg, var(--panel2), var(--panel));
+        border:2px solid var(--line);
+        border-radius:var(--radius);
+        padding:16px;
+        margin-top:16px;
+      }
+      .panel h2{
+        font-family:"Anton", "Arial Black", sans-serif;
+        letter-spacing:.08em;
+        font-size:24px;
+        margin:0 0 10px;
+        color:var(--gold);
+        text-transform:uppercase;
+      }
+      .rules{ margin:0; padding-left:22px; font-size:17px; font-weight:700; color:var(--text); }
+      .rules li{ margin:6px 0; }
+      .rules b{ color:var(--gold-soft); }
+      .rules .blu{ color:var(--cpu); }
+
+      /* ---------- Side picker ---------- */
+      .pick-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      @media (max-width:430px){ .pick-grid{ grid-template-columns:1fr; } }
+      .pick-btn{
+        border-radius:16px;
+        border:3px solid var(--line);
+        background:#120E22;
+        color:var(--text);
+        padding:16px 12px 14px;
+        text-align:center;
+        transition:transform .12s ease, border-color .12s ease, background .12s ease;
+      }
+      .pick-btn:active{ transform:scale(.98); }
+      .pick-btn .pick-title{
+        font-family:"Anton","Arial Black",sans-serif;
+        font-size:26px; letter-spacing:.06em; display:block;
+      }
+      .pick-btn .pick-sub{ display:block; margin-top:4px; font-weight:800; font-size:15px; color:var(--muted); }
+      .pick-btn .lane-chips{ display:flex; gap:8px; justify-content:center; margin-top:12px; }
+      .chip{
+        width:46px; height:46px; border-radius:12px;
+        display:flex; align-items:center; justify-content:center;
+        font-family:"Anton","Arial Black",sans-serif; font-size:24px; color:#14100A;
+      }
+      .chip.you{ background:var(--you); }
+      .chip.cpu{ background:var(--cpu); color:#06222E; }
+      .pick-btn.gold-side{ border-color:var(--gold-deep); }
+      .pick-btn.gold-side:hover, .pick-btn.gold-side:focus-visible{ border-color:var(--gold); background:#1D1832; }
+      .pick-btn.blue-side{ border-color:#1D6E8C; }
+      .pick-btn.blue-side:hover, .pick-btn.blue-side:focus-visible{ border-color:var(--cpu); background:#12222E; }
+
+      /* ---------- Legend / score ---------- */
+      .legend{ display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; font-weight:900; font-size:17px; }
+      .swatch{ width:22px; height:22px; border-radius:6px; display:inline-block; vertical-align:-4px; margin-right:7px; border:2px solid rgba(255,255,255,.25); }
+      .swatch.you{ background:var(--you); }
+      .swatch.cpu{ background:var(--cpu); }
+      .score{ margin-left:auto; font-weight:900; color:var(--gold-soft); font-size:17px; }
+      @media (max-width:430px){ .score{ margin-left:0; width:100%; } }
+
+      /* ---------- Status banner ---------- */
+      .status{
+        margin-top:16px;
+        border-radius:var(--radius);
+        padding:16px;
+        text-align:center;
+        font-weight:900;
+        font-size:clamp(20px, 5.4vw, 26px);
+        border:3px solid var(--line);
+        background:#120E22;
+        min-height:64px;
+        display:flex; align-items:center; justify-content:center;
+      }
+      .status.your-turn{ border-color:var(--gold); background:#2A2110; color:var(--gold-soft); }
+      .status.cpu-turn{ border-color:var(--cpu); background:#0E2431; color:#BDEBFF; }
+      .status.win-you{ border-color:var(--gold); background:linear-gradient(180deg,#4A3603,#2A2110); color:var(--gold); font-size:clamp(24px,6.4vw,32px); }
+      .status.win-cpu{ border-color:var(--cpu); background:linear-gradient(180deg,#0B3D52,#0E2431); color:#BDEBFF; font-size:clamp(24px,6.4vw,32px); }
+
+      /* ---------- Board ---------- */
+      .board-panel{ padding:14px 10px 12px; }
+      .finish-line{
+        text-align:center;
+        font-family:"Anton","Arial Black",sans-serif;
+        letter-spacing:.22em;
+        font-size:15px;
+        color:var(--gold);
+        padding:2px 0 8px;
+        text-transform:uppercase;
+      }
+      .board{ display:grid; grid-template-columns:repeat(6, 1fr); gap:8px; }
+      .lane{ display:flex; flex-direction:column; align-items:stretch; }
+      .lane-head{
+        font-family:"Anton","Arial Black",sans-serif;
+        font-size:clamp(24px, 7vw, 32px);
+        text-align:center;
+        border-radius:12px 12px 0 0;
+        padding:4px 0 2px;
+        color:#14100A;
+        border:2px solid rgba(0,0,0,.35);
+        border-bottom:none;
+      }
+      .lane.you .lane-head{ background:var(--you); }
+      .lane.cpu .lane-head{ background:var(--cpu); color:#06222E; }
+      .track{
+        display:flex; flex-direction:column; gap:5px;
+        background:#0D0A1A;
+        border:2px solid var(--line);
+        border-top:none;
+        padding:6px 5px;
+        border-radius:0 0 4px 4px;
+      }
+      .step{
+        height:34px;
+        border-radius:8px;
+        background:#241E42;
+        border:2px dashed #453B78;
+        display:flex; align-items:center; justify-content:center;
+        font-size:19px;
+        transition:background .3s ease, transform .3s ease, border-color .3s ease;
+      }
+      .step .step-num{ font-size:12px; font-weight:900; color:#8D84B8; }
+      .lane.you .step.filled{ background:linear-gradient(180deg,#FFD968,var(--gold-deep)); border:2px solid var(--gold-soft); }
+      .lane.cpu .step.filled{ background:linear-gradient(180deg,#7EDBFF,#1D9BC4); border:2px solid #C9F1FF; }
+      .step.filled .step-num{ color:rgba(0,0,0,.55); }
+      .step.top-step.filled{ box-shadow:0 0 18px rgba(255,201,60,.55); }
+      .lane.cpu .step.top-step.filled{ box-shadow:0 0 18px rgba(62,198,243,.55); }
+      .lane.racing .track{ border-color:#fff; }
+      .lane.pulse .track{ animation:lanePulse .45s ease; }
+      @keyframes lanePulse{ 0%{ transform:scale(1);} 40%{ transform:scale(1.045);} 100%{ transform:scale(1);} }
+      .lane.winner .track{ animation:winnerGlow 1s ease infinite alternate; border-color:var(--gold); }
+      @keyframes winnerGlow{ from{ box-shadow:0 0 6px rgba(255,201,60,.35);} to{ box-shadow:0 0 26px rgba(255,201,60,.85);} }
+      .lane-foot{
+        text-align:center; font-weight:900; font-size:14px; margin-top:7px; letter-spacing:.04em;
+      }
+      .lane.you .lane-foot{ color:var(--gold); }
+      .lane.cpu .lane-foot{ color:var(--cpu); }
+      .lane-count{ display:block; font-size:13px; color:var(--muted); font-weight:800; letter-spacing:0; }
+
+      /* ---------- Dice ---------- */
+      .dice-row{ display:flex; gap:14px; justify-content:center; padding:6px 0 2px; min-height:84px; align-items:center; }
+      .die{
+        width:72px; height:72px; border-radius:16px;
+        background:linear-gradient(160deg,#FFFFFF,#DCD6F5);
+        display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr);
+        padding:11px; gap:2px;
+        box-shadow:0 6px 0 #8f86b8, 0 12px 22px rgba(0,0,0,.5);
+      }
+      .die .pip{ width:13px; height:13px; border-radius:50%; background:#17122B; align-self:center; justify-self:center; visibility:hidden; }
+      .die .pip.on{ visibility:visible; }
+      .die.empty{ background:#241E42; box-shadow:inset 0 0 0 2px #453B78; }
+      .die.empty .pip{ display:none; }
+      .die .q{ grid-column:2; grid-row:2; align-self:center; justify-self:center; font-family:"Anton","Arial Black",sans-serif; font-size:30px; color:#6E639E; display:none; }
+      .die.empty .q{ display:block; }
+      .die.rolling{ animation:dieShake .12s linear infinite; }
+      @keyframes dieShake{ 0%{ transform:rotate(-5deg) translateY(0);} 50%{ transform:rotate(5deg) translateY(-5px);} 100%{ transform:rotate(-4deg) translateY(1px);} }
+      .dice-who{ text-align:center; font-weight:900; font-size:17px; color:var(--muted); min-height:24px; }
+
+      /* ---------- Buttons ---------- */
+      .roll-btn{
+        width:100%;
+        margin-top:14px;
+        border:none;
+        border-radius:18px;
+        padding:20px 16px;
+        font-family:"Anton","Arial Black",sans-serif;
+        font-size:clamp(24px, 6.4vw, 30px);
+        letter-spacing:.08em;
+        color:#1D1400;
+        background:linear-gradient(180deg,#FFD968,var(--gold) 55%,var(--gold-deep));
+        box-shadow:0 6px 0 #8A6100, 0 14px 26px rgba(0,0,0,.5);
+        transition:transform .1s ease, box-shadow .1s ease, filter .15s ease;
+      }
+      .roll-btn:hover:not(:disabled), .roll-btn:focus-visible:not(:disabled){ filter:brightness(1.06); }
+      .roll-btn:active:not(:disabled){ transform:translateY(4px); box-shadow:0 2px 0 #8A6100, 0 8px 16px rgba(0,0,0,.5); }
+      .roll-btn:disabled{ filter:grayscale(.55) brightness(.75); cursor:not-allowed; box-shadow:0 6px 0 #4c4433, 0 10px 18px rgba(0,0,0,.4); color:#2A2110; }
+      .btn-row{ display:flex; gap:12px; margin-top:12px; flex-wrap:wrap; }
+      .ghost-btn{
+        flex:1 1 150px;
+        border-radius:14px;
+        border:2px solid var(--line);
+        background:#120E22;
+        color:var(--text);
+        font-weight:900;
+        font-size:17px;
+        padding:13px 10px;
+      }
+      .ghost-btn:hover, .ghost-btn:focus-visible{ border-color:var(--gold); color:var(--gold-soft); }
+      .hidden{ display:none !important; }
+
+      /* ---------- Log ---------- */
+      .log{ list-style:none; margin:0; padding:0; font-size:16.5px; font-weight:700; }
+      .log li{
+        padding:9px 12px;
+        border-radius:10px;
+        background:#120E22;
+        border:1px solid #2C2650;
+        margin-bottom:8px;
+      }
+      .log li:last-child{ margin-bottom:0; }
+      .log li.you-line{ border-left:6px solid var(--you); }
+      .log li.cpu-line{ border-left:6px solid var(--cpu); }
+      .log li.win-line{ border:2px solid var(--gold); background:#2A2110; font-weight:900; }
+      .log .empty-log{ color:var(--muted); }
+
+      footer{ text-align:center; color:var(--muted); font-weight:700; font-size:15px; margin-top:20px; }
+      footer .gold{ color:var(--gold); font-weight:900; }
+
+      @media (prefers-reduced-motion: reduce){
+        .die.rolling, .lane.pulse .track, .lane.winner .track{ animation:none; }
+        *{ transition:none !important; }
+      }
+
+      .kod-topbar{ max-width:760px; margin:0 auto; padding:14px 16px 0; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+      .kod-topbar a{ color:#FFC93C; font-weight:800; text-decoration:none; font-size:17px; }
+      .kod-topbar a:hover{ text-decoration:underline; }
+      .kod-topbar .kod-brand{ color:#CFC8E8; font-weight:700; font-size:15px; letter-spacing:.04em; }
+    </style>
+  </head>
+  <body>
+    <div class="kod-topbar"><a href="index.html">&larr; King of Dice &mdash; All Games</a><span class="kod-brand">THE KING OF DICE</span></div>
+    <div class="wrap">
+
+      <header>
+        <svg class="crown" viewBox="0 0 100 70" aria-hidden="true" focusable="false">
+          <path d="M6 62 L14 22 L34 44 L50 12 L66 44 L86 22 L94 62 Z" fill="#FFC93C" stroke="#8A6100" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="14" cy="16" r="6" fill="#FFC93C" stroke="#8A6100" stroke-width="3"/>
+          <circle cx="50" cy="8" r="6" fill="#FFC93C" stroke="#8A6100" stroke-width="3"/>
+          <circle cx="86" cy="16" r="6" fill="#FFC93C" stroke="#8A6100" stroke-width="3"/>
+          <circle cx="50" cy="46" r="6" fill="#B3122E"/>
+          <rect x="6" y="60" width="88" height="7" rx="3" fill="#E8A90C"/>
+        </svg>
+        <h1>RSR</h1>
+        <p class="tagline">Race to the Top</p>
+        <p class="subtag">6 lanes &bull; 3 dice a turn &bull; first lane to climb 6 steps wins</p>
+        <button type="button" class="sound-btn" id="soundBtn" aria-pressed="true" aria-label="Sound is on. Tap to turn sound off.">
+          <span id="soundIcon" aria-hidden="true">&#128266;</span> <span id="soundLabel">SOUND: ON</span>
+        </button>
+      </header>
+
+      <!-- HOW TO PLAY -->
+      <section class="panel" aria-labelledby="rules-h">
+        <h2 id="rules-h">How RSR Works</h2>
+        <ol class="rules">
+          <li>There are <b>6 lanes</b>, numbered <b>1 to 6</b>. Every lane is a track with <b>6 steps</b> to the top.</li>
+          <li>You pick a side: <b>lanes 1&ndash;2&ndash;3</b> or <b>lanes 4&ndash;5&ndash;6</b>. The computer takes the other three lanes.</li>
+          <li>On your turn, you roll <b>3 dice</b>. Each die names a lane &mdash; roll a <b>2</b>, lane 2 climbs one step. Roll a <b>6</b>, lane 6 climbs one step.</li>
+          <li>Then the <span class="blu"><b>computer rolls 3 dice</b></span> the same way. Every roll can move <i>any</i> lane &mdash; even the other side&rsquo;s lanes.</li>
+          <li>The <b>first lane to climb all 6 steps</b> to the top wins the game. If it&rsquo;s one of <b>your lanes, you win</b>. If it&rsquo;s one of the <span class="blu"><b>computer&rsquo;s lanes, the computer wins</b></span>.</li>
+          <li><b>Sound:</b> the dice rattle on every roll and a fanfare plays when somebody wins. Use the <b>SOUND button</b> at the top of the page to turn sound off or on.</li>
+        </ol>
+      </section>
+
+      <!-- SIDE PICKER -->
+      <section class="panel" id="pickPanel" aria-labelledby="pick-h">
+        <h2 id="pick-h">Step 1 &mdash; Pick Your Lanes</h2>
+        <div class="pick-grid">
+          <button type="button" class="pick-btn gold-side" id="pickGold" aria-label="Play lanes 1, 2 and 3 in gold. The computer gets lanes 4, 5 and 6.">
+            <span class="pick-title">LANES 1 &ndash; 2 &ndash; 3</span>
+            <span class="pick-sub">You play GOLD &bull; Computer gets 4&ndash;5&ndash;6</span>
+            <span class="lane-chips" aria-hidden="true">
+              <span class="chip you">1</span><span class="chip you">2</span><span class="chip you">3</span>
+            </span>
+          </button>
+          <button type="button" class="pick-btn gold-side" id="pickBlue" aria-label="Play lanes 4, 5 and 6 in gold. The computer gets lanes 1, 2 and 3.">
+            <span class="pick-title">LANES 4 &ndash; 5 &ndash; 6</span>
+            <span class="pick-sub">You play GOLD &bull; Computer gets 1&ndash;2&ndash;3</span>
+            <span class="lane-chips" aria-hidden="true">
+              <span class="chip you">4</span><span class="chip you">5</span><span class="chip you">6</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- GAME AREA -->
+      <div id="gameArea" class="hidden">
+
+        <section class="panel" aria-label="Who owns which lanes and the score">
+          <div class="legend">
+            <span><span class="swatch you" aria-hidden="true"></span>YOUR lanes (gold)</span>
+            <span><span class="swatch cpu" aria-hidden="true"></span>COMPUTER lanes (blue)</span>
+            <span class="score" id="scoreLine">Games won &mdash; You: 0 &bull; Computer: 0</span>
+          </div>
+        </section>
+
+        <div class="status" id="statusBanner" role="status" aria-live="polite">Pick your lanes to start.</div>
+
+        <section class="panel board-panel" aria-label="The six racing lanes">
+          <div class="finish-line">&#9733; Finish &mdash; Top of the Track &#9733;</div>
+          <div class="board" id="board"></div>
+        </section>
+
+        <section class="panel" aria-label="Dice">
+          <div class="dice-who" id="diceWho">Your dice</div>
+          <div class="dice-row" id="diceRow" aria-live="off"></div>
+          <button type="button" class="roll-btn" id="rollBtn">ROLL YOUR 3 DICE</button>
+          <div class="btn-row">
+            <button type="button" class="ghost-btn hidden" id="againBtn">PLAY AGAIN</button>
+            <button type="button" class="ghost-btn" id="changeSideBtn">CHANGE LANES</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="log-h">
+          <h2 id="log-h">Move Log</h2>
+          <ul class="log" id="logList">
+            <li class="empty-log">No rolls yet. Your rolls will show up here.</li>
+          </ul>
+        </section>
+
+      </div>
+
+      <footer>A <span class="gold">King of Dice</span> game &mdash; plays right here in your browser, no sign-in needed.</footer>
+    </div>
+
+    <!-- RSR game code: fully self-contained (rules, board, dice, Web Audio sounds)
+         in this one script block plus the styles above, so the whole game can be
+         lifted into a tab on the King of Dice website unchanged. -->
+    <script>
+      (function(){
+        "use strict";
+
+        var STEPS = 6;
+        var positions = [0,0,0,0,0,0]; // index 0 = lane 1
+        var playerLanes = null;        // e.g. [1,2,3]
+        var phase = "pick";            // pick | playing | rolling | over
+        var winsYou = 0, winsCpu = 0;
+        var gameToken = 0;             // cancels stale timers after a reset
+
+        /* ================= SOUND (Web Audio, generated in-page) ================= */
+        var soundOn = true;
+        var audioCtx = null;
+        var noiseBuffer = null;
+
+        function ensureAudio(){
+          if (!soundOn) return null;
+          try {
+            if (!audioCtx){
+              var AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return null;
+              audioCtx = new AC();
+              // Build a reusable white-noise buffer for the dice rattle.
+              var len = Math.floor(audioCtx.sampleRate * 1.2);
+              noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+              var data = noiseBuffer.getChannelData(0);
+              for (var i=0;i<len;i++) data[i] = Math.random()*2 - 1;
+            }
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            return audioCtx;
+          } catch (e) { return null; }
+        }
+
+        // Short burst of filtered noise = one dice "clack".
+        function noiseClack(when, vol, freq){
+          var src = audioCtx.createBufferSource();
+          src.buffer = noiseBuffer;
+          src.playbackRate.value = 0.8 + Math.random()*0.5;
+          var filter = audioCtx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = freq;
+          filter.Q.value = 1.1;
+          var gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(vol, when);
+          gain.gain.exponentialRampToValueAtTime(0.001, when + 0.07);
+          src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+          src.start(when, Math.random()*0.8, 0.09);
+          src.stop(when + 0.1);
+        }
+
+        // Dice rattling in a cup, then tumbling out — lasts about as long as the dice animation.
+        function playRattle(){
+          var ctx = ensureAudio();
+          if (!ctx) return;
+          var t = ctx.currentTime + 0.02;
+          // Fast rattle while the dice shake.
+          var i, when;
+          for (i=0;i<11;i++){
+            when = t + i*0.052 + Math.random()*0.02;
+            noiseClack(when, 0.16 + Math.random()*0.12, 1400 + Math.random()*1600);
+          }
+          // Dice spill out: a few slower, louder clacks.
+          for (i=0;i<4;i++){
+            when = t + 0.6 + i*0.11 + Math.random()*0.03;
+            noiseClack(when, 0.3, 900 + Math.random()*700);
+            // low table thump under each landing clack
+            var osc = ctx.createOscillator();
+            var g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(160 + Math.random()*60, when);
+            osc.frequency.exponentialRampToValueAtTime(70, when + 0.08);
+            g.gain.setValueAtTime(0.18, when);
+            g.gain.exponentialRampToValueAtTime(0.001, when + 0.09);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(when); osc.stop(when + 0.1);
+          }
+        }
+
+        // Small rising blip each time a lane climbs — pitch rises with the step.
+        function playClimbTick(step){
+          var ctx = ensureAudio();
+          if (!ctx) return;
+          var t = ctx.currentTime + 0.01;
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = 380 + step*70;
+          g.gain.setValueAtTime(0.14, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.13);
+        }
+
+        function tone(freq, start, dur, type, vol){
+          var osc = audioCtx.createOscillator();
+          var g = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.exponentialRampToValueAtTime(vol, start + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(start); osc.stop(start + dur + 0.05);
+        }
+
+        // Win fanfare for the player; a clear descending "game over" for the computer.
+        function playWinSound(playerWon){
+          var ctx = ensureAudio();
+          if (!ctx) return;
+          var t = ctx.currentTime + 0.03;
+          if (playerWon){
+            var notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50, 1318.51];
+            for (var i=0;i<notes.length;i++){
+              tone(notes[i], t + i*0.13, 0.34, "triangle", 0.24);
+              tone(notes[i]/2, t + i*0.13, 0.34, "sine", 0.12);
+            }
+            // sparkle clacks over the top, like dice celebrating
+            for (var j=0;j<6;j++) noiseClack(t + 0.15 + j*0.14, 0.1, 2600 + Math.random()*800);
+          } else {
+            var down = [392.00, 329.63, 261.63, 196.00];
+            for (var k=0;k<down.length;k++){
+              tone(down[k], t + k*0.2, 0.4, "triangle", 0.22);
+            }
+          }
+        }
+
+        var soundBtn   = document.getElementById("soundBtn");
+        var soundLabel = document.getElementById("soundLabel");
+        var soundIcon  = document.getElementById("soundIcon");
+        soundBtn.addEventListener("click", function(){
+          soundOn = !soundOn;
+          soundBtn.classList.toggle("off", !soundOn);
+          soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+          soundBtn.setAttribute("aria-label", soundOn ? "Sound is on. Tap to turn sound off." : "Sound is off. Tap to turn sound on.");
+          soundLabel.textContent = soundOn ? "SOUND: ON" : "SOUND: OFF";
+          soundIcon.innerHTML = soundOn ? "&#128266;" : "&#128263;";
+          if (soundOn){
+            // confirmation rattle so the player hears sound is back
+            playRattle();
+          }
+        });
+
+        var pickPanel   = document.getElementById("pickPanel");
+        var gameArea    = document.getElementById("gameArea");
+        var boardEl     = document.getElementById("board");
+        var statusEl    = document.getElementById("statusBanner");
+        var diceRow     = document.getElementById("diceRow");
+        var diceWho     = document.getElementById("diceWho");
+        var rollBtn     = document.getElementById("rollBtn");
+        var againBtn    = document.getElementById("againBtn");
+        var changeBtn   = document.getElementById("changeSideBtn");
+        var logList     = document.getElementById("logList");
+        var scoreLine   = document.getElementById("scoreLine");
+
+        // Pip layouts on a 3x3 grid, cells numbered 1..9 left-to-right, top-to-bottom.
+        var PIPS = {
+          1:[5],
+          2:[1,9],
+          3:[1,5,9],
+          4:[1,3,7,9],
+          5:[1,3,5,7,9],
+          6:[1,3,4,6,7,9]
+        };
+
+        function makeDie(){
+          var d = document.createElement("div");
+          d.className = "die empty";
+          d.setAttribute("aria-hidden","true");
+          for (var i=0;i<9;i++){
+            var p = document.createElement("span");
+            p.className = "pip";
+            d.appendChild(p);
+          }
+          var q = document.createElement("span");
+          q.className = "q";
+          q.textContent = "?";
+          d.appendChild(q);
+          return d;
+        }
+
+        function setDie(dieEl, value){
+          dieEl.classList.remove("empty");
+          var pips = dieEl.querySelectorAll(".pip");
+          var on = PIPS[value] || [];
+          for (var i=0;i<pips.length;i++){
+            if (on.indexOf(i+1) !== -1) pips[i].classList.add("on");
+            else pips[i].classList.remove("on");
+          }
+          dieEl.setAttribute("aria-label", "Die showing " + value);
+        }
+
+        function clearDice(label){
+          diceRow.innerHTML = "";
+          for (var i=0;i<3;i++) diceRow.appendChild(makeDie());
+          diceWho.textContent = label;
+        }
+
+        function buildBoard(){
+          boardEl.innerHTML = "";
+          for (var lane=1; lane<=6; lane++){
+            var isYou = playerLanes && playerLanes.indexOf(lane) !== -1;
+            var laneEl = document.createElement("div");
+            laneEl.className = "lane " + (isYou ? "you" : "cpu");
+            laneEl.id = "lane-" + lane;
+
+            var head = document.createElement("div");
+            head.className = "lane-head";
+            head.textContent = lane;
+            laneEl.appendChild(head);
+
+            var track = document.createElement("div");
+            track.className = "track";
+            // DOM order: top step (6) first, down to step 1 at the bottom.
+            for (var s=STEPS; s>=1; s--){
+              var step = document.createElement("div");
+              step.className = "step" + (s === STEPS ? " top-step" : "");
+              step.id = "step-" + lane + "-" + s;
+              var num = document.createElement("span");
+              num.className = "step-num";
+              num.textContent = (s === STEPS) ? "\u2605" : s;
+              step.appendChild(num);
+              track.appendChild(step);
+            }
+            laneEl.appendChild(track);
+
+            var foot = document.createElement("div");
+            foot.className = "lane-foot";
+            foot.innerHTML = (isYou ? "YOU" : "CPU") +
+              '<span class="lane-count" id="count-' + lane + '">0 / ' + STEPS + '</span>';
+            laneEl.appendChild(foot);
+
+            boardEl.appendChild(laneEl);
+          }
+        }
+
+        function renderPositions(){
+          for (var lane=1; lane<=6; lane++){
+            var pos = positions[lane-1];
+            for (var s=1; s<=STEPS; s++){
+              var stepEl = document.getElementById("step-" + lane + "-" + s);
+              if (stepEl){
+                if (pos >= s) stepEl.classList.add("filled");
+                else stepEl.classList.remove("filled");
+              }
+            }
+            var countEl = document.getElementById("count-" + lane);
+            if (countEl) countEl.textContent = pos + " / " + STEPS;
+          }
+        }
+
+        function setStatus(text, cls){
+          statusEl.textContent = text;
+          statusEl.className = "status" + (cls ? " " + cls : "");
+        }
+
+        function updateScore(){
+          scoreLine.textContent = "Games won \u2014 You: " + winsYou + " \u2022 Computer: " + winsCpu;
+        }
+
+        function addLog(text, cls){
+          var empty = logList.querySelector(".empty-log");
+          if (empty) empty.remove();
+          var li = document.createElement("li");
+          if (cls) li.className = cls;
+          li.textContent = text;
+          logList.insertBefore(li, logList.firstChild);
+          while (logList.children.length > 9){
+            logList.removeChild(logList.lastChild);
+          }
+        }
+
+        function ownerOf(lane){
+          return playerLanes.indexOf(lane) !== -1 ? "you" : "cpu";
+        }
+        function ownerName(lane){
+          return ownerOf(lane) === "you" ? "your" : "the computer's";
+        }
+
+        function wait(ms){
+          return new Promise(function(res){ setTimeout(res, ms); });
+        }
+        function randDie(){ return 1 + Math.floor(Math.random()*6); }
+
+        function pickSide(lanes){
+          ensureAudio(); // unlock audio on this tap so later rolls can play sound
+          playerLanes = lanes.slice();
+          positions = [0,0,0,0,0,0];
+          phase = "playing";
+          gameToken++;
+          pickPanel.classList.add("hidden");
+          gameArea.classList.remove("hidden");
+          againBtn.classList.add("hidden");
+          buildBoard();
+          renderPositions();
+          clearDice("Your dice \u2014 tap the big gold button");
+          logList.innerHTML = "";
+          addLog("You picked lanes " + lanes.join(", ") + ". The computer has the other three. Your roll first!", "you-line");
+          setStatus("YOUR TURN \u2014 roll your 3 dice!", "your-turn");
+          rollBtn.disabled = false;
+          rollBtn.textContent = "ROLL YOUR 3 DICE";
+          updateScore();
+          gameArea.scrollIntoView({ behavior:"smooth", block:"start" });
+        }
+
+        function resetRace(){
+          positions = [0,0,0,0,0,0];
+          phase = "playing";
+          gameToken++;
+          var lanes = boardEl.querySelectorAll(".lane");
+          for (var i=0;i<lanes.length;i++) lanes[i].classList.remove("winner");
+          renderPositions();
+          clearDice("Your dice \u2014 tap the big gold button");
+          againBtn.classList.add("hidden");
+          addLog("New race! All lanes back at the bottom. Your roll first.", "you-line");
+          setStatus("YOUR TURN \u2014 roll your 3 dice!", "your-turn");
+          rollBtn.disabled = false;
+          rollBtn.textContent = "ROLL YOUR 3 DICE";
+        }
+
+        // Applies one die: lane climbs one step. Returns the winning lane or 0.
+        function applyDie(lane){
+          if (positions[lane-1] < STEPS) positions[lane-1]++;
+          playClimbTick(positions[lane-1]);
+          renderPositions();
+          var laneEl = document.getElementById("lane-" + lane);
+          if (laneEl){
+            laneEl.classList.remove("pulse");
+            // restart the pulse animation
+            void laneEl.offsetWidth;
+            laneEl.classList.add("pulse");
+          }
+          return positions[lane-1] >= STEPS ? lane : 0;
+        }
+
+        function endGame(winningLane){
+          phase = "over";
+          var mine = ownerOf(winningLane) === "you";
+          var laneEl = document.getElementById("lane-" + winningLane);
+          if (laneEl) laneEl.classList.add("winner");
+          if (mine){
+            winsYou++;
+            setStatus("\uD83C\uDFC6 LANE " + winningLane + " MADE IT TO THE TOP \u2014 YOU WIN!", "win-you");
+            addLog("Lane " + winningLane + " reached the top \u2014 that's YOUR lane. YOU WIN!", "win-line");
+          } else {
+            winsCpu++;
+            setStatus("LANE " + winningLane + " MADE IT TO THE TOP \u2014 COMPUTER WINS", "win-cpu");
+            addLog("Lane " + winningLane + " reached the top \u2014 that's the computer's lane. Computer wins.", "win-line");
+          }
+          updateScore();
+          playWinSound(mine);
+          rollBtn.disabled = true;
+          rollBtn.textContent = "GAME OVER";
+          againBtn.classList.remove("hidden");
+          againBtn.focus();
+        }
+
+        // One full turn of 3 dice for "you" or "cpu". Resolves true if the game ended.
+        function takeTurn(who, token){
+          var isYou = who === "you";
+          var dice = [randDie(), randDie(), randDie()];
+          playRattle();
+          diceWho.textContent = isYou ? "Your dice" : "Computer's dice";
+
+          var diceEls = diceRow.querySelectorAll(".die");
+          var spin = setInterval(function(){
+            for (var i=0;i<diceEls.length;i++) setDie(diceEls[i], randDie());
+          }, 90);
+          for (var j=0;j<diceEls.length;j++) diceEls[j].classList.add("rolling");
+
+          return wait(650).then(function(){
+            if (token !== gameToken) return true;
+            clearInterval(spin);
+            for (var i=0;i<diceEls.length;i++){
+              diceEls[i].classList.remove("rolling");
+              setDie(diceEls[i], dice[i]);
+            }
+            addLog(
+              (isYou ? "You rolled " : "Computer rolled ") + dice.join(", ") + ".",
+              isYou ? "you-line" : "cpu-line"
+            );
+            // Apply the dice one at a time so the climb is easy to follow.
+            var chain = Promise.resolve(0);
+            dice.forEach(function(d){
+              chain = chain.then(function(alreadyWon){
+                if (alreadyWon || token !== gameToken) return alreadyWon;
+                var w = applyDie(d);
+                addLog(
+                  "Lane " + d + " climbs to step " + positions[d-1] + " of " + STEPS +
+                  " (" + ownerName(d) + " lane).",
+                  ownerOf(d) === "you" ? "you-line" : "cpu-line"
+                );
+                if (w) return w;
+                return wait(520).then(function(){ return 0; });
+              });
+            });
+            return chain.then(function(w){
+              if (token !== gameToken) return true;
+              if (w){ endGame(w); return true; }
+              return false;
+            });
+          });
+        }
+
+        rollBtn.addEventListener("click", function(){
+          if (phase !== "playing") return;
+          phase = "rolling";
+          var token = gameToken;
+          rollBtn.disabled = true;
+          rollBtn.textContent = "ROLLING\u2026";
+          setStatus("You roll\u2026", "your-turn");
+
+          takeTurn("you", token).then(function(ended){
+            if (ended || token !== gameToken) return;
+            setStatus("Computer's turn\u2026", "cpu-turn");
+            rollBtn.textContent = "COMPUTER ROLLING\u2026";
+            return wait(750).then(function(){
+              if (token !== gameToken) return true;
+              return takeTurn("cpu", token);
+            }).then(function(ended2){
+              if (ended2 || token !== gameToken) return;
+              phase = "playing";
+              setStatus("YOUR TURN \u2014 roll your 3 dice!", "your-turn");
+              rollBtn.disabled = false;
+              rollBtn.textContent = "ROLL YOUR 3 DICE";
+            });
+          });
+        });
+
+        document.getElementById("pickGold").addEventListener("click", function(){ pickSide([1,2,3]); });
+        document.getElementById("pickBlue").addEventListener("click", function(){ pickSide([4,5,6]); });
+        againBtn.addEventListener("click", resetRace);
+        changeBtn.addEventListener("click", function(){
+          gameToken++;
+          phase = "pick";
+          gameArea.classList.add("hidden");
+          pickPanel.classList.remove("hidden");
+          pickPanel.scrollIntoView({ behavior:"smooth", block:"start" });
+        });
+
+        clearDice("Your dice");
+      })();
+    </script>
+<script data-goatcounter="https://thekingofdice.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </body>
+</html>
