@@ -327,8 +327,8 @@
         <ol class="rules">
           <li>There are <b>6 lanes</b>, numbered <b>1 to 6</b>. Every lane is a track with <b>6 steps</b> to the top.</li>
           <li>You pick a side: <b>lanes 1&ndash;2&ndash;3</b> or <b>lanes 4&ndash;5&ndash;6</b>. The computer takes the other three lanes.</li>
-          <li>On your turn, you roll <b>3 dice</b>. Each die names a lane &mdash; roll a <b>2</b>, lane 2 climbs one step. Roll a <b>6</b>, lane 6 climbs one step.</li>
-          <li>Then the <span class="blu"><b>computer rolls 3 dice</b></span> the same way. Every roll can move <i>any</i> lane &mdash; even the other side&rsquo;s lanes.</li>
+          <li>On your turn, you roll <b>3 dice &mdash; one at a time</b>. Tap <b>ROLL</b>, watch the die land, and it <b>stays on screen</b> in its slot. Tap again for die 2, then again for die 3, so you can see all three rolls. Each die names a lane &mdash; roll a <b>2</b>, lane 2 climbs one step. Roll a <b>6</b>, lane 6 climbs one step.</li>
+          <li>Then the <span class="blu"><b>computer rolls its 3 dice one at a time</b></span> the same way, and each one stays on screen too, so you can check every roll. Every roll can move <i>any</i> lane &mdash; even the other side&rsquo;s lanes.</li>
           <li>The <b>first lane to climb all 6 steps</b> to the top wins the game. If it&rsquo;s one of <b>your lanes, you win</b>. If it&rsquo;s one of the <span class="blu"><b>computer&rsquo;s lanes, the computer wins</b></span>.</li>
           <li><b>Sound:</b> the dice rattle on every roll and a fanfare plays when somebody wins. Use the <b>SOUND button</b> at the top of the page to turn sound off or on.</li>
         </ol>
@@ -376,7 +376,7 @@
         <section class="panel" aria-label="Dice">
           <div class="dice-who" id="diceWho">Your dice</div>
           <div class="dice-row" id="diceRow" aria-live="off"></div>
-          <button type="button" class="roll-btn" id="rollBtn">ROLL YOUR 3 DICE</button>
+          <button type="button" class="roll-btn" id="rollBtn">ROLL DIE 1 OF 3</button>
           <div class="btn-row">
             <button type="button" class="ghost-btn hidden" id="againBtn">PLAY AGAIN</button>
             <button type="button" class="ghost-btn" id="changeSideBtn">CHANGE LANES</button>
@@ -408,6 +408,7 @@
         var phase = "pick";            // pick | playing | rolling | over
         var winsYou = 0, winsCpu = 0;
         var gameToken = 0;             // cancels stale timers after a reset
+        var turnCount = 0;             // dice rolled so far in the current turn (0..3)
 
         /* ================= SOUND (Web Audio, generated in-page) ================= */
         var soundOn = true;
@@ -475,6 +476,29 @@
             osc.connect(g); g.connect(ctx.destination);
             osc.start(when); osc.stop(when + 0.1);
           }
+        }
+
+        // One single die: a short shake, then one clear landing clack.
+        function playSingleRattle(){
+          var ctx = ensureAudio();
+          if (!ctx) return;
+          var t = ctx.currentTime + 0.02;
+          var i, when;
+          for (i=0;i<6;i++){
+            when = t + i*0.055 + Math.random()*0.02;
+            noiseClack(when, 0.14 + Math.random()*0.1, 1400 + Math.random()*1600);
+          }
+          when = t + 0.42;
+          noiseClack(when, 0.32, 900 + Math.random()*700);
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(160 + Math.random()*60, when);
+          osc.frequency.exponentialRampToValueAtTime(70, when + 0.08);
+          g.gain.setValueAtTime(0.18, when);
+          g.gain.exponentialRampToValueAtTime(0.001, when + 0.09);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(when); osc.stop(when + 0.1);
         }
 
         // Small rising blip each time a lane climbs — pitch rises with the step.
@@ -687,18 +711,19 @@
           playerLanes = lanes.slice();
           positions = [0,0,0,0,0,0];
           phase = "playing";
+          turnCount = 0;
           gameToken++;
           pickPanel.classList.add("hidden");
           gameArea.classList.remove("hidden");
           againBtn.classList.add("hidden");
           buildBoard();
           renderPositions();
-          clearDice("Your dice \u2014 tap the big gold button");
+          clearDice("Your dice \u2014 one die at a time");
           logList.innerHTML = "";
-          addLog("You picked lanes " + lanes.join(", ") + ". The computer has the other three. Your roll first!", "you-line");
-          setStatus("YOUR TURN \u2014 roll your 3 dice!", "your-turn");
+          addLog("You picked lanes " + lanes.join(", ") + ". The computer has the other three. Your roll first \u2014 one die at a time!", "you-line");
+          setStatus("YOUR TURN \u2014 roll die 1 of 3!", "your-turn");
           rollBtn.disabled = false;
-          rollBtn.textContent = "ROLL YOUR 3 DICE";
+          rollBtn.textContent = "ROLL DIE 1 OF 3";
           updateScore();
           gameArea.scrollIntoView({ behavior:"smooth", block:"start" });
         }
@@ -706,16 +731,17 @@
         function resetRace(){
           positions = [0,0,0,0,0,0];
           phase = "playing";
+          turnCount = 0;
           gameToken++;
           var lanes = boardEl.querySelectorAll(".lane");
           for (var i=0;i<lanes.length;i++) lanes[i].classList.remove("winner");
           renderPositions();
-          clearDice("Your dice \u2014 tap the big gold button");
+          clearDice("Your dice \u2014 one die at a time");
           againBtn.classList.add("hidden");
-          addLog("New race! All lanes back at the bottom. Your roll first.", "you-line");
-          setStatus("YOUR TURN \u2014 roll your 3 dice!", "your-turn");
+          addLog("New race! All lanes back at the bottom. Your roll first \u2014 one die at a time.", "you-line");
+          setStatus("YOUR TURN \u2014 roll die 1 of 3!", "your-turn");
           rollBtn.disabled = false;
-          rollBtn.textContent = "ROLL YOUR 3 DICE";
+          rollBtn.textContent = "ROLL DIE 1 OF 3";
         }
 
         // Applies one die: lane climbs one step. Returns the winning lane or 0.
@@ -755,50 +781,77 @@
           againBtn.focus();
         }
 
-        // One full turn of 3 dice for "you" or "cpu". Resolves true if the game ended.
-        function takeTurn(who, token){
+        // Roll ONE die into the next empty slot. The die that lands stays on
+        // screen, so all three rolls of a turn stay visible together.
+        // Resolves with the winning lane, or 0 if the game goes on.
+        function rollOneDie(who, token){
           var isYou = who === "you";
-          var dice = [randDie(), randDie(), randDie()];
-          playRattle();
+          var slot = turnCount;
+          var value = randDie();
+          playSingleRattle();
           diceWho.textContent = isYou ? "Your dice" : "Computer's dice";
 
           var diceEls = diceRow.querySelectorAll(".die");
-          var spin = setInterval(function(){
-            for (var i=0;i<diceEls.length;i++) setDie(diceEls[i], randDie());
-          }, 90);
-          for (var j=0;j<diceEls.length;j++) diceEls[j].classList.add("rolling");
+          var dieEl = diceEls[slot];
+          if (!dieEl) return Promise.resolve(0);
+          dieEl.classList.add("rolling");
+          var spin = setInterval(function(){ setDie(dieEl, randDie()); }, 90);
 
-          return wait(650).then(function(){
-            if (token !== gameToken) return true;
+          return wait(600).then(function(){
+            if (token !== gameToken) { clearInterval(spin); return 0; }
             clearInterval(spin);
-            for (var i=0;i<diceEls.length;i++){
-              diceEls[i].classList.remove("rolling");
-              setDie(diceEls[i], dice[i]);
-            }
+            dieEl.classList.remove("rolling");
+            setDie(dieEl, value);
             addLog(
-              (isYou ? "You rolled " : "Computer rolled ") + dice.join(", ") + ".",
+              (isYou ? "You" : "Computer") + " rolled die " + (slot + 1) + " of 3: a " + value + ".",
               isYou ? "you-line" : "cpu-line"
             );
-            // Apply the dice one at a time so the climb is easy to follow.
-            var chain = Promise.resolve(0);
-            dice.forEach(function(d){
-              chain = chain.then(function(alreadyWon){
-                if (alreadyWon || token !== gameToken) return alreadyWon;
-                var w = applyDie(d);
-                addLog(
-                  "Lane " + d + " climbs to step " + positions[d-1] + " of " + STEPS +
-                  " (" + ownerName(d) + " lane).",
-                  ownerOf(d) === "you" ? "you-line" : "cpu-line"
-                );
-                if (w) return w;
-                return wait(520).then(function(){ return 0; });
+            var w = applyDie(value);
+            addLog(
+              "Lane " + value + " climbs to step " + positions[value-1] + " of " + STEPS +
+              " (" + ownerName(value) + " lane).",
+              ownerOf(value) === "you" ? "you-line" : "cpu-line"
+            );
+            turnCount++;
+            if (w){ endGame(w); return w; }
+            return 0;
+          });
+        }
+
+        // The computer's turn: its 3 dice roll one at a time, with a pause
+        // between each, and all three stay on screen before the turn passes back.
+        function runCpuTurn(token){
+          turnCount = 0;
+          setStatus("Computer's turn \u2014 one die at a time\u2026", "cpu-turn");
+          rollBtn.disabled = true;
+          rollBtn.textContent = "COMPUTER ROLLING\u2026";
+          // Leave the player's 3 dice up a moment so they can be checked,
+          // then clear the slots for the computer's dice.
+          return wait(1200).then(function(){
+            if (token !== gameToken) return;
+            clearDice("Computer's dice \u2014 watch each roll");
+            function cpuStep(){
+              if (token !== gameToken || phase === "over") return Promise.resolve();
+              return wait(700).then(function(){
+                if (token !== gameToken || phase === "over") return;
+                return rollOneDie("cpu", token);
+              }).then(function(w){
+                if (w || token !== gameToken || phase === "over") return;
+                if (turnCount < 3) return cpuStep();
+                // All 3 computer dice are on screen \u2014 hold them there so
+                // the player can see exactly what was rolled, then hand back.
+                return wait(1400).then(function(){
+                  if (token !== gameToken || phase === "over") return;
+                  turnCount = 0;
+                  phase = "playing";
+                  clearDice("Your dice \u2014 one die at a time");
+                  setStatus("YOUR TURN \u2014 roll die 1 of 3!", "your-turn");
+                  rollBtn.disabled = false;
+                  rollBtn.textContent = "ROLL DIE 1 OF 3";
+                });
               });
-            });
-            return chain.then(function(w){
-              if (token !== gameToken) return true;
-              if (w){ endGame(w); return true; }
-              return false;
-            });
+            }
+            return cpuStep();
           });
         }
 
@@ -806,24 +859,28 @@
           if (phase !== "playing") return;
           phase = "rolling";
           var token = gameToken;
+          var slot = turnCount;
           rollBtn.disabled = true;
-          rollBtn.textContent = "ROLLING\u2026";
-          setStatus("You roll\u2026", "your-turn");
+          rollBtn.textContent = "ROLLING DIE " + (slot + 1) + "\u2026";
+          setStatus("You roll die " + (slot + 1) + " of 3\u2026", "your-turn");
 
-          takeTurn("you", token).then(function(ended){
-            if (ended || token !== gameToken) return;
-            setStatus("Computer's turn\u2026", "cpu-turn");
-            rollBtn.textContent = "COMPUTER ROLLING\u2026";
-            return wait(750).then(function(){
-              if (token !== gameToken) return true;
-              return takeTurn("cpu", token);
-            }).then(function(ended2){
-              if (ended2 || token !== gameToken) return;
+          rollOneDie("you", token).then(function(w){
+            if (w || token !== gameToken || phase === "over") return;
+            if (turnCount < 3){
               phase = "playing";
-              setStatus("YOUR TURN \u2014 roll your 3 dice!", "your-turn");
+              setStatus(
+                "That's die " + turnCount + " of 3 \u2014 it stays on screen. Roll die " + (turnCount + 1) + " of 3!",
+                "your-turn"
+              );
               rollBtn.disabled = false;
-              rollBtn.textContent = "ROLL YOUR 3 DICE";
-            });
+              rollBtn.textContent = "ROLL DIE " + (turnCount + 1) + " OF 3";
+              rollBtn.focus();
+            } else {
+              // Player's 3 dice are all on screen. Pause so they can be
+              // checked, then the computer takes its turn.
+              setStatus("That's your 3 dice \u2014 all on screen. Computer's turn\u2026", "cpu-turn");
+              runCpuTurn(token);
+            }
           });
         });
 
@@ -832,6 +889,7 @@
         againBtn.addEventListener("click", resetRace);
         changeBtn.addEventListener("click", function(){
           gameToken++;
+          turnCount = 0;
           phase = "pick";
           gameArea.classList.add("hidden");
           pickPanel.classList.remove("hidden");
