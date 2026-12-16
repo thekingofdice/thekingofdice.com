@@ -1827,7 +1827,7 @@
   <section id="if-you-know" aria-labelledby="ik-h">
     <h2 id="ik-h">If You Know <span class="accent-violet">U Go</span></h2>
     <div class="rule"></div>
-    <p class="section-sub"><strong>How to play:</strong> Chuck's guessing game. A roll-off decides who goes first. On your turn, <strong>call it BEFORE you roll</strong> — will your die land <strong>ODD</strong> or <strong>EVEN</strong>? Roll one die, and <strong>if you called it right, you move up one rung</strong>. Wrong call, no move. Climb <strong>4 rungs</strong> and one more right call puts you on the <strong>checkerboard top</strong> — first one to the top wins. If you know, you go!</p>
+    <p class="section-sub"><strong>How to play:</strong> Chuck's guessing game. A roll-off decides who goes first. On your turn, <strong>call it BEFORE you roll</strong> — will your die land <strong>HIGH (4, 5, 6)</strong> or <strong>LOW (1, 2, 3)</strong>? Roll one die, and <strong>if you called it right, you move up one rung</strong>. Wrong call, no move. Climb <strong>4 rungs</strong> and one more right call puts you on the <strong>checkerboard top</strong> — first one to the top wins. If you know, you go!</p>
 
     <div class="ik-game">
       <div class="ik-confetti" id="ik-confetti" aria-hidden="true"></div>
@@ -1875,8 +1875,8 @@
 
       <div class="ik-callrow" id="ik-callrow">
         <span class="ik-call-label" id="ik-call-label">Call it first:</span>
-        <button type="button" class="ik-call-btn" id="ik-call-odd" aria-pressed="false" disabled>ODD</button>
-        <button type="button" class="ik-call-btn" id="ik-call-even" aria-pressed="false" disabled>EVEN</button>
+        <button type="button" class="ik-call-btn" id="ik-call-odd" aria-pressed="false" disabled>HIGH</button>
+        <button type="button" class="ik-call-btn" id="ik-call-even" aria-pressed="false" disabled>LOW</button>
       </div>
 
       <div class="ik-controls">
@@ -4803,14 +4803,15 @@
     if (!sectionEl || !ladderEl || !dieEl || !rollBtn || !rolloffBtn || !turnEl || !msgEl || !resultEl || !scoreEl || !newBtn) return;
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* Pure core: call odd/even BEFORE the roll; a right call climbs one rung.
+    /* Pure core: call high/low BEFORE the roll; a right call climbs one rung.
        Levels: 0 = START, 1-4 = the rungs, 5 = the TOP (winner). */
     function ikResolve(level, call, roll){
-      var rolled = (roll % 2 === 1) ? 'odd' : 'even';
+      var rolled = (roll >= 4) ? 'high' : 'low';
       var correct = (rolled === call);
       var nl = correct ? Math.min(level + 1, 5) : level;
       return { rolled: rolled, correct: correct, newLevel: nl, win: nl >= 5 };
     }
+    function ikCallName(c){ return c === 'high' ? 'HIGH (4-5-6)' : 'LOW (1-2-3)'; }
     var LEVEL_NAMES = { 0: 'START', 1: 'RUNG 1', 2: 'RUNG 2', 3: 'RUNG 3', 4: 'RUNG 4', 5: 'THE TOP' };
 
     /* ----- Build the ladder: TOP (checkerboard) down to START ----- */
@@ -5068,7 +5069,7 @@
       call = null;
       setCallUI(true);
       callLabelEl.textContent = 'Call it first:';
-      turnEl.textContent = 'Your turn — call ODD or EVEN, then roll!';
+      turnEl.textContent = 'Your turn — call HIGH (4-5-6) or LOW (1-2-3), then roll!';
       rollBtn.disabled = true;
     }
     function cpuTurn(){
@@ -5078,11 +5079,11 @@
       callLabelEl.textContent = 'Computer is calling…';
       turnEl.textContent = 'The computer\u2019s turn…';
       rollBtn.disabled = true;
-      var cpuCall = Math.random() < 0.5 ? 'odd' : 'even';
+      var cpuCall = Math.random() < 0.5 ? 'high' : 'low';
       setTimeout(function(){
         if (phase !== 'play') return;
-        callLabelEl.textContent = 'Computer called: ' + cpuCall.toUpperCase();
-        msgEl.textContent = 'The computer calls ' + cpuCall.toUpperCase() + ' — rolling…';
+        callLabelEl.textContent = 'Computer called: ' + ikCallName(cpuCall);
+        msgEl.textContent = 'The computer calls ' + ikCallName(cpuCall) + ' — rolling…';
         sndBlip();
         setTimeout(function(){ doRoll('cpu', cpuCall); }, reduced ? 120 : 650);
       }, reduced ? 150 : 950);
@@ -5090,14 +5091,14 @@
     function pickCall(side){
       if (busy || phase !== 'play' || turn !== 'you') return;
       call = side;
-      callOddBtn.setAttribute('aria-pressed', side === 'odd' ? 'true' : 'false');
-      callEvenBtn.setAttribute('aria-pressed', side === 'even' ? 'true' : 'false');
-      callLabelEl.textContent = 'Your call: ' + side.toUpperCase() + ' — now roll!';
+      callOddBtn.setAttribute('aria-pressed', side === 'high' ? 'true' : 'false');
+      callEvenBtn.setAttribute('aria-pressed', side === 'low' ? 'true' : 'false');
+      callLabelEl.textContent = 'Your call: ' + ikCallName(side) + ' — now roll!';
       sndBlip();
       rollBtn.disabled = false;
     }
-    callOddBtn.addEventListener('click', function(){ pickCall('odd'); });
-    callEvenBtn.addEventListener('click', function(){ pickCall('even'); });
+    callOddBtn.addEventListener('click', function(){ pickCall('high'); });
+    callEvenBtn.addEventListener('click', function(){ pickCall('low'); });
 
     function doRoll(who, theCall){
       if (busy || phase !== 'play') return;
@@ -5113,11 +5114,11 @@
           render(who);
           lightCell(who, res.newLevel);
           sndStepUp();
-          msgEl.textContent = whoName + ' called ' + theCall.toUpperCase() + ' and rolled ' + roll + ' — ' +
+          msgEl.textContent = whoName + ' called ' + ikCallName(theCall) + ' and rolled ' + roll + ' — ' +
             (who === 'you' ? 'YOU KNOW, YOU GO!' : 'it knows, it goes!') + ' Up to ' + LEVEL_NAMES[res.newLevel] + '!';
         } else {
           sndWrong();
-          msgEl.textContent = whoName + ' called ' + theCall.toUpperCase() + ' but rolled ' + roll + ' — no move.';
+          msgEl.textContent = whoName + ' called ' + ikCallName(theCall) + ' but rolled ' + roll + ' — no move.';
         }
         if (res.win) {
           setTimeout(function(){ celebrate(who); }, reduced ? 120 : 800);
@@ -6578,7 +6579,7 @@
 </script>
 </script>
 
-<script> (function () {   var GAMES = [     { id: 'game', slug: 'take-it-or-leave-it', name: 'Take It or Leave It', text: 'Play Take It or Leave It FREE at King of Dice \u2014 pick a case, roll the dice, take the deal or leave it!' },     { id: 'chuck-tac-toe', slug: 'chuck-tac-toe', name: 'Chuck-Tac-Toe', text: 'Play Chuck-Tac-Toe FREE at King of Dice \u2014 roll the dice, claim your space, 3 in a row or first to 5 wins!' },     { id: 'whats-next', slug: 'whats-next', name: 'What\u2019s Next', text: 'Play WHAT\u2019S NEXT FREE at King of Dice \u2014 the higher-or-lower card game. What\u2019s next?' },     { id: 'hit-4', slug: 'hit-4', name: 'Hit 4', text: 'Play Hit 4 FREE at King of Dice \u2014 four squares in a row beats the computer!' },     { id: 'add-em-up', slug: 'add-em-up', name: 'Add Em Up', text: 'Play Add Em Up FREE at King of Dice \u2014 roll the die and race around the board to the finish!' },     { id: 'pick-a-side', slug: 'pick-a-side', name: 'Pick a Side', text: 'Play Pick a Side FREE at King of Dice \u2014 odd or even, first side to 5 wins!' },     { id: 'if-you-know', slug: 'if-you-know', name: 'If You Know U Go', text: 'Play If You Know U Go FREE at King of Dice \u2014 call odd or even and climb to the top!' },     { id: 'chuck-the-ball', slug: 'chuck-the-ball', name: 'Chuck the BALL!', text: 'Play Chuck the BALL! FREE at King of Dice \u2014 dice bowling. Roll for a strike!' }   ];   function shareUrl(id) { return 'https://thekingofdice.com/#' + id; }   function doShare(game, noteEl, fallbackEl) {     var url = shareUrl(game.id);     var data = { title: 'King of Dice \u2014 ' + game.name, text: game.text, url: url };     if (navigator.share) {       navigator.share(data).catch(function () {});       return;     }     if (fallbackEl) fallbackEl.classList.add('open');     if (noteEl) noteEl.textContent = 'Pick how you want to share:';   }   function buildBar(game) {     var wrap = document.createElement('div');     wrap.className = 'kod-share';     var btn = document.createElement('button');     btn.type = 'button';     btn.className = 'kod-share-btn';     btn.textContent = '\uD83D\uDCE4 Share ' + game.name;     btn.setAttribute('data-goatcounter-click', 'share-' + game.slug);     btn.setAttribute('data-goatcounter-title', 'Share ' + game.name);     var fb = document.createElement('div');     fb.className = 'kod-share-fallback';     var url = shareUrl(game.id);     var enc = encodeURIComponent(url);     var txt = encodeURIComponent(game.text);     fb.innerHTML =       '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + enc + '">Facebook</a>' +       '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + txt + '&url=' + enc + '">X</a>' +       '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + txt + '%20' + enc + '">WhatsApp</a>' +       '<a href="sms:?&body=' + txt + '%20' + enc + '">Text it</a>';     var copyBtn = document.createElement('button');     copyBtn.type = 'button';     copyBtn.textContent = 'Copy Link';     var note = document.createElement('div');     note.className = 'kod-share-note';     copyBtn.addEventListener('click', function () {       function done() { note.textContent = 'Link copied \u2014 paste it anywhere to share!'; }       if (navigator.clipboard && navigator.clipboard.writeText) {         navigator.clipboard.writeText(url).then(done, function () { note.textContent = url; });       } else { note.textContent = url; }     });     fb.appendChild(copyBtn);     btn.addEventListener('click', function () { doShare(game, note, fb); });     wrap.appendChild(btn);     wrap.appendChild(fb);     wrap.appendChild(note);     return wrap;   }   function init() {     for (var i = 0; i < GAMES.length; i++) {       var sec = document.getElementById(GAMES[i].id);       if (sec) sec.appendChild(buildBar(GAMES[i]));     }   }   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);   else init(); })(); </script> <script data-goatcounter="https://thekingofdice.goatcounter.com/count"
+<script> (function () {   var GAMES = [     { id: 'game', slug: 'take-it-or-leave-it', name: 'Take It or Leave It', text: 'Play Take It or Leave It FREE at King of Dice \u2014 pick a case, roll the dice, take the deal or leave it!' },     { id: 'chuck-tac-toe', slug: 'chuck-tac-toe', name: 'Chuck-Tac-Toe', text: 'Play Chuck-Tac-Toe FREE at King of Dice \u2014 roll the dice, claim your space, 3 in a row or first to 5 wins!' },     { id: 'whats-next', slug: 'whats-next', name: 'What\u2019s Next', text: 'Play WHAT\u2019S NEXT FREE at King of Dice \u2014 the higher-or-lower card game. What\u2019s next?' },     { id: 'hit-4', slug: 'hit-4', name: 'Hit 4', text: 'Play Hit 4 FREE at King of Dice \u2014 four squares in a row beats the computer!' },     { id: 'add-em-up', slug: 'add-em-up', name: 'Add Em Up', text: 'Play Add Em Up FREE at King of Dice \u2014 roll the die and race around the board to the finish!' },     { id: 'pick-a-side', slug: 'pick-a-side', name: 'Pick a Side', text: 'Play Pick a Side FREE at King of Dice \u2014 odd or even, first side to 5 wins!' },     { id: 'if-you-know', slug: 'if-you-know', name: 'If You Know U Go', text: 'Play If You Know U Go FREE at King of Dice \u2014 call high or low and climb to the top!' },     { id: 'chuck-the-ball', slug: 'chuck-the-ball', name: 'Chuck the BALL!', text: 'Play Chuck the BALL! FREE at King of Dice \u2014 dice bowling. Roll for a strike!' }   ];   function shareUrl(id) { return 'https://thekingofdice.com/#' + id; }   function doShare(game, noteEl, fallbackEl) {     var url = shareUrl(game.id);     var data = { title: 'King of Dice \u2014 ' + game.name, text: game.text, url: url };     if (navigator.share) {       navigator.share(data).catch(function () {});       return;     }     if (fallbackEl) fallbackEl.classList.add('open');     if (noteEl) noteEl.textContent = 'Pick how you want to share:';   }   function buildBar(game) {     var wrap = document.createElement('div');     wrap.className = 'kod-share';     var btn = document.createElement('button');     btn.type = 'button';     btn.className = 'kod-share-btn';     btn.textContent = '\uD83D\uDCE4 Share ' + game.name;     btn.setAttribute('data-goatcounter-click', 'share-' + game.slug);     btn.setAttribute('data-goatcounter-title', 'Share ' + game.name);     var fb = document.createElement('div');     fb.className = 'kod-share-fallback';     var url = shareUrl(game.id);     var enc = encodeURIComponent(url);     var txt = encodeURIComponent(game.text);     fb.innerHTML =       '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + enc + '">Facebook</a>' +       '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + txt + '&url=' + enc + '">X</a>' +       '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + txt + '%20' + enc + '">WhatsApp</a>' +       '<a href="sms:?&body=' + txt + '%20' + enc + '">Text it</a>';     var copyBtn = document.createElement('button');     copyBtn.type = 'button';     copyBtn.textContent = 'Copy Link';     var note = document.createElement('div');     note.className = 'kod-share-note';     copyBtn.addEventListener('click', function () {       function done() { note.textContent = 'Link copied \u2014 paste it anywhere to share!'; }       if (navigator.clipboard && navigator.clipboard.writeText) {         navigator.clipboard.writeText(url).then(done, function () { note.textContent = url; });       } else { note.textContent = url; }     });     fb.appendChild(copyBtn);     btn.addEventListener('click', function () { doShare(game, note, fb); });     wrap.appendChild(btn);     wrap.appendChild(fb);     wrap.appendChild(note);     return wrap;   }   function init() {     for (var i = 0; i < GAMES.length; i++) {       var sec = document.getElementById(GAMES[i].id);       if (sec) sec.appendChild(buildBar(GAMES[i]));     }   }   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);   else init(); })(); </script> <script data-goatcounter="https://thekingofdice.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

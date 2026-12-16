@@ -1893,7 +1893,7 @@
   <section id="if-you-know" aria-labelledby="ik-h">
     <h2 id="ik-h">If You Know <span class="accent-violet">U Go</span></h2>
     <div class="rule"></div>
-    <p class="section-sub"><strong>Paano laruin:</strong> Ang hulang laro ni Chuck. Ang roll-off ang magdedesisyon kung sino ang mauuna. Sa turn mo, <strong>hulaan ito BAGO ka mag-roll</strong> — mapupunta ba ang die mo sa <strong>ODD</strong> o <strong>EVEN</strong>? Mag-roll ng isang die, at <strong>kung tama ang hula mo, aakyat ka ng isang baitang</strong>. Maling hula, walang galaw. Umakyat ng <strong>4 na baitang</strong> at isang tamang hula pa ang maglalagay sa iyo sa <strong>checkerboard na tuktok</strong> — ang unang makarating sa tuktok ang mananalo. If you know, you go!</p>
+    <p class="section-sub"><strong>Paano laruin:</strong> Ang hulang laro ni Chuck. Ang roll-off ang magdedesisyon kung sino ang mauuna. Sa turn mo, <strong>hulaan ito BAGO ka mag-roll</strong> — mapupunta ba ang die mo sa <strong>HIGH (4, 5, 6)</strong> o <strong>LOW (1, 2, 3)</strong>? Mag-roll ng isang die, at <strong>kung tama ang hula mo, aakyat ka ng isang baitang</strong>. Maling hula, walang galaw. Umakyat ng <strong>4 na baitang</strong> at isang tamang hula pa ang maglalagay sa iyo sa <strong>checkerboard na tuktok</strong> — ang unang makarating sa tuktok ang mananalo. If you know, you go!</p>
 
     <div class="ik-game">
       <div class="ik-confetti" id="ik-confetti" aria-hidden="true"></div>
@@ -1941,8 +1941,8 @@
 
       <div class="ik-callrow" id="ik-callrow">
         <span class="ik-call-label" id="ik-call-label">Hulaan muna:</span>
-        <button type="button" class="ik-call-btn" id="ik-call-odd" aria-pressed="false" disabled>ODD</button>
-        <button type="button" class="ik-call-btn" id="ik-call-even" aria-pressed="false" disabled>EVEN</button>
+        <button type="button" class="ik-call-btn" id="ik-call-odd" aria-pressed="false" disabled>HIGH</button>
+        <button type="button" class="ik-call-btn" id="ik-call-even" aria-pressed="false" disabled>LOW</button>
       </div>
 
       <div class="ik-controls">
@@ -5125,14 +5125,15 @@
     if (!sectionEl || !ladderEl || !dieEl || !rollBtn || !rolloffBtn || !turnEl || !msgEl || !resultEl || !scoreEl || !newBtn) return;
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* Pure core: call odd/even BEFORE the roll; a right call climbs one rung.
+    /* Pure core: call high/low BEFORE the roll; a right call climbs one rung.
        Levels: 0 = START, 1-4 = the rungs, 5 = the TOP (winner). */
     function ikResolve(level, call, roll){
-      var rolled = (roll % 2 === 1) ? 'odd' : 'even';
+      var rolled = (roll >= 4) ? 'high' : 'low';
       var correct = (rolled === call);
       var nl = correct ? Math.min(level + 1, 5) : level;
       return { rolled: rolled, correct: correct, newLevel: nl, win: nl >= 5 };
     }
+    function ikCallName(c){ return c === 'high' ? 'HIGH (4-5-6)' : 'LOW (1-2-3)'; }
     var LEVEL_NAMES = { 0: 'START', 1: 'RUNG 1', 2: 'RUNG 2', 3: 'RUNG 3', 4: 'RUNG 4', 5: 'THE TOP' };
 
     /* ----- Build the ladder: TOP (checkerboard) down to START ----- */
@@ -5390,7 +5391,7 @@
       call = null;
       setCallUI(true);
       callLabelEl.textContent = 'Call it first:';
-      turnEl.textContent = 'Your turn — call ODD or EVEN, then roll!';
+      turnEl.textContent = 'Your turn — call HIGH (4-5-6) or LOW (1-2-3), then roll!';
       rollBtn.disabled = true;
     }
     function cpuTurn(){
@@ -5400,11 +5401,11 @@
       callLabelEl.textContent = 'Computer is calling…';
       turnEl.textContent = 'The computer\u2019s turn…';
       rollBtn.disabled = true;
-      var cpuCall = Math.random() < 0.5 ? 'odd' : 'even';
+      var cpuCall = Math.random() < 0.5 ? 'high' : 'low';
       setTimeout(function(){
         if (phase !== 'play') return;
-        callLabelEl.textContent = 'Computer called: ' + cpuCall.toUpperCase();
-        msgEl.textContent = 'The computer calls ' + cpuCall.toUpperCase() + ' — rolling…';
+        callLabelEl.textContent = 'Computer called: ' + ikCallName(cpuCall);
+        msgEl.textContent = 'The computer calls ' + ikCallName(cpuCall) + ' — rolling…';
         sndBlip();
         setTimeout(function(){ doRoll('cpu', cpuCall); }, reduced ? 120 : 650);
       }, reduced ? 150 : 950);
@@ -5412,14 +5413,14 @@
     function pickCall(side){
       if (busy || phase !== 'play' || turn !== 'you') return;
       call = side;
-      callOddBtn.setAttribute('aria-pressed', side === 'odd' ? 'true' : 'false');
-      callEvenBtn.setAttribute('aria-pressed', side === 'even' ? 'true' : 'false');
-      callLabelEl.textContent = 'Your call: ' + side.toUpperCase() + ' — now roll!';
+      callOddBtn.setAttribute('aria-pressed', side === 'high' ? 'true' : 'false');
+      callEvenBtn.setAttribute('aria-pressed', side === 'low' ? 'true' : 'false');
+      callLabelEl.textContent = 'Your call: ' + ikCallName(side) + ' — now roll!';
       sndBlip();
       rollBtn.disabled = false;
     }
-    callOddBtn.addEventListener('click', function(){ pickCall('odd'); });
-    callEvenBtn.addEventListener('click', function(){ pickCall('even'); });
+    callOddBtn.addEventListener('click', function(){ pickCall('high'); });
+    callEvenBtn.addEventListener('click', function(){ pickCall('low'); });
 
     function doRoll(who, theCall){
       if (busy || phase !== 'play') return;
@@ -5435,11 +5436,11 @@
           render(who);
           lightCell(who, res.newLevel);
           sndStepUp();
-          msgEl.textContent = whoName + ' called ' + theCall.toUpperCase() + ' and rolled ' + roll + ' — ' +
+          msgEl.textContent = whoName + ' called ' + ikCallName(theCall) + ' and rolled ' + roll + ' — ' +
             (who === 'you' ? 'YOU KNOW, YOU GO!' : 'it knows, it goes!') + ' Up to ' + LEVEL_NAMES[res.newLevel] + '!';
         } else {
           sndWrong();
-          msgEl.textContent = whoName + ' called ' + theCall.toUpperCase() + ' but rolled ' + roll + ' — no move.';
+          msgEl.textContent = whoName + ' called ' + ikCallName(theCall) + ' but rolled ' + roll + ' — no move.';
         }
         if (res.win) {
           setTimeout(function(){ celebrate(who); }, reduced ? 120 : 800);
@@ -6909,7 +6910,7 @@
     { id: 'hit-4', slug: 'hit-4', name: 'Hit 4', text: 'Play Hit 4 FREE at King of Dice \u2014 four squares in a row beats the computer!' },
     { id: 'add-em-up', slug: 'add-em-up', name: 'Add Em Up', text: 'Play Add Em Up FREE at King of Dice \u2014 roll the die and race around the board to the finish!' },
     { id: 'pick-a-side', slug: 'pick-a-side', name: 'Pick a Side', text: 'Play Pick a Side FREE at King of Dice \u2014 odd or even, first side to 5 wins!' },
-    { id: 'if-you-know', slug: 'if-you-know', name: 'If You Know U Go', text: 'Play If You Know U Go FREE at King of Dice \u2014 call odd or even and climb to the top!' },
+    { id: 'if-you-know', slug: 'if-you-know', name: 'If You Know U Go', text: 'Play If You Know U Go FREE at King of Dice \u2014 call high or low and climb to the top!' },
     { id: 'chuck-the-ball', slug: 'chuck-the-ball', name: 'Chuck the BALL!', text: 'Play Chuck the BALL! FREE at King of Dice \u2014 dice bowling. Roll for a strike!' }
   ];
   function shareUrl(id) { return 'https://thekingofdice.com/#' + id; }
